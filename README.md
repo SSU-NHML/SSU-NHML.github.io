@@ -5,6 +5,6 @@
 
   # SSU-NHML's Website
 
-  Visit **[website URL](#)** 🚀
+  Visit **[ssu-nhml.github.io](https://ssu-nhml.github.io)** 🚀
 
   _Built with [Lab Website Template](https://greene-lab.gitbook.io/lab-website-template-docs)_
