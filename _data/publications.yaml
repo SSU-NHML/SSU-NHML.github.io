@@ -1,0 +1,1037 @@
+# NHML journal articles verified against Crossref.
+# Partial dates use the first of the month or year for sorting.
+
+- id: doi:10.1007/s12221-026-01571-w
+  title: Improving Physical Properties of Perfluorinated Ionomers by Crosslinking Using SuFEx Reaction
+  authors:
+  - Ji-yun Wang
+  - Jina Heo
+  - Hunhee Han
+  - Hyeongyeol Seo
+  - Jae Woo Chung
+  - Young-Je Kwark
+  publisher: Fibers and Polymers
+  date: '2026-11-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1007/s12221-026-01571-w
+  type: paper
+
+- id: doi:10.1016/j.polymer.2026.130609
+  title: Poly(vinyl alcohol)–poly(ethyleneimine)–silica hybrid hydrogels for reversible indoor CO2 capture with cyclic regenerability
+  authors:
+  - Chanhee Jeong
+  - Yerin Kim
+  - Young-je Kwark
+  - Jun-Hwan Bang
+  - Hwan-seo Park
+  - Hyeong Min Jin
+  - Taek Seung Lee
+  publisher: Polymer
+  date: '2026-10-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1016/j.polymer.2026.130609
+  type: paper
+
+- id: doi:10.1002/smll.202514401
+  title: '[2+2] Cycloaddition Sensitized by CsPbX3 Nanocrystals: Cooperative Effects of Driving Force and Exciton Confinement'
+  authors:
+  - Yerin Kim
+  - Hyein Hwang
+  - Youngsoo Kim
+  - Jong Min Lim
+  - Young‐Je Kwark
+  - Byung Hyo Kim
+  publisher: Small
+  date: '2026-05-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1002/smll.202514401
+  type: paper
+
+- id: doi:10.1007/s12221-026-01337-4
+  title: Enhancing Control in the RAFT Copolymerization of N-Vinyl Formamide and N-Vinyl Pyrrolidone Through Low-Temperature
+    Photoinitiation
+  authors:
+  - Jun-Hee Cho
+  - Joon Young Koh
+  - Jiu Kim
+  - Jaeman J. Shin
+  - Young-Je Kwark
+  publisher: Fibers and Polymers
+  date: '2026-04-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1007/s12221-026-01337-4
+  type: paper
+
+- id: doi:10.1007/s13233-025-00439-x
+  title: Porous, polyacrylonitrile-based, nanofibrous adsorbent fabricated by electroblow spinning for uranium recovery from
+    seawater
+  authors:
+  - Young Woong Kim
+  - Tae Hyeon Kim
+  - Kune-Woo Lee
+  - Jieun Park
+  - Sun-ung Moon
+  - Young-je Kwark
+  - Taek Seung Lee
+  publisher: Macromolecular Research
+  date: '2025-11-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1007/s13233-025-00439-x
+  type: paper
+
+- id: doi:10.1021/acsaem.4c01884
+  title: Fabrication of Hierarchically Porous Silicon Carbonitride/Nickel Nanocomposite Using Branch-Structured Polysilazane
+    as a Hydrogen Evolution Reaction Catalyst
+  authors:
+  - Tae-Hwan Huh
+  - Jong Han Jun
+  - Ji-Hoon Lee
+  - Sunung Moon
+  - Yeosol Yoon
+  - Taeho Lim
+  - Byung Hyo Kim
+  - Young-Je Kwark
+  publisher: ACS Applied Energy Materials
+  date: '2024-11-25'
+  date_format: '%d %b %Y'
+  link: https://doi.org/10.1021/acsaem.4c01884
+  type: paper
+
+- id: doi:10.1016/j.jpowsour.2023.233771
+  title: Development of foldable air-breathing polymer electrolyte membrane fuel cells for power sources of next-generation
+    flexible electronics
+  authors:
+  - Jiwon Baek
+  - Sun-ung Moon
+  - Jinha Kim
+  - Hongnyoung Yoo
+  - Young-Je Kwark
+  - Taehyun Park
+  publisher: Journal of Power Sources
+  date: '2024-01-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1016/j.jpowsour.2023.233771
+  type: paper
+
+- id: doi:10.1016/j.polymer.2023.125728
+  title: Effects of UV energy on photo-initiated RAFT process of N-vinyl pyrrolidone
+  authors:
+  - Jun-Hee Cho
+  - Young-Je Kwark
+  publisher: Polymer
+  date: '2023-03-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1016/j.polymer.2023.125728
+  type: paper
+
+- id: doi:10.1007/s12221-023-00118-7
+  title: Fabrication of Porous Phenyl Silsesquiazane and Poly(ethylene oxide) Nanofibers by Electrospinning and Nonsolvent-induced
+    Phase Separation
+  authors:
+  - Mun Gu Kang
+  - Il Won Kim
+  - Yunsang Lee
+  - Young-Je Kwark
+  publisher: Fibers and Polymers
+  date: '2023-03-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1007/s12221-023-00118-7
+  type: paper
+
+- id: doi:10.1111/jace.18714
+  title: 'Fabrication of hierarchically porous silicon carbonitride monolith using branched polysilazane and freeze casting
+    method without crosslinking step: Effect of polymer additive to aligned macropore structure'
+  authors:
+  - Tae‐Hwan Huh
+  - Taek Seung Lee
+  - Young‐Je Kwark
+  publisher: Journal of the American Ceramic Society
+  date: '2022-12-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1111/jace.18714
+  type: paper
+
+- id: doi:10.1007/s40042-022-00544-5
+  title: Tunable emission properties of Eu ions in KBPO4 (B = Ca, Sr, and Ba) via variation in their valence states
+  authors:
+  - D. J. Lee
+  - M. C. Kwark
+  - D. Y. Kim
+  - S. W. Wi
+  - J.-S. Chung
+  - Il Won Kim
+  - Young-Je Kwark
+  - Y. S. Lee
+  publisher: Journal of the Korean Physical Society
+  date: '2022-10-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1007/s40042-022-00544-5
+  type: paper
+
+- id: doi:10.1177/00405175221101656
+  title: Polytetrafluoroethylene fiber fabrication from the continuous melt-spinning process and its properties
+  authors:
+  - Taehwan Lim
+  - Dokun Kim
+  - Uie Hyeon Lee
+  - In-Woo Nam
+  - Young-Je Kwark
+  - Byeong Jin Yeang
+  publisher: Textile Research Journal
+  date: '2022-10-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1177/00405175221101656
+  type: paper
+
+- id: doi:10.1016/j.chemosphere.2022.134910
+  title: Fabrication of a porous polyacrylonitrile nanofiber adsorbent for removing radioactive 60Co
+  authors:
+  - Geun Tae Pak
+  - Seonyoung Jo
+  - Tae Hyun Kim
+  - Keun-Woo Lee
+  - Tae-Hwan Huh
+  - Young-Je Kwark
+  - Hee-Man Yang
+  - Taek Seung Lee
+  publisher: Chemosphere
+  date: '2022-09-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1016/j.chemosphere.2022.134910
+  type: paper
+
+- id: doi:10.1016/j.jallcom.2022.164282
+  title: Magnetic properties of amorphous silicon carbonitride-based magnetoceramics synthesized using phenyl-substituted
+    polysilazane as a precursor
+  authors:
+  - Hyun-Gu Nam
+  - Tae-Hwan Huh
+  - Myungjae Kim
+  - Jiwoong Kim
+  - Young-Je Kwark
+  publisher: Journal of Alloys and Compounds
+  date: '2022-06-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1016/j.jallcom.2022.164282
+  type: paper
+
+- id: doi:10.1016/j.ceramint.2022.02.202
+  title: Preparation of conductive Si/C/N/Ni ceramic nanocomposites using phenyl-substituted polysilazane and nickelocene
+    as precursors
+  authors:
+  - Hye-Rim Jeong
+  - Tae-Hwan Huh
+  - Byung Hyo Kim
+  - Young-Je Kwark
+  publisher: Ceramics International
+  date: '2022-06-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1016/j.ceramint.2022.02.202
+  type: paper
+
+- id: doi:10.7317/pk.2022.46.2.275
+  title: Docetaxel Nanocrystals Produced via an Amorphous Precursor
+  authors:
+  - Insil Choi
+  - Il Won Kim
+  - Hee-Jin Kim
+  - Kab-Sig Kim
+  - Yong-Suk Jin
+  - Eun-Yong Lee
+  - Joo-Won Park
+  - Young-Je Kwark
+  - Yun-Sang Lee
+  - Jae-Hyun Jeong
+  publisher: Polymer Korea
+  date: '2022-03-31'
+  date_format: '%d %b %Y'
+  link: https://doi.org/10.7317/pk.2022.46.2.275
+  type: paper
+
+- id: doi:10.1016/j.chemosphere.2021.133318
+  title: Cesium ion adsorption and desorption on electrospun mesoporous silica nanofibers immobilized with Prussian blue
+  authors:
+  - Sihyun Kim
+  - Seonyoung Jo
+  - Tae-Hwan Huh
+  - Young-Je Kwark
+  - Taek Seung Lee
+  publisher: Chemosphere
+  date: '2022-03-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1016/j.chemosphere.2021.133318
+  type: paper
+
+- id: doi:10.1016/j.polymer.2021.124384
+  title: Synthesis of a conjugated polymer film via interfacial Knoevenagel polymerization and conversion to covalent triazine
+    polymer for photocatalysis
+  authors:
+  - Mintaek Oh
+  - Seonyoung Jo
+  - Tae-Hwan Huh
+  - Young-Je Kwark
+  - Taek Seung Lee
+  publisher: Polymer
+  date: '2021-12-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1016/j.polymer.2021.124384
+  type: paper
+
+- id: doi:10.1039/d1ra02380b
+  title: In situ fabrication of silver/polyimide composite films with enhanced heat dissipation
+  authors:
+  - So Yoon Lee
+  - Tae-Hwan Huh
+  - Hye Rim Jeong
+  - Young-Je Kwark
+  publisher: RSC Advances
+  date: '2021-08-03'
+  date_format: '%d %b %Y'
+  link: https://doi.org/10.1039/d1ra02380b
+  type: paper
+
+- id: doi:10.1007/s12221-021-0924-y
+  title: Synthesis of Acetoxy Substituted Polyimide Copolymers for Improved Solubility in Organic Solvents
+  authors:
+  - Hye-Rim Jeong
+  - Tae-Hwan Huh
+  - Young-Je Kwark
+  publisher: Fibers and Polymers
+  date: '2021-06-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1007/s12221-021-0924-y
+  type: paper
+
+- id: doi:10.1007/s12221-021-0459-2
+  title: Effects of Reaction Parameters on Water Absorption of Poly(itaconic acid) Superabsorbent Particles Synthesized by
+    Inverse Suspension Polymerization
+  authors:
+  - Arpit Sand
+  - Nam-Jae Shin
+  - Hyun-Gu Nam
+  - Young-Je Kwark
+  publisher: Fibers and Polymers
+  date: '2021-04-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1007/s12221-021-0459-2
+  type: paper
+
+- id: doi:10.1016/j.polymer.2020.123060
+  title: Synthesis of conjugated microporous polymer and its embedding in porous nanofibers for visible-light-driven photocatalysis
+    with reusability
+  authors:
+  - Jeong Jun Lee
+  - Wonho Noh
+  - Tae-Hwan Huh
+  - Young-Je Kwark
+  - Taek Seung Lee
+  publisher: Polymer
+  date: '2020-12-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1016/j.polymer.2020.123060
+  type: paper
+
+- id: doi:10.1016/j.cap.2020.07.011
+  title: 'A-site and B-site substitutions and the emission properties of Eu3+ ions in ABO3 –type cubic perovskite: A case
+    study of BaZrO3'
+  authors:
+  - Soyeong Jang
+  - Hyeontae Lim
+  - S.W. Wi
+  - J.H. Park
+  - Y.J. Jeong
+  - J.-S. Chung
+  - W.K. Kang
+  - Young-Je Kwark
+  - Il Won Kim
+  - H.J. Noh
+  - Y.S. Lee
+  publisher: Current Applied Physics
+  date: '2020-10-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1016/j.cap.2020.07.011
+  type: paper
+
+- id: doi:10.1016/j.ceramint.2020.01.144
+  title: Fabrication of hierarchically micro/meso/macroporous silicon carbonitride ceramic using freeze casting method with
+    a silsesquiazane precursor
+  authors:
+  - Tae-Hwan Huh
+  - Young-Je Kwark
+  publisher: Ceramics International
+  date: '2020-06-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1016/j.ceramint.2020.01.144
+  type: paper
+
+- id: doi:10.3390/ma12203339
+  title: The Combined Effects of Sr(II) and Poly(Acrylic Acid) on the Morphology of Calcite
+  authors:
+  - Hak Yeong Kim
+  - Taewook Yang
+  - Wansoo Huh
+  - Young-Je Kwark
+  - Yunsang Lee
+  - Il Won Kim
+  publisher: Materials
+  date: '2019-10-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.3390/ma12203339
+  type: paper
+
+- id: doi:10.3390/polym11040585
+  title: 'Colorless and Transparent Copolyimides and Their Nanocomposites: Thermo-Optical Properties, Morphologies, and Gas
+    Permeabilities'
+  authors:
+  - Hyeon Il Shin
+  - Young-Je Kwark
+  - Jin-Hae Chang
+  publisher: Polymers
+  date: '2019-04-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.3390/polym11040585
+  type: paper
+
+- id: doi:10.1007/s13233-019-7024-5
+  title: Synthesis of Helical Polyisocyanide with Alkyne End-Group Using Grignard Reaction
+  authors:
+  - Min-soo Cho
+  - Ji-sun Yu
+  - Jun-hee Cho
+  - Jin-Wook Han
+  - Young-Je Kwark
+  publisher: Macromolecular Research
+  date: '2019-02-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1007/s13233-019-7024-5
+  type: paper
+
+- id: doi:10.1007/s13233-018-6024-1
+  title: 'Homogeneous Polyimide/Silica Nanohybrid Films Adapting Simple Polymer Blending Process: Polymeric Silsesquiazane
+    Precursor to Inorganic Silica'
+  authors:
+  - Tae-Hwan Huh
+  - So Yoon Lee
+  - Seung Koo Park
+  - Jin-Hae Chang
+  - Yunsang Lee
+  - Young-Je Kwark
+  publisher: Macromolecular Research
+  date: '2018-02-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1007/s13233-018-6024-1
+  type: paper
+
+- id: doi:10.1007/s12221-018-7837-9
+  title: Synthesis and Characterization of Superabsorbent Polymer Based on Carboxymethyl Cellulose-graft-Itaconic Acid
+  authors:
+  - So Yeon Ko
+  - Arpit Sand
+  - Nam Jae Shin
+  - Young-Je Kwark
+  publisher: Fibers and Polymers
+  date: '2018-02-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1007/s12221-018-7837-9
+  type: paper
+
+- id: doi:10.1016/j.matlet.2017.04.063
+  title: A variation in wrinkle structures of UV-cured films with chemical structures of prepolymers
+  authors:
+  - Seung Koo Park
+  - Young-Je Kwark
+  - Saekwang Nam
+  - Jaehyun Moon
+  - Dong Wook Kim
+  - Suntak Park
+  - Bongje Park
+  - Sungryul Yun
+  - Jeong-Ik Lee
+  - Byounggon Yu
+  - Ki-Uk Kyung
+  publisher: Materials Letters
+  date: '2017-07-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1016/j.matlet.2017.04.063
+  type: paper
+
+- id: doi:10.1002/sia.6184
+  title: Glucose‐induced and fructose‐induced deboronation reaction of 4‐mercaptophenylboronic acid assembled on silver investigated
+    by surface‐enhanced Raman scattering
+  authors:
+  - Nguyễn Hoàng Ly
+  - Anh Thu Ngoc Lam
+  - Nguyen Dinh Bao
+  - Young‐Je Kwark
+  - Sang Woo Joo
+  publisher: Surface and Interface Analysis
+  date: '2017-06-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1002/sia.6184
+  type: paper
+
+- id: doi:10.1007/s12221-017-1240-4
+  title: Modification of guar gum through grafting of acrylamide with potassium bromate/thiourea redox initiating system
+  authors:
+  - Arpit Sand
+  - Young-Je Kwark
+  publisher: Fibers and Polymers
+  date: '2017-04-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1007/s12221-017-1240-4
+  type: paper
+
+- id: doi:10.1021/acsami.6b14500
+  title: Solvent-Free Processable and Photo-Patternable Hybrid Gate Dielectric for Flexible Top-Gate Organic Field-Effect
+    Transistors
+  authors:
+  - Jun Seon Kwon
+  - Han Wool Park
+  - Do Hwan Kim
+  - Young-Je Kwark
+  publisher: ACS Applied Materials &amp; Interfaces
+  date: '2017-02-15'
+  date_format: '%d %b %Y'
+  link: https://doi.org/10.1021/acsami.6b14500
+  type: paper
+
+- id: doi:10.1016/j.polymer.2016.07.031
+  title: Wrinkle structures formed by formulating UV-crosslinkable liquid prepolymers
+  authors:
+  - Seung Koo Park
+  - Young-Je Kwark
+  - Saekwang Nam
+  - Suntak Park
+  - Bongje Park
+  - Sungryul Yun
+  - Jaehyun Moon
+  - Jeong-Ik Lee
+  - Byounggon Yu
+  - Ki-Uk Kyung
+  publisher: Polymer
+  date: '2016-09-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1016/j.polymer.2016.07.031
+  type: paper
+
+- id: doi:10.1016/j.jmst.2015.12.019
+  title: Highly Stable Silicon–Carbon–Nitrogen Composite Anodes from Silsesquiazane for Rechargeable Lithium-Ion Battery
+  authors:
+  - Yong Seok Kim
+  - Yong L. Joo
+  - Young-Je Kwark
+  publisher: Journal of Materials Science &amp; Technology
+  date: '2016-03-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1016/j.jmst.2015.12.019
+  type: paper
+
+- id: doi:10.1039/c6py01868h
+  title: Control of hard block segments of methacrylate-based triblock copolymers for enhanced electromechanical performance
+  authors:
+  - Kie Yong Cho
+  - Ara Cho
+  - Hyun-Ji Kim
+  - Sang-Hee Park
+  - Chong Min Koo
+  - Young Je Kwark
+  - Ho Gyu Yoon
+  - Seung Sang Hwang
+  - Kyung-Youl Baek
+  publisher: Polymer Chemistry
+  date: '2016-01-01'
+  date_format: '%Y'
+  link: https://doi.org/10.1039/c6py01868h
+  type: paper
+
+- id: doi:10.12772/tse.2015.52.438
+  title: Directly Patternable Low-k Materials for Flexible Displays with POSS as the Passivation Layer
+  authors:
+  - Hee Eun Im
+  - So-Yeon Ko
+  - Young-Je Kwark
+  publisher: Textile Science and Engineering
+  date: '2015-12-31'
+  date_format: '%d %b %Y'
+  link: https://doi.org/10.12772/tse.2015.52.438
+  type: paper
+
+- id: doi:10.1016/j.colsurfb.2015.09.060
+  title: Tuning the sphere-to-rod transition in the self-assembly of thermoresponsive polymer hybrids
+  authors:
+  - Jangwook Lee
+  - Honghyun Park
+  - Eun Ju Jeong
+  - Young-Je Kwark
+  - Kuen Yong Lee
+  publisher: 'Colloids and Surfaces B: Biointerfaces'
+  date: '2015-12-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1016/j.colsurfb.2015.09.060
+  type: paper
+
+- id: doi:10.1002/marc.201500370
+  title: Finely Formed, Kinetically Modulated Wrinkle Structures in UV‐Crosslinkable Liquid Prepolymers
+  authors:
+  - Seung Koo Park
+  - Young‐Je Kwark
+  - Jaehyun Moon
+  - Chul Woong Joo
+  - Byounggon Yu
+  - Jeong‐Ik Lee
+  publisher: Macromolecular Rapid Communications
+  date: '2015-11-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1002/marc.201500370
+  type: paper
+
+- id: doi:10.1016/j.ceramint.2015.03.293
+  title: 'Emission property of Pb(Zr,Ti)O3 nanotubes: Template clamping effect'
+  authors:
+  - Yunsang Lee
+  - Young-Je Kwark
+  - Jin Kyu Han
+  - Sang Don Bu
+  publisher: Ceramics International
+  date: '2015-07-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1016/j.ceramint.2015.03.293
+  type: paper
+
+- id: doi:10.7317/pk.2015.39.3.382
+  title: Effect of Sodium Lignosulfonate Treatment on the Dispersion of CaCO&lt;sub&gt;3&lt;/sub&gt; in CaCo&lt;sub&gt;3&lt;/sub&gt;/Polypropylene
+    Composite
+  authors:
+  - Junyoung Song
+  - Young-Je Kwark
+  - Youngjin Jeong
+  publisher: Polymer Korea
+  date: '2015-05-25'
+  date_format: '%d %b %Y'
+  link: https://doi.org/10.7317/pk.2015.39.3.382
+  type: paper
+
+- id: doi:10.7317/pk.2015.39.2.311
+  title: Preparation of Silicon-Based Hybrid Gels with POSS Additives and Their Application to LED Encapsulants
+  authors:
+  - Hee-Chun Eun
+  - Hee-Eun Im
+  - Yun Sang Lee
+  - Young-Je Kwark
+  publisher: Polymer Korea
+  date: '2015-03-25'
+  date_format: '%d %b %Y'
+  link: https://doi.org/10.7317/pk.2015.39.2.311
+  type: paper
+
+- id: doi:10.12772/tse.2015.52.020
+  title: Synthesis of Poly(ethylene oxide-b-acrylonitrile) Block Copolymers with Higher Polyacrylonitrile Content Using Controlled
+    Radical Polymerization Techniques
+  authors:
+  - Tae-Young Kim
+  - Young-Je Kwark
+  publisher: Textile Science and Engineering
+  date: '2015-02-28'
+  date_format: '%d %b %Y'
+  link: https://doi.org/10.12772/tse.2015.52.020
+  type: paper
+
+- id: doi:10.1021/am507003n
+  title: Chemically Tunable Ultrathin Silsesquiazane Interlayer for n-Type and p-Type Organic Transistors on Flexible Plastic
+  authors:
+  - Wi Hyoung Lee
+  - Seung Goo Lee
+  - Young-Je Kwark
+  - Dong Ryeol Lee
+  - Shichoon Lee
+  - Jeong Ho Cho
+  publisher: ACS Applied Materials &amp; Interfaces
+  date: '2014-12-24'
+  date_format: '%d %b %Y'
+  link: https://doi.org/10.1021/am507003n
+  type: paper
+
+- id: doi:10.1021/am505444c
+  title: Doxorubicin-Loaded Alginate- g -Poly( N -isopropylacrylamide) Micelles for Cancer Imaging and Therapy
+  authors:
+  - Dong-Gyun Ahn
+  - Jangwook Lee
+  - So-Young Park
+  - Young-Je Kwark
+  - Kuen Yong Lee
+  publisher: ACS Applied Materials &amp; Interfaces
+  date: '2014-12-24'
+  date_format: '%d %b %Y'
+  link: https://doi.org/10.1021/am505444c
+  type: paper
+
+- id: doi:10.1016/j.colsurfb.2014.10.006
+  title: The height of cell-adhesive nanoposts generated by block copolymer/surfactant complex systems influences the preosteoblast
+    phenotype
+  authors:
+  - Eun Ju Jeong
+  - Jin Wook Lee
+  - Young-Je Kwark
+  - Seung Hyun Kim
+  - Kuen Yong Lee
+  publisher: 'Colloids and Surfaces B: Biointerfaces'
+  date: '2014-11-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1016/j.colsurfb.2014.10.006
+  type: paper
+
+- id: doi:10.3938/jkps.65.1090
+  title: Co-doping effect of Eu3+ and Sm3+ ions on the red emission from the high-K material SrHfO3
+  authors:
+  - Chang Hyun Jeon
+  - Dong Hwan Kim
+  - Jin Seok Chung
+  - Y. S. Lee
+  - Young Je Kwark
+  publisher: Journal of the Korean Physical Society
+  date: '2014-10-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.3938/jkps.65.1090
+  type: paper
+
+- id: doi:10.1016/j.polymer.2014.03.046
+  title: Robust multifunctional superhydrophobic organic–inorganic hybrid macroporous coatings and films
+  authors:
+  - Song Hee Koo
+  - Seung Goo Lee
+  - Hyojin Bong
+  - Young-Je Kwark
+  - Kilwon Cho
+  - Ho Sun Lim
+  - Jeong Ho Cho
+  publisher: Polymer
+  date: '2014-05-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1016/j.polymer.2014.03.046
+  type: paper
+
+- id: doi:10.12772/tse.2014.51.101
+  title: Polysilane-Based Ceramics as Anodes in Lithium Ion Batteries
+  authors:
+  - Tae-Hwan Huh
+  - Hee-Eun Im
+  - Yong-Seok Kim
+  - Yong L. Joo
+  - Young-Je Kwark
+  publisher: Textile Science and Engineering
+  date: '2014-04-30'
+  date_format: '%d %b %Y'
+  link: https://doi.org/10.12772/tse.2014.51.101
+  type: paper
+
+- id: doi:10.1021/ma5002244
+  title: Dual Roles of a Xanthate as a Radical Source and Chain Transfer Agent in the Photoinitiated RAFT Polymerization of
+    Vinyl Acetate
+  authors:
+  - Mohd Yusuf Khan
+  - Min-Soo Cho
+  - Young-Je Kwark
+  publisher: Macromolecules
+  date: '2014-03-25'
+  date_format: '%d %b %Y'
+  link: https://doi.org/10.1021/ma5002244
+  type: paper
+
+- id: doi:10.1016/j.cap.2013.01.044
+  title: Effects of substrates on structural and optical properties of Cu-poor CuGaSe2 thin films prepared by in-situ co-evaporation
+  authors:
+  - A.R. Jeong
+  - W. Jo
+  - D.Y. Park
+  - H. Cheong
+  - Y.K. Seo
+  - J.H. Park
+  - J.S. Chung
+  - Y.S. Lee
+  - Young-Je Kwark
+  publisher: Current Applied Physics
+  date: '2013-07-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1016/j.cap.2013.01.044
+  type: paper
+
+- id: doi:10.1039/c3py00203a
+  title: Simultaneous control over the molecular weight and tacticity of poly(vinyl acetate) using a low-temperature photoinitiated
+    RAFT process in fluoroalcohols
+  authors:
+  - So-Hee Shim
+  - Min-kyoung Ham
+  - June Huh
+  - Young-Ku Kwon
+  - Young-Je Kwark
+  publisher: Polymer Chemistry
+  date: '2013-01-01'
+  date_format: '%Y'
+  link: https://doi.org/10.1039/c3py00203a
+  type: paper
+
+- id: doi:10.1007/s13233-012-0165-4
+  title: Effect of nano-structured polymer surfaces on the phenotype control of preosteoblasts
+  authors:
+  - Soo-Jeong Yeon
+  - Jin Wook Lee
+  - Jae-Won Lee
+  - Taiyoun Rhim
+  - Young-Je Kwark
+  - Seung Hyun Kim
+  - Kuen Yong Lee
+  publisher: Macromolecular Research
+  date: '2012-11-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1007/s13233-012-0165-4
+  type: paper
+
+- id: doi:10.1007/s12221-012-1113-9
+  title: Silsesquiazane/organic polymer blends as organic-inorganic hybrid materials
+  authors:
+  - Kwang Hee Yoo
+  - Il Won Kim
+  - Jeong Ho Cho
+  - Young-Je Kwark
+  publisher: Fibers and Polymers
+  date: '2012-11-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1007/s12221-012-1113-9
+  type: paper
+
+- id: doi:10.12772/tse.2012.49.3.169
+  title: Dispersion of Stearic-Acid-Treated CaCO3in Polypropylene
+  authors:
+  - Junyoung Song
+  - Yoen-Su Jung
+  - Min-Kyoung Ham
+  - Young-Je Kwark
+  - Young-Jin Jeong
+  publisher: Textile Science and Engineering
+  date: '2012-06-30'
+  date_format: '%d %b %Y'
+  link: https://doi.org/10.12772/tse.2012.49.3.169
+  type: paper
+
+- id: doi:10.1002/pola.26014
+  title: Photoinitiated RAFT polymerization of vinyl acetate
+  authors:
+  - Min‐kyoung Ham
+  - Ji HoYouk
+  - Yong‐Ku Kwon
+  - Young‐Je Kwark
+  publisher: 'Journal of Polymer Science Part A: Polymer Chemistry'
+  date: '2012-06-15'
+  date_format: '%d %b %Y'
+  link: https://doi.org/10.1002/pola.26014
+  type: paper
+
+- id: doi:10.1039/c2sm25222h
+  title: Responses of preosteoblasts on nano-structured polymer surfaces prepared from block copolymer–surfactant complexes
+  authors:
+  - Soo-Jeong Yeon
+  - Jin Wook Lee
+  - Jae-Won Lee
+  - Eun Ju Jeong
+  - Young-Je Kwark
+  - Seung Hyun Kim
+  - Kuen Yong Lee
+  publisher: Soft Matter
+  date: '2012-01-01'
+  date_format: '%Y'
+  link: https://doi.org/10.1039/c2sm25222h
+  type: paper
+
+- id: doi:10.1039/c2jm31718d
+  title: Counterions-exchangeable, multifunctional polyelectrolyte fabrics
+  authors:
+  - Chang Hwan Lee
+  - Sung Kyung Kang
+  - Jung Ah Lim
+  - Young-Je Kwark
+  - Ho Sun Lim
+  - Jooyong Kim
+  - Jeong Ho Cho
+  publisher: Journal of Materials Chemistry
+  date: '2012-01-01'
+  date_format: '%Y'
+  link: https://doi.org/10.1039/c2jm31718d
+  type: paper
+
+- id: doi:10.1016/j.jconrel.2011.09.048
+  title: Effect of nano-structured polymer surfaces on osteoblast adhesion and proliferation
+  authors:
+  - Soo-Jeong Yeon
+  - Jin-Wook Lee
+  - Jae-Won Lee
+  - Young-Je Kwark
+  - Seung Hyun Kim
+  - Kuen Yong Lee
+  publisher: Journal of Controlled Release
+  date: '2011-11-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1016/j.jconrel.2011.09.048
+  type: paper
+
+- id: doi:10.1039/c1jm10084j
+  title: Interpenetrating polymer network dielectrics for high-performance organic field-effect transistors
+  authors:
+  - Hwa Sung Lee
+  - Kyungmin Park
+  - Jong-Dae Kim
+  - Taehwan Han
+  - Kwang Hee Ryu
+  - Ho Sun Lim
+  - Dong Ryeol Lee
+  - Young-Je Kwark
+  - Jeong Ho Cho
+  publisher: Journal of Materials Chemistry
+  date: '2011-01-01'
+  date_format: '%Y'
+  link: https://doi.org/10.1039/c1jm10084j
+  type: paper
+
+- id: doi:10.1021/la103829c
+  title: Superamphiphilic Janus Fabric
+  authors:
+  - Ho Sun Lim
+  - Song Hee Park
+  - Song Hee Koo
+  - Young-Je Kwark
+  - Edwin L. Thomas
+  - Youngjin Jeong
+  - Jeong Ho Cho
+  publisher: Langmuir
+  date: '2010-12-21'
+  date_format: '%d %b %Y'
+  link: https://doi.org/10.1021/la103829c
+  type: paper
+
+- id: doi:10.1002/app.32327
+  title: Polypropylene/carbon nanotube composites prepared with a environmentally benign processes
+  authors:
+  - Junsuk Kim
+  - Yeonsu Jung
+  - Young‐Je Kwark
+  - Youngjin Jeong
+  publisher: Journal of Applied Polymer Science
+  date: '2010-11-05'
+  date_format: '%d %b %Y'
+  link: https://doi.org/10.1002/app.32327
+  type: paper
+
+- id: doi:10.1007/s12221-010-0851-9
+  title: Theoretical analysis of kinetic absorption behavior of swellable polymer in solvent
+  authors:
+  - Cheol-Jae Hong
+  - Young-Je Kwark
+  - Tae-Hwan Han
+  publisher: Fibers and Polymers
+  date: '2010-09-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1007/s12221-010-0851-9
+  type: paper
+
+- id: doi:10.1007/bf03218682
+  title: Alkoxy bipyridine ligands for ATRP of styrene and methyl methacrylate
+  authors:
+  - Young-Je Kwark
+  publisher: Macromolecular Research
+  date: '2009-04-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1007/bf03218682
+  type: paper
+
+- id: doi:10.1007/bf03218571
+  title: Controlling size and distribution of silver nanoparticles generated in inorganic silica nanofibers using poly(vinyl
+    pyrrolidone)
+  authors:
+  - Kyung Dan Min
+  - Won Ho Park
+  - Ji Ho Youk
+  - Young-Je Kwark
+  publisher: Macromolecular Research
+  date: '2008-10-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1007/bf03218571
+  type: paper
+
+- id: doi:10.1007/bf03218859
+  title: Preparation of branched polystyrene using atom transfer radical polymerization techniques and protection-deprotection
+    chemistry
+  authors:
+  - Young-Je Kwark
+  publisher: Macromolecular Research
+  date: '2008-04-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1007/bf03218859
+  type: paper
+
+- id: doi:10.1007/bf02875995
+  title: Preparation of inorganic silica nanofibers containing silver nanoparticles
+  authors:
+  - Kyung Dan Min
+  - Ji Ho Youk
+  - Young-Je Kwark
+  - Won Ho Park
+  publisher: Fibers and Polymers
+  date: '2007-12-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1007/bf02875995
+  type: paper
+
+- id: doi:10.1007/bf02877268
+  title: Miscibility and crystallization behaviors of poly(trimethylene terephthalate)/poly(ethylene naphthalate) blends
+  authors:
+  - Jae Won Choi
+  - Young-Je Kwark
+  - Young Ho Kim
+  publisher: Fibers and Polymers
+  date: '2007-05-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1007/bf02877268
+  type: paper
+
+- id: doi:10.1007/bf03218749
+  title: 'Titanium complexes: A possible catalyst for controlled radical polymerization'
+  authors:
+  - Young-Je Kwark
+  - Jeonghan Kim
+  - Bruce M. Novak
+  publisher: Macromolecular Research
+  date: '2007-02-01'
+  date_format: '%b %Y'
+  link: https://doi.org/10.1007/bf03218749
+  type: paper
+
+- id: doi:10.1116/1.2214708
+  title: 'Absorbance measurement of polymers at extreme ultraviolet wavelength: Correlation between experimental and theoretical
+    calculations'
+  authors:
+  - Young-Je Kwark
+  - J. Pablo Bravo-Vasquez
+  - Manish Chandhok
+  - Heidi Cao
+  - Hai Deng
+  - Eric Gullikson
+  - Christopher K. Ober
+  publisher: 'Journal of Vacuum Science &amp; Technology B: Microelectronics and Nanometer Structures Processing, Measurement,
+    and Phenomena'
+  date: '2006-07-01'
+  date_format: '%d %b %Y'
+  link: https://doi.org/10.1116/1.2214708
+  type: paper
+
+- id: doi:10.2494/photopolymer.18.481
+  title: Silicon Containing Organic-Inorganic Hybrid Materials as EUV Photoresists
+  authors:
+  - Young-Je Kwark
+  - J. Pablo Bravo-Vasquez
+  - Heidi B. Cao
+  - Hai Deng
+  - Christopher K. Ober
+  publisher: Journal of Photopolymer Science and Technology
+  date: '2005-01-01'
+  date_format: '%Y'
+  link: https://doi.org/10.2494/photopolymer.18.481
+  type: paper
