@@ -6,6 +6,7 @@ import traceback
 from importlib import import_module
 from pathlib import Path
 from dotenv import load_dotenv
+from nhml import ExcludedPublication, SOURCE_FILE, fetch_citation, normalize_doi
 from util import *
 
 
@@ -119,6 +120,8 @@ log("Generating citations")
 
 # list of new citations
 citations = []
+nhml_dois = set()
+nhml_works = set()
 
 
 # loop through compiled sources
@@ -134,6 +137,38 @@ for index, source in enumerate(sources):
 
     # source id
     _id = get_safe(source, "id", "").strip()
+
+    if source.get("file") == SOURCE_FILE:
+        try:
+            doi = normalize_doi(_id)
+            if doi in nhml_dois:
+                log(f"Duplicate DOI omitted: {doi}", level="WARNING")
+                continue
+            nhml_dois.add(doi)
+            citation = fetch_citation(doi)
+        except ExcludedPublication as error:
+            log(f"{_id}: {error}", level="WARNING")
+            warnings.append(f"{_id}: {error}")
+            continue
+        except Exception as error:
+            # Preserve the last complete output when the metadata service is unavailable.
+            log(f"Crossref lookup failed for {_id}: {error}", level="ERROR")
+            exit(1)
+
+        work_key = (
+            citation["title"].casefold(),
+            tuple(author.casefold() for author in citation["authors"]),
+            citation["publisher"].casefold(),
+            citation["date"][:4],
+        )
+        if work_key in nhml_works:
+            log(f"Duplicate publication omitted: {doi}", level="WARNING")
+            continue
+        nhml_works.add(work_key)
+
+        # Retain optional editorial fields without overriding verified bibliographic data.
+        citations.append({**source, **citation})
+        continue
 
     # manubot doesn't work without an id
     if _id:

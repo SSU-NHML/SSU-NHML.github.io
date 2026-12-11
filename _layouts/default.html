@@ -3,8 +3,12 @@
   {% include head.html %}
   <body>
     {% include header.html %}
-    <main>
-      {% include content.html content=content %}
+    <main id="main-content"{% if page.url == "/" %} class="site-home"{% endif %}>
+      {% if page.url == "/" %}
+        {{ content }}
+      {% else %}
+        {% include content.html content=content %}
+      {% endif %}
     </main>
     {% include footer.html %}
   </body>

@@ -1,0 +1,60 @@
+name: Young-Je Kwark
+photo: /images/young-je-kwark.jpg
+position: professor
+scholar: "https://scholar.google.com/citations?hl=en&user=UjoxY1MAAAAJ&view_op=list_works&sortby=pubdate"
+department: Department of Materials Science and Engineering
+university: Soongsil University
+email: ykwark@ssu.ac.kr
+phone: "+82-2-820-0621"
+office: "Room 804, Hyungnam Memorial Engineering Building"
+
+education:
+  - years: 1995–2001
+    title: Ph.D.
+    institution: University of Massachusetts Amherst
+    department: Department of Polymer Science and Engineering
+  - years: 1992–1994
+    title: M.S.
+    institution: Seoul National University
+    department: Department of Fiber and Polymer Engineering
+  - years: 1987–1992
+    title: B.S.
+    institution: Seoul National University
+    department: Department of Textile Engineering
+
+career:
+  - years: 2023–present
+    title: Professor
+    institution: Soongsil University
+    department: Department of Materials Science and Engineering
+  - years: 2018–2022
+    title: Professor
+    institution: Soongsil University
+    department: Department of Organic Materials and Fiber Engineering
+  - years: 2012–2018
+    title: Associate Professor
+    institution: Soongsil University
+    department: Department of Organic Materials and Fiber Engineering
+  - years: 2005–2012
+    title: Assistant Professor
+    institution: Soongsil University
+    department: Department of Organic Materials and Fiber Engineering
+  - years: 2001–2005
+    title: Postdoctoral Researcher
+    institution: Cornell University
+    department: Department of Materials Science and Engineering
+  - years: 1994–1995
+    title: Researcher
+    institution: Korea Institute of Science and Technology
+
+research_interests:
+  - title: Polymer Synthesis
+    topics:
+      - Photo-initiated RAFT polymerization of non-conjugated monomers
+      - Fluoropolymers for fuel cell membranes
+      - Chemical recycling of polymers
+      - Photoresists for EUV lithography
+  - title: Nanohybrid Materials
+    topics:
+      - Perovskite nanocrystals for catalysis
+      - Ceramic/metal composites for hydrogen evolution reaction (HER) catalysis

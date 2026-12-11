@@ -1,0 +1,13 @@
+{% assign topic = include.topic %}
+<div class="research-topic" aria-labelledby="chemical-recycling">
+  <figure class="research-topic-figure">
+    <img src="{{ topic.image | relative_url }}" alt="{{ topic.image_alt | escape }}" width="1542" height="1035">
+  </figure>
+  <div class="research-topic-copy">
+    <h2 id="chemical-recycling">{{ topic.title | escape }}</h2>
+    <p class="research-topic-subtitle">{{ topic.subtitle | escape }}</p>
+    {% for paragraph in topic.paragraphs %}
+      <p>{{ paragraph | escape }}</p>
+    {% endfor %}
+  </div>
+</div>

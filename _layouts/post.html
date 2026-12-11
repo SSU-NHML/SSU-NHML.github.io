@@ -1,24 +1,57 @@
 ---
 layout: default
 ---
+{% assign category = page.news_category | default: page.categories.first | default: 'Announcements' %}
+<article class="news-post">
+  <header class="news-post-header">
+    <p class="news-kicker">{{ category | escape }}{% if page.example %} <span>Example</span>{% endif %}</p>
+    <h1>{{ page.title | escape }}</h1>
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d %b %Y' }}</time>
+  </header>
 
-{% include section.html background=page.image %}
+  {% if page.example %}
+    <p class="news-notice">This is a fictional example post. Images are illustrative.</p>
+  {% endif %}
 
-<h1 class="center">{{ page.title }}</h1>
+  {% if page.image %}
+    <a class="news-cover" href="{{ page.image | relative_url }}" data-news-photo>
+      <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}">
+    </a>
+  {% endif %}
 
-{%
-  include post-info.html
-  author=page.author
-  member=page.member
-  published=page.date
-  updated=page.last_modified_at
-  tags=page.tags
-%}
+  <div class="news-post-body">
+    {{ content }}
+  </div>
 
-{% include section.html %}
+  {% if page.photos.size > 0 %}
+    <div class="news-gallery" aria-label="Photo gallery">
+      {% for photo in page.photos %}
+        <a href="{{ photo.image | relative_url }}" data-news-photo>
+          <img src="{{ photo.image | relative_url }}" alt="{{ photo.alt | default: page.title | escape }}" loading="lazy">
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
 
-{{ content }}
+  <a class="news-back" href="{{ '/news/' | relative_url }}">← Back to News &amp; Photos</a>
 
-{% include section.html %}
+  {% if page.next or page.previous %}
+    <nav class="news-adjacent" aria-label="Adjacent posts">
+      {% if page.previous %}
+        <a href="{{ page.previous.url | relative_url }}" rel="prev"><span>Previous post</span>{{ page.previous.title | escape }}</a>
+      {% endif %}
+      {% if page.next %}
+        <a href="{{ page.next.url | relative_url }}" rel="next"><span>Next post</span>{{ page.next.title | escape }}</a>
+      {% endif %}
+    </nav>
+  {% endif %}
 
-{% include post-nav.html post=page %}
+  {% if page.image or page.photos.size > 0 %}
+    <dialog class="news-lightbox" aria-label="Enlarged photo">
+      <form method="dialog">
+        <button type="submit">Close</button>
+      </form>
+      <img alt="">
+    </dialog>
+  {% endif %}
+</article>

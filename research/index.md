@@ -1,27 +1,17 @@
 ---
-title: Research
-nav:
-  order: 1
-  tooltip: Published works
+title: "Research"
 ---
 
-# {% include icon.html icon="fa-solid fa-microscope" %}Research
+{% assign research_banner = "images/research/intro-banner.png" | file_exists %}
+{% if research_banner %}
+{% include section.html size="full" %}
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-
-{% include section.html %}
-
-## Highlighted
-
-{% include citation.html lookup="Open collaborative writing with Manubot" style="rich" %}
+<div class="research-intro-banner">
+  <h1 class="research-page-title">Research</h1>
+  <img src="{{ research_banner | relative_url }}" width="1671" height="941" fetchpriority="high" alt="New bonds form, Hard ones break, Molecules find their way, Like we do.">
+</div>
 
 {% include section.html %}
+{% endif %}
 
-## All
-
-{% include search-box.html %}
-
-{% include search-info.html %}
-
-{% include list.html data="citations" component="citation" style="rich" %}
+{% include research-topic.html topic=site.data.chemical_recycling %}

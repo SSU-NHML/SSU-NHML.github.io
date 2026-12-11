@@ -1,0 +1,127 @@
+---
+---
+.professor-profile,
+.professor-profile p {
+  text-align: left;
+}
+
+.professor-intro {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--light-gray);
+}
+
+.professor-intro-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.professor-intro h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -.05em;
+  line-height: 1.08;
+  text-align: left;
+  text-transform: none;
+}
+
+.professor-intro p {
+  margin: .5rem 0 0;
+  line-height: 1.5;
+}
+
+.professor-position {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.professor-education {
+  margin-top: auto;
+  padding-top: 1.75rem;
+}
+
+.professor-education .professor-timeline li {
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+}
+
+.professor-education .professor-timeline li:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.professor-photo {
+  align-self: flex-start;
+  flex: none;
+  width: min(46%, 28rem);
+  height: auto;
+  border-radius: 6px;
+}
+
+.professor-details {
+  margin-top: 2rem;
+}
+
+.professor-profile h2 {
+  margin: 0 0 .85rem;
+  padding: 0;
+  border: 0;
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+
+.professor-section + .professor-section {
+  margin-top: 1.6rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--light-gray);
+}
+
+.professor-section h3 {
+  margin: 1rem 0 .35rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.professor-profile .professor-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.professor-timeline li {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: .5rem 1rem;
+  padding: .55rem 0;
+  line-height: 1.5;
+}
+
+.professor-years {
+  color: var(--dark-gray);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1023px) {
+  .professor-intro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .professor-photo {
+    width: min(100%, 24rem);
+  }
+}
+
+@media (max-width: 650px) {
+  .professor-timeline li,
+  .professor-education .professor-timeline li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .15rem;
+  }
+}

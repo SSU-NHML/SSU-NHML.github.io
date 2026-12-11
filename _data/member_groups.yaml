@@ -1,0 +1,10 @@
+- id: postdoc
+  title: Postdoctoral Researchers
+- id: phd
+  title: Ph. D Course
+- id: ms
+  title: Master Course
+- id: undergrad
+  title: Undergraduate
+- id: alum
+  title: Alumni

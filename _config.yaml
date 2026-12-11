@@ -1,19 +1,8 @@
 # site properties and page defaults
 title: SSU-NHML
-subtitle: 
-description: An engaging 1-3 sentence description of your lab.
-header: images/background.jpg
-footer: images/background.jpg
+description: Nano Hybrid Materials Laboratory at Soongsil University.
+logo: /images/nhml-logo.png
 proofer: false
-
-# site social media and other links
-links:
-  email: contact@SSU-NHML.com
-  orcid: 0000-0001-8713-9213
-  google-scholar: ETJoidYAAAAJ
-  github: SSU-NHML
-  twitter: SSU-NHML
-  youtube: SSU-NHML
 
 ### jekyll settings
 
@@ -34,6 +23,7 @@ defaults:
       type: "posts"
     values:
       layout: post
+      permalink: /news/:year/:month/:day/:title/
 
 collections:
   # generate page for each member

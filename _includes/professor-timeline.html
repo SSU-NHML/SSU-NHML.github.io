@@ -1,0 +1,12 @@
+<ul class="professor-timeline">
+  {% for entry in include.entries %}
+    <li>
+      <span class="professor-years">{{ entry.years | escape }}</span>
+      <div>
+        <strong>{{ entry.title | escape }}</strong>
+        <div>{{ entry.institution | escape }}</div>
+        {% if entry.department %}<div>{{ entry.department | escape }}</div>{% endif %}
+      </div>
+    </li>
+  {% endfor %}
+</ul>

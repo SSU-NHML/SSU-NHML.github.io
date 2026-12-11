@@ -47,16 +47,32 @@
         {% endif %}
         tabindex="0"
       >
-        {{
-          citation.authors
-          | join: ","
-          | split: ","
-          | array_carve: 5
-          | join: ", "
-          | markdownify
-          | remove: "<p>" | remove: "</p>"
-          | default: "[no author info]"
-        }}
+        {% if include.highlight_lab_authors and citation.authors.size > 0 %}
+          {% for author in citation.authors -%}
+            {% assign author_key = author | downcase | remove: " " | remove: "-" | remove: "‐" | remove: "‑" %}
+            {% assign highlight = false %}
+            {% for lab_author in site.data.nhml_authors %}
+              {% assign lab_key = lab_author | downcase | remove: " " | remove: "-" | remove: "‐" | remove: "‑" %}
+              {% if author_key == lab_key %}
+                {% assign highlight = true %}
+                {% break %}
+              {% endif %}
+            {% endfor %}
+            {%- if highlight -%}<strong>{{ author | escape }}</strong>{%- else -%}{{ author | escape }}{%- endif -%}
+            {%- unless forloop.last %}, {% endunless -%}
+          {%- endfor %}
+        {% else %}
+          {{
+            citation.authors
+            | join: ","
+            | split: ","
+            | array_carve: 5
+            | join: ", "
+            | markdownify
+            | remove: "<p>" | remove: "</p>"
+            | default: "[no author info]"
+          }}
+        {% endif %}
       </div>
 
       <div class="citation-details">
@@ -65,9 +81,13 @@
         </span>
         &nbsp;·&nbsp;
         <span class="citation-date">
-          {{- citation.date | default: "[no date info]" | date: "%d %b %Y" -}}
+          {%- assign date_format = citation.date_format | default: "%d %b %Y" -%}
+          {{- citation.date | default: "[no date info]" | date: date_format -}}
         </span>
         &nbsp;·&nbsp;
+        {% if citation.volume %}Vol. {{ citation.volume | escape }}&nbsp;·&nbsp;{% endif %}
+        {% if citation.issue %}No. {{ citation.issue | escape }}&nbsp;·&nbsp;{% endif %}
+        {% if citation.pages %}pp. {{ citation.pages | escape }}&nbsp;·&nbsp;{% endif %}
         <span class="citation-id">
           {{- citation.id | default: "[no id info]" -}}
         </span>
