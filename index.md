@@ -13,10 +13,10 @@
     </div>
     <figure class="hero-figure">
       {% if site.data.lab.hero_image %}
-        <img class="hero-image" src="{{ site.data.lab.hero_image | relative_url }}" alt="{{ site.data.lab.hero_alt | escape }}" fetchpriority="high">
+        {% include responsive-image.html class="hero-image" src=site.data.lab.hero_image alt=site.data.lab.hero_alt priority="high" sizes="(max-width: 700px) 92vw, (max-width: 1350px) 45vw, 570px" %}
       {% else %}
         <div class="hero-artwork">
-          <img src="{{ site.logo | relative_url }}" width="227" height="137" alt="NHML molecular logo">
+          {% include responsive-image.html src=site.logo alt="NHML molecular logo" priority="high" sizes="(max-width: 700px) 53vw, 290px" width=227 height=137 %}
         </div>
         <figcaption>Research image forthcoming</figcaption>
       {% endif %}
@@ -84,7 +84,7 @@
   <div class="site-container home-lab-photo-inner">
     <h2 id="lab-photo-title">Life in the lab</h2>
     {% if site.data.lab.photo %}
-      <img src="{{ site.data.lab.photo | relative_url }}" alt="{{ site.data.lab.photo_alt | escape }}" loading="lazy">
+      {% include responsive-image.html src=site.data.lab.photo alt=site.data.lab.photo_alt loading="lazy" sizes="(max-width: 1350px) 92vw, 1240px" %}
     {% else %}
       <p>A laboratory photo is forthcoming.</p>
     {% endif %}

@@ -37,6 +37,7 @@
   display: block;
   flex: none;
   width: clamp(64px, 15vw, 106px);
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center top;

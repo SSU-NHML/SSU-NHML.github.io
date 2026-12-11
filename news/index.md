@@ -21,7 +21,12 @@ title: News & Photos
       {% assign category = post.news_category | default: post.categories.first | default: 'Announcements' %}
       <article class="news-row" data-news-category="{{ category | slugify }}">
         <a class="news-row-link" href="{{ post.url | relative_url }}" aria-label="{{ post.title | escape }}">
-          <img class="news-thumb" src="{{ post.image | default: '/images/photo.jpg' | relative_url }}" alt="" loading="lazy" width="767" height="340">
+          {% assign thumbnail = post.image | default: '/images/photo.jpg' %}
+          {% if forloop.first %}
+            {% include responsive-image.html class="news-thumb" src=thumbnail alt="" priority="high" sizes="(max-width: 550px) calc(100vw - 80px), (max-width: 1080px) 29vw, 290px" %}
+          {% else %}
+            {% include responsive-image.html class="news-thumb" src=thumbnail alt="" loading="lazy" sizes="(max-width: 550px) calc(100vw - 80px), (max-width: 1080px) 29vw, 290px" %}
+          {% endif %}
           <div class="news-row-copy">
             <p class="news-kicker">{{ category | escape }}{% if post.example %} <span>Example</span>{% endif %}</p>
             <h2>{{ post.title | escape }}</h2>

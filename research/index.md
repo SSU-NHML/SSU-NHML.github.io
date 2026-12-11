@@ -8,7 +8,7 @@ title: "Research"
 
 <div class="research-intro-banner">
   <h1 class="research-page-title">Research</h1>
-  <img src="{{ research_banner | relative_url }}" width="1671" height="941" fetchpriority="high" alt="New bonds form, Hard ones break, Molecules find their way, Like we do.">
+  {% include responsive-image.html src=research_banner width=1671 height=941 priority="high" sizes="100vw" alt="New bonds form, Hard ones break, Molecules find their way, Like we do." %}
 </div>
 
 {% include section.html %}

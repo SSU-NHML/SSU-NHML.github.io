@@ -5,6 +5,7 @@ title: Lab Members
 <div class="lab-members-page">
   <h1>Lab Members</h1>
   {% assign members = site.members | where_exp: 'member', 'member.published != false' | sort: 'order' %}
+  {% assign first_portrait = true %}
   {% for group in site.data.member_groups %}
     {% if group.id == 'alum' %}
       {% assign group_members = members | where: 'group', 'alum' %}
@@ -18,7 +19,13 @@ title: Lab Members
           {% for member in group_members %}
             <li class="lab-member-card">
               {% if member.image %}
-                <img src="{{ member.image | relative_url }}" alt="{{ member.name | escape }}" loading="lazy">
+                {% if first_portrait %}
+                  {% assign portrait_loading = 'eager' %}
+                  {% assign first_portrait = false %}
+                {% else %}
+                  {% assign portrait_loading = 'lazy' %}
+                {% endif %}
+                {% include responsive-image.html src=member.image alt=member.name loading=portrait_loading sizes="(max-width: 426px) 64px, (max-width: 706px) 15vw, 106px" %}
               {% endif %}
               <div class="lab-member-info">
                 <h3>{{ member.name | escape }}</h3>

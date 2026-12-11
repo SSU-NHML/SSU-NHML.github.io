@@ -1,9 +1,11 @@
-<!-- third party styles -->
+{% if content contains "highlighter-rouge" %}
 <!-- https://stylishthemes.github.io/Syntax-Themes/pygments/ -->
 <link 
   href="https://cdn.jsdelivr.net/gh/StylishThemes/Syntax-Themes/pygments/css-github/pygments-tomorrow-night-eighties.css"
   rel="stylesheet"
 />
+
+{% endif %}
 
 <!-- include all sass in styles folder -->
 {% assign styles = site.pages

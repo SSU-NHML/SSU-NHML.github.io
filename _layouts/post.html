@@ -15,7 +15,8 @@ layout: default
 
   {% if page.image %}
     <a class="news-cover" href="{{ page.image | relative_url }}" data-news-photo>
-      <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}">
+      {% assign cover_alt = page.image_alt | default: page.title %}
+      {% include responsive-image.html src=page.image alt=cover_alt priority="high" sizes="(max-width: 1080px) calc(100vw - 80px), 1000px" %}
     </a>
   {% endif %}
 
@@ -27,7 +28,8 @@ layout: default
     <div class="news-gallery" aria-label="Photo gallery">
       {% for photo in page.photos %}
         <a href="{{ photo.image | relative_url }}" data-news-photo>
-          <img src="{{ photo.image | relative_url }}" alt="{{ photo.alt | default: page.title | escape }}" loading="lazy">
+          {% assign gallery_alt = photo.alt | default: page.title %}
+          {% include responsive-image.html src=photo.image alt=gallery_alt loading="lazy" sizes="(max-width: 600px) calc(100vw - 80px), 480px" %}
         </a>
       {% endfor %}
     </div>

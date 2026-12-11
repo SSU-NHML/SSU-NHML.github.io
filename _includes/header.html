@@ -2,7 +2,7 @@
 <header class="site-header">
   <div class="site-header-inner">
     <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="SSU-NHML home">
-      <img src="{{ site.logo | relative_url }}" width="227" height="137" alt="">
+      {% include responsive-image.html src=site.logo alt="" sizes="(max-width: 1085px) 76px, (max-width: 1370px) 7vw, 96px" width=227 height=137 %}
       <span><strong>NHML</strong><small>Soongsil University</small></span>
     </a>
     <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" hidden>Menu</button>

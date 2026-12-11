@@ -41,3 +41,20 @@ under `/news/` and adds it to the listing automatically. The six demonstration
 posts use `example: true`, which adds a public example label and keeps the posts
 out of the Home page’s recent-news list. Delete the demonstration posts when
 the real posts are ready.
+
+### Responsive images
+
+The Home, Research, Professor, Lab Members and News templates use a shared
+responsive image include. For a new CMS image, retain the original under
+`images/` for gallery zoom and generate static WebP sizes locally:
+
+```sh
+python3 _tools/optimize_images.py --widths 320,640,960,1280 images/news/new-photo.jpg
+```
+
+This uses ImageMagick and updates `_data/image_variants.json`. Commit the
+manifest and generated files under `images/responsive/` alongside the original.
+Use smaller widths such as `112,224,336` for member portraits. An upload without
+variants still renders using its original URL; generation is optional and does
+not add a deploy-time dependency. Keep meaningful alt text in the post or
+profile data.

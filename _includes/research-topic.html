@@ -1,7 +1,7 @@
 {% assign topic = include.topic %}
 <div class="research-topic" aria-labelledby="chemical-recycling">
   <figure class="research-topic-figure">
-    <img src="{{ topic.image | relative_url }}" alt="{{ topic.image_alt | escape }}" width="1542" height="1035">
+    {% include responsive-image.html src=topic.image alt=topic.image_alt loading="lazy" sizes="(max-width: 720px) calc(100vw - 80px), (max-width: 1080px) 48vw, 520px" width=1542 height=1035 %}
   </figure>
   <div class="research-topic-copy">
     <h2 id="chemical-recycling">{{ topic.title | escape }}</h2>

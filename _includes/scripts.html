@@ -1,10 +1,13 @@
-<!-- third party scripts -->
+{% if content contains 'data-tooltip' %}
 <script src="https://unpkg.com/@popperjs/core@2" defer></script>
 <script src="https://unpkg.com/tippy.js@6" defer></script>
+{% endif %}
+{% if content contains 'class="search-box"' %}
 <script src="https://unpkg.com/mark.js@8" defer></script>
+{% endif %}
 
 <!-- include all js in scripts folder -->
 {% assign scripts = site.static_files | where_exp: "file", "file.path contains '/_scripts'" %}
 {% for script in scripts %}
-  <script src="{{ script.path | relative_url }}"{% if script.name == "navigation.js" or script.name == "news.js" %} defer{% endif %}></script>
+  <script src="{{ script.path | relative_url }}"{% unless script.name == "dark-mode.js" %} defer{% endunless %}></script>
 {% endfor %}

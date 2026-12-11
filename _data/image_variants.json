@@ -1,0 +1,294 @@
+{
+  "images/members/hunhee-han.jpg": {
+    "height": 531,
+    "variants": [
+      {
+        "url": "/images/responsive/members/hunhee-han.jpg-112.webp",
+        "width": 112
+      },
+      {
+        "url": "/images/responsive/members/hunhee-han.jpg-224.webp",
+        "width": 224
+      },
+      {
+        "url": "/images/responsive/members/hunhee-han.jpg-336.webp",
+        "width": 336
+      }
+    ],
+    "width": 413
+  },
+  "images/members/hyeongyeol-seo.jpg": {
+    "height": 1707,
+    "variants": [
+      {
+        "url": "/images/responsive/members/hyeongyeol-seo.jpg-112.webp",
+        "width": 112
+      },
+      {
+        "url": "/images/responsive/members/hyeongyeol-seo.jpg-224.webp",
+        "width": 224
+      },
+      {
+        "url": "/images/responsive/members/hyeongyeol-seo.jpg-336.webp",
+        "width": 336
+      }
+    ],
+    "width": 1280
+  },
+  "images/members/jaewon-lee.png": {
+    "height": 1536,
+    "variants": [
+      {
+        "url": "/images/responsive/members/jaewon-lee.png-112.webp",
+        "width": 112
+      },
+      {
+        "url": "/images/responsive/members/jaewon-lee.png-224.webp",
+        "width": 224
+      },
+      {
+        "url": "/images/responsive/members/jaewon-lee.png-336.webp",
+        "width": 336
+      }
+    ],
+    "width": 1024
+  },
+  "images/members/seung-o-choi.jpg": {
+    "height": 472,
+    "variants": [
+      {
+        "url": "/images/responsive/members/seung-o-choi.jpg-112.webp",
+        "width": 112
+      },
+      {
+        "url": "/images/responsive/members/seung-o-choi.jpg-224.webp",
+        "width": 224
+      },
+      {
+        "url": "/images/responsive/members/seung-o-choi.jpg-336.webp",
+        "width": 336
+      }
+    ],
+    "width": 354
+  },
+  "images/members/soyeon-lee.jpg": {
+    "height": 450,
+    "variants": [
+      {
+        "url": "/images/responsive/members/soyeon-lee.jpg-112.webp",
+        "width": 112
+      },
+      {
+        "url": "/images/responsive/members/soyeon-lee.jpg-224.webp",
+        "width": 224
+      },
+      {
+        "url": "/images/responsive/members/soyeon-lee.jpg-336.webp",
+        "width": 336
+      }
+    ],
+    "width": 350
+  },
+  "images/members/yerin-kim.jpg": {
+    "height": 709,
+    "variants": [
+      {
+        "url": "/images/responsive/members/yerin-kim.jpg-112.webp",
+        "width": 112
+      },
+      {
+        "url": "/images/responsive/members/yerin-kim.jpg-224.webp",
+        "width": 224
+      },
+      {
+        "url": "/images/responsive/members/yerin-kim.jpg-336.webp",
+        "width": 336
+      }
+    ],
+    "width": 531
+  },
+  "images/news/examples/congratulations-to-our-graduate.webp": {
+    "height": 340,
+    "variants": [
+      {
+        "url": "/images/responsive/news/examples/congratulations-to-our-graduate.webp-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/images/responsive/news/examples/congratulations-to-our-graduate.webp-480.webp",
+        "width": 480
+      },
+      {
+        "url": "/images/news/examples/congratulations-to-our-graduate.webp",
+        "width": 767
+      }
+    ],
+    "width": 767
+  },
+  "images/news/examples/international-conference-presentation.webp": {
+    "height": 340,
+    "variants": [
+      {
+        "url": "/images/responsive/news/examples/international-conference-presentation.webp-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/images/responsive/news/examples/international-conference-presentation.webp-480.webp",
+        "width": 480
+      },
+      {
+        "url": "/images/news/examples/international-conference-presentation.webp",
+        "width": 767
+      }
+    ],
+    "width": 767
+  },
+  "images/news/examples/laboratory-group-dinner.webp": {
+    "height": 340,
+    "variants": [
+      {
+        "url": "/images/responsive/news/examples/laboratory-group-dinner.webp-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/images/responsive/news/examples/laboratory-group-dinner.webp-480.webp",
+        "width": 480
+      },
+      {
+        "url": "/images/news/examples/laboratory-group-dinner.webp",
+        "width": 767
+      }
+    ],
+    "width": 767
+  },
+  "images/news/examples/new-research-article-published.webp": {
+    "height": 340,
+    "variants": [
+      {
+        "url": "/images/responsive/news/examples/new-research-article-published.webp-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/images/responsive/news/examples/new-research-article-published.webp-480.webp",
+        "width": 480
+      },
+      {
+        "url": "/images/news/examples/new-research-article-published.webp",
+        "width": 767
+      }
+    ],
+    "width": 767
+  },
+  "images/news/examples/outstanding-research-award.webp": {
+    "height": 340,
+    "variants": [
+      {
+        "url": "/images/responsive/news/examples/outstanding-research-award.webp-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/images/responsive/news/examples/outstanding-research-award.webp-480.webp",
+        "width": 480
+      },
+      {
+        "url": "/images/news/examples/outstanding-research-award.webp",
+        "width": 767
+      }
+    ],
+    "width": 767
+  },
+  "images/news/examples/welcoming-new-lab-members.webp": {
+    "height": 340,
+    "variants": [
+      {
+        "url": "/images/responsive/news/examples/welcoming-new-lab-members.webp-320.webp",
+        "width": 320
+      },
+      {
+        "url": "/images/responsive/news/examples/welcoming-new-lab-members.webp-480.webp",
+        "width": 480
+      },
+      {
+        "url": "/images/news/examples/welcoming-new-lab-members.webp",
+        "width": 767
+      }
+    ],
+    "width": 767
+  },
+  "images/nhml-logo.png": {
+    "height": 137,
+    "variants": [
+      {
+        "url": "/images/responsive/nhml-logo.png-128.webp",
+        "width": 128
+      },
+      {
+        "url": "/images/responsive/nhml-logo.png-227.webp",
+        "width": 227
+      }
+    ],
+    "width": 227
+  },
+  "images/research/chemical-recycling.png": {
+    "height": 1035,
+    "variants": [
+      {
+        "url": "/images/responsive/research/chemical-recycling.png-380.webp",
+        "width": 380
+      },
+      {
+        "url": "/images/responsive/research/chemical-recycling.png-600.webp",
+        "width": 600
+      },
+      {
+        "url": "/images/responsive/research/chemical-recycling.png-1000.webp",
+        "width": 1000
+      },
+      {
+        "url": "/images/responsive/research/chemical-recycling.png-1542.webp",
+        "width": 1542
+      }
+    ],
+    "width": 1542
+  },
+  "images/research/intro-banner.png": {
+    "height": 941,
+    "variants": [
+      {
+        "url": "/images/responsive/research/intro-banner.png-480.webp",
+        "width": 480
+      },
+      {
+        "url": "/images/responsive/research/intro-banner.png-800.webp",
+        "width": 800
+      },
+      {
+        "url": "/images/responsive/research/intro-banner.png-1200.webp",
+        "width": 1200
+      },
+      {
+        "url": "/images/responsive/research/intro-banner.png-1671.webp",
+        "width": 1671
+      }
+    ],
+    "width": 1671
+  },
+  "images/young-je-kwark.jpg": {
+    "height": 864,
+    "variants": [
+      {
+        "url": "/images/responsive/young-je-kwark.jpg-280.webp",
+        "width": 280
+      },
+      {
+        "url": "/images/responsive/young-je-kwark.jpg-448.webp",
+        "width": 448
+      },
+      {
+        "url": "/images/responsive/young-je-kwark.jpg-740.webp",
+        "width": 740
+      }
+    ],
+    "width": 740
+  }
+}
