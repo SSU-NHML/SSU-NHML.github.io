@@ -11,4 +11,32 @@ body {
   line-height: var(--compact);
 }
 
+:focus-visible {
+  outline: 3px solid var(--brand-blue);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition: 0s;
+  }
+}
+.link-arrow {
+  display: inline-block;
+  width: 0.48em;
+  height: 0.48em;
+  margin-inline: 0.15em;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  vertical-align: 0.15em;
+}
+
+.link-arrow::after {
+  display: block;
+  width: 0.63em;
+  border-top: 1.5px solid currentColor;
+  transform: translate(-0.1em, 0.19em) rotate(-45deg);
+  content: "";
+}
+
 /*# sourceMappingURL=body.css.map */

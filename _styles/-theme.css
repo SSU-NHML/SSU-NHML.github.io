@@ -1,17 +1,17 @@
 [data-dark=false] {
-  --primary: #0795d9;
-  --secondary: #7dd3fc;
-  --text: #000000;
+  --primary: #0066a8;
+  --secondary: #bcefeb;
+  --text: #10253e;
   --background: #ffffff;
-  --background-alt: #fafafa;
-  --light-gray: #e0e0e0;
+  --background-alt: #f3f7fa;
+  --light-gray: #dce5eb;
   --gray: #808080;
-  --dark-gray: #404040;
+  --dark-gray: #485d70;
   --overlay: #00000020;
 }
 
 [data-dark=true] {
-  --primary: #0795d9;
+  --primary: #7bc9ff;
   --secondary: #075985;
   --text: #ffffff;
   --background: #181818;
@@ -23,6 +23,11 @@
 }
 
 :root {
+  --brand-navy: #10253e;
+  --brand-blue: #0070c0;
+  --brand-teal: #08968f;
+  --site-width: 1240px;
+  --site-gutter: clamp(1.25rem, 4vw, 3rem);
   --title: "Barlow", sans-serif;
   --heading: "Barlow", sans-serif;
   --body: "Barlow", sans-serif;

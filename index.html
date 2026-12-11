@@ -2,6 +2,7 @@
 <html lang="en" data-dark="false">
   <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
   <!--
   put your analytics (e.g. Google Analytics) tracking code here
 -->
@@ -36,32 +37,27 @@
 
 
 
-
-
-
-
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>SSU-NHML</title>
 
-<link rel="icon" href="/images/icon.png">
+<link rel="icon" href="/images/nhml-logo.png">
 
 <meta name="title" content="">
-<meta name="description" content="An engaging 1-3 sentence description of your lab.">
+<meta name="description" content="Nano Hybrid Materials Laboratory at Soongsil University.">
 
 <meta property="og:title" content="">
 <meta property="og:site_title" content="SSU-NHML">
-<meta property="og:description" content="An engaging 1-3 sentence description of your lab.">
+<meta property="og:description" content="Nano Hybrid Materials Laboratory at Soongsil University.">
 <meta property="og:url" content="https://ssu-nhml.github.io">
-<meta property="og:image" content="/images/share.jpg">
+<meta property="og:image" content="https://ssu-nhml.github.io/images/nhml-logo.png">
 <meta property="og:locale" content="en_US">
 
 <meta property="twitter:title" content="">
-<meta property="twitter:description" content="An engaging 1-3 sentence description of your lab.">
+<meta property="twitter:description" content="Nano Hybrid Materials Laboratory at Soongsil University.">
 <meta property="twitter:url" content="https://ssu-nhml.github.io">
 <meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:image" content="/images/share.jpg">
+<meta property="twitter:image" content="https://ssu-nhml.github.io/images/nhml-logo.png">
 
 
   <meta property="og:type" content="website">
@@ -74,11 +70,11 @@
       "@type": "WebSite",
     
     "name": "",
-    "description": "An engaging 1-3 sentence description of your lab.",
+    "description": "Nano Hybrid Materials Laboratory at Soongsil University.",
     "headline": "",
     "publisher": {
       "@type": "Organization",
-      "logo": { "@type": "ImageObject", "url": "/images/icon.png" }
+      "logo": { "@type": "ImageObject", "url": "/images/nhml-logo.png" }
     },
     "url": "https://ssu-nhml.github.io"
   }
@@ -159,6 +155,10 @@
   
 
   
+    <link href="/_styles/contact.css" rel="stylesheet">
+  
+
+  
     <link href="/_styles/dark-toggle.css" rel="stylesheet">
   
 
@@ -207,11 +207,19 @@
   
 
   
+    <link href="/_styles/home.css" rel="stylesheet">
+  
+
+  
     <link href="/_styles/icon.css" rel="stylesheet">
   
 
   
     <link href="/_styles/image.css" rel="stylesheet">
+  
+
+  
+    <link href="/_styles/lab-members.css" rel="stylesheet">
   
 
   
@@ -224,6 +232,10 @@
 
   
     <link href="/_styles/main.css" rel="stylesheet">
+  
+
+  
+    <link href="/_styles/news.css" rel="stylesheet">
   
 
   
@@ -247,7 +259,19 @@
   
 
   
+    <link href="/_styles/professor.css" rel="stylesheet">
+  
+
+  
+    <link href="/_styles/publications.css" rel="stylesheet">
+  
+
+  
     <link href="/_styles/quote.css" rel="stylesheet">
+  
+
+  
+    <link href="/_styles/research-topic.css" rel="stylesheet">
   
 
   
@@ -340,6 +364,10 @@
 
   
 
+  
+
+  
+
 
 <!-- include all css in styles folder -->
 
@@ -359,6 +387,10 @@
 
   <script src="/_scripts/fetch-tags.js"></script>
 
+  <script src="/_scripts/navigation.js" defer></script>
+
+  <script src="/_scripts/news.js" defer></script>
+
   <script src="/_scripts/search.js"></script>
 
   <script src="/_scripts/site-search.js"></script>
@@ -371,353 +403,135 @@
 </head>
 
   <body>
-    
-
-
-
-
-
-
-
-<header class="background" style="--image: url('/images/background.jpg')" data-dark="true" data-big>
-  <a href="/" class="home">
-    
-      <span class="logo">
-        
-          <svg xmlns="http://www.w3.org/2000/svg" viewbox="-40 -60 80 100">
-  <style>
-    .bubble {
-      animation: float 2s ease-out both infinite var(--delay);
-    }
-    @keyframes float {
-      0% {
-        opacity: 0;
-      }
-      50% {
-        transform: translateY(0);
-        opacity: 0;
-      }
-      75% {
-        opacity: 1;
-      }
-      100% {
-        opacity: 0;
-        transform: translateY(-40px);
-      }
-    }
-  </style>
-  <g fill="currentColor" opacity="0.5">
-    <circle class="bubble" cx="0" cy="-10" r="3" style="--delay: 0.1s"></circle>
-    <circle class="bubble" cx="0" cy="-10" r="3" style="--delay: 0.4s"></circle>
-    <circle class="bubble" cx="0" cy="-10" r="3" style="--delay: 1.1s"></circle>
-  </g>
-  <path fill="#38bdf8" d="
-      M 0 -22.5
-      L -19.5 -11.25
-      L -19.5 11.25
-      L 0 22.5
-      L 19.5 11.25
-      L 19.5 -11.25
-      z
-    "></path>
-  <path fill="#bae6fd" d="
-      M 0 -22.5
-      L -19.5 -11.25
-      L 0 0
-      L 19.5 -11.25
-      z
-    "></path>
-  <path fill="none" stroke="currentColor" stroke-width="5" d="
-      M -18 -53
-      L -10 -53
-      L -10 -29.2
-      L -30.3 -17.5
-      L -30.3 17.5
-      L 0 35
-      L 30.3 17.5
-      L 30.3 -17.5
-      L 10 -29.2
-      L 10 -53
-      L 18 -53
-    "></path>
-</svg>
-
-        
-      </span>
-    
-    
-      <span class="title-text" data-tooltip="Home">
-        
-          <span class="title">SSU-NHML</span>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="/" aria-label="SSU-NHML home">
+      <img src="/images/nhml-logo.png" width="227" height="137" alt="">
+      <span><strong>NHML</strong><small>Soongsil University</small></span>
+    </a>
+    <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" hidden>Menu</button>
+    <nav id="site-navigation" class="site-navigation" aria-label="Main navigation">
+      
         
         
-      </span>
-    
-  </a>
-
-  <input class="nav-toggle" type="checkbox" aria-label="show/hide nav">
-
-  <nav>
-    
-    
+        <a href="/" aria-current="page">Home</a>
       
-        <a href="/research/" data-tooltip="Published works">
-          Research
-        </a>
+        
+        
+        <a href="/research/">Research</a>
       
-    
+        
+        
+        <a href="/professor/">Professor</a>
       
-        <a href="/projects/" data-tooltip="Software, datasets, and more">
-          Projects
-        </a>
+        
+        
+        <a href="/lab-members/">Lab Members</a>
       
-    
+        
+        
+        <a href="/publications/">Publications</a>
       
-        <a href="/team/" data-tooltip="About our team">
-          Team
-        </a>
+        
+        
+        <a href="/news/">News &amp; Photos</a>
       
-    
+        
+        
+        <a href="/contact/">Contact</a>
       
-        <a href="/blog/" data-tooltip="Musings and miscellany">
-          Blog
-        </a>
-      
-    
-      
-        <a href="/contact/" data-tooltip="Email, address, and location">
-          Contact
-        </a>
-      
-    
-  </nav>
+    </nav>
+  </div>
 </header>
 
-    <main>
-      <!--
-  modify main content of page:
-  - add section breaks
-  - attach section properties
-  - filter out blank sections
--->
-
-
-
-
-
-
-  
-  
-  
-
-  <section class="background" data-size="page">
-    <h1 id="ssu-nhmls-website">SSU-NHML’s Website</h1>
-
-<p>An engaging 1-3 sentence description of your lab.</p>
-  </section>
-
-  
-  
-  
-
-  <section class="background" data-size="page">
-    <!--
-  <background></background>
-  <dark></dark>
-  <size></size>
--->
-
-<h2 id="highlights">Highlights</h2>
-
-<div class="feature">
-  <a href="/research" class="feature-image" aria-label="Our Research">
-    <img src="/images/photo.jpg" loading="lazy" alt="Our Research" onerror="this.src = '/images/fallback.svg'; this.onerror = null;">
-  </a>
-  <div class="feature-text">
-    
-      <p class="feature-title">Our Research</p>
-    
-    
-<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-
-<div class="button-wrapper">
-    <a class="button" href="/research" data-style="bare" data-flip="" aria-label="fa-solid fa-arrow-right">
-      <i class="icon fa-solid fa-arrow-right"></i>
+    <main id="main-content" class="site-home">
       
-        <span>See our publications</span>
-      
-    </a>
-  </div>
-
-
-  </div>
-</div>
-
-<div class="feature" data-flip="">
-  <a href="/projects" class="feature-image" aria-label="Our Projects">
-    <img src="/images/photo.jpg" loading="lazy" alt="Our Projects" onerror="this.src = '/images/fallback.svg'; this.onerror = null;">
-  </a>
-  <div class="feature-text">
-    
-      <p class="feature-title">Our Projects</p>
-    
-    
-<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-
-<div class="button-wrapper">
-    <a class="button" href="/projects" data-style="bare" data-flip="" aria-label="fa-solid fa-arrow-right">
-      <i class="icon fa-solid fa-arrow-right"></i>
-      
-        <span>Browse our projects</span>
-      
-    </a>
-  </div>
-
-
-  </div>
-</div>
-
-<div class="feature">
-  <a href="/team" class="feature-image" aria-label="Our Team">
-    <img src="/images/photo.jpg" loading="lazy" alt="Our Team" onerror="this.src = '/images/fallback.svg'; this.onerror = null;">
-  </a>
-  <div class="feature-text">
-    
-      <p class="feature-title">Our Team</p>
-    
-    
-<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-
-<div class="button-wrapper">
-    <a class="button" href="/team" data-style="bare" data-flip="" aria-label="fa-solid fa-arrow-right">
-      <i class="icon fa-solid fa-arrow-right"></i>
-      
-        <span>Meet our team</span>
-      
-    </a>
-  </div>
-
-
-  </div>
-</div>
-  </section>
-
-
-    </main>
-    
-
-
-<footer class="background" style="--image: url('/images/background.jpg')" data-dark="true" data-size="wide">
-  <!--
-    <div>
-      Extra details like contact info or address
+        <section class="home-hero" aria-labelledby="home-title">
+  <div class="site-container hero-grid">
+    <div class="hero-copy">
+      <p class="hero-affiliation">Soongsil University</p>
+      <h1 id="home-title">Nano Hybrid<br> Materials Laboratory</h1>
+      <p class="hero-department">Department of Materials Science and Engineering</p>
+      <div class="hero-actions">
+        <a class="hero-button" href="/research/">Explore research <span class="link-arrow" aria-hidden="true"></span></a>
+        <a class="text-link" href="/lab-members/">Meet the team <span class="link-arrow" aria-hidden="true"></span></a>
+      </div>
     </div>
-  -->
-
-  <div>
-    
+    <figure class="hero-figure">
       
+        <div class="hero-artwork">
+          <img src="/images/nhml-logo.png" width="227" height="137" alt="NHML molecular logo">
+        </div>
+        <figcaption>Research image forthcoming</figcaption>
       
-      
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="mailto:contact@SSU-NHML.com" data-tooltip="Email" data-style="bare" aria-label="Email">
-      <i class="icon fa-solid fa-envelope"></i>
-      
-    </a>
+    </figure>
   </div>
+</section>
 
-
-    
-      
-      
-      
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="https://orcid.org/0000-0001-8713-9213" data-tooltip="ORCID" data-style="bare" aria-label="ORCID">
-      <i class="icon fa-brands fa-orcid"></i>
-      
-    </a>
+<section class="home-overview" aria-label="Laboratory overview">
+  <div class="site-container overview-grid">
+    <div>
+      <h2>About the lab</h2>
+      <p>YJ-Group specialize in the synthesis and application of advanced polymer and nanohybrid materials for a range of cutting-edge applications. Our team of experts is committed to pushing the boundaries of materials science through innovative research and development.</p>
+    </div>
+    <div>
+      <h2>Research areas</h2>
+      <p>Research areas and graphical abstracts are forthcoming.</p>
+      <a class="text-link" href="/research/">Research overview <span class="link-arrow" aria-hidden="true"></span></a>
+    </div>
   </div>
+</section>
 
-
+<section class="home-updates" aria-label="Publications and news">
+  <div class="site-container overview-grid">
     
-      
-      
-      
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="https://scholar.google.com/citations?user=ETJoidYAAAAJ" data-tooltip="Google Scholar" data-style="bare" aria-label="Google Scholar">
-      <i class="icon fa-brands fa-google"></i>
-      
-    </a>
-  </div>
-
-
     
+    <div>
+      
+        <h2>Selected publications</h2>
       
       
       
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="https://github.com/SSU-NHML" data-tooltip="GitHub" data-style="bare" aria-label="GitHub">
-      <i class="icon fa-brands fa-github"></i>
       
-    </a>
+        <p>The laboratory’s publication list is forthcoming.</p>
+      
+      <a class="text-link" href="/publications/">View publications <span class="link-arrow" aria-hidden="true"></span></a>
+    </div>
+    <div>
+      <h2>Recent news</h2>
+      
+      
+        <p>Lab news and event photos are forthcoming.</p>
+      
+      <a class="text-link" href="/news/">News &amp; photos <span class="link-arrow" aria-hidden="true"></span></a>
+    </div>
   </div>
+</section>
 
-
+<section class="home-lab-photo" aria-labelledby="lab-photo-title">
+  <div class="site-container home-lab-photo-inner">
+    <h2 id="lab-photo-title">Life in the lab</h2>
     
-      
-      
-      
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="https://twitter.com/SSU-NHML" data-tooltip="Twitter" data-style="bare" aria-label="Twitter">
-      <i class="icon fa-brands fa-twitter"></i>
-      
-    </a>
-  </div>
-
-
-    
-      
-      
-      
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="https://youtube.com/SSU-NHML" data-tooltip="YouTube" data-style="bare" aria-label="YouTube">
-      <i class="icon fa-brands fa-youtube"></i>
-      
-    </a>
-  </div>
-
-
+      <p>A laboratory photo is forthcoming.</p>
     
   </div>
+</section>
 
-  <div>
-    © 2026
-    SSU-NHML
-      |   Built with
-    <a href="https://github.com/greenelab/lab-website-template">
-      Lab Website Template
-    </a>
+      
+    </main>
+    <footer class="site-footer">
+  <div class="site-footer-inner">
+    <div>
+      <strong>Nano Hybrid Materials Laboratory</strong>
+      <p>Department of Materials Science and Engineering<br>Soongsil University</p>
+    </div>
+    <a href="/contact/">Contact the lab <span class="link-arrow" aria-hidden="true"></span></a>
+    <label class="site-appearance">
+      <input type="checkbox" class="dark-toggle" oninput="onDarkToggleChange(event)">
+      Dark mode
+    </label>
   </div>
-
-  <input type="checkbox" class="dark-toggle" data-tooltip="Dark mode" aria-label="toggle dark mode" oninput="onDarkToggleChange(event)">
 </footer>
 
   </body>

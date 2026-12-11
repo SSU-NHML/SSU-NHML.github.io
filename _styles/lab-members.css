@@ -1,0 +1,87 @@
+.lab-members-page h1,
+.lab-member-card p {
+  text-align: left;
+}
+
+.lab-member-group h2 {
+  border-bottom: 0;
+}
+
+.lab-member-group + .lab-member-group {
+  margin-top: 2.5rem;
+}
+
+.lab-members-page .lab-member-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-members-page .lab-member-card {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(0.8rem, 3vw, 1.8rem);
+  margin: 0;
+  padding: clamp(0.75rem, 2.5vw, 1.5rem);
+  background: var(--background);
+  text-align: left;
+  line-height: 1.5;
+}
+
+.lab-member-card img {
+  display: block;
+  flex: none;
+  width: clamp(64px, 15vw, 106px);
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: center top;
+  background: var(--background);
+}
+
+.lab-member-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.lab-member-card h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.lab-member-email {
+  overflow-wrap: anywhere;
+}
+
+.lab-member-email svg {
+  margin-right: 0.2rem;
+  vertical-align: -0.08em;
+}
+
+.lab-member-details {
+  margin-top: 0.65rem;
+  padding-top: 0.55rem;
+  border-top: 1px dotted var(--light-gray);
+}
+
+.lab-member-details p {
+  margin: 0;
+  line-height: inherit;
+}
+
+.lab-member-details p + p {
+  margin-top: 0.2rem;
+}
+
+@media (max-width: 700px) {
+  .lab-members-page .lab-member-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/*# sourceMappingURL=lab-members.css.map */
