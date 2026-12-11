@@ -40,7 +40,7 @@
 
 <section class="home-updates" aria-label="Publications and news">
   <div class="site-container overview-grid">
-    {% assign publications = site.data.citations | where: 'nhml_publication', true | sort: 'date' | reverse %}
+    {% assign publications = site.data.publications | nhml_publications: site.data.citations %}
     {% assign selected = publications | where: 'selected', true %}
     <div>
       {% if selected.size > 0 or publications.size == 0 %}

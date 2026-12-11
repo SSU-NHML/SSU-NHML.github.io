@@ -9,6 +9,21 @@ module Jekyll
         .select{|x| x and x != ""}
     end
 
+    # Keep journal-verified records when Crossref does not index them.
+    def nhml_publications(curated, generated)
+      by_doi = {}
+      Array(generated).each do |work|
+        next unless work["nhml_publication"] && work["id"] && work["date"].to_s >= "2005"
+
+        by_doi[work["id"].downcase] = work
+      end
+      Array(curated).each do |work|
+        doi = work.fetch("id").downcase
+        by_doi[doi] = by_doi.fetch(doi, {}).merge(work)
+      end
+      by_doi.values.sort_by { |work| work.fetch("date").to_s }.reverse
+    end
+
     # omit middle items of array with ellipsis, leave N items on either side
     def array_carve(array, length = 3)
       if array.length <= length * 2

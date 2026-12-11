@@ -5,23 +5,3 @@
 .publications-page p {
   text-align: left;
 }
-
-.publication {
-  padding-block: 1rem;
-}
-
-.publication + .publication {
-  border-top: 1px solid var(--light-gray);
-}
-
-.publication h3 {
-  margin: 0;
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: 0;
-}
-
-.publication p {
-  margin: .35rem 0;
-  line-height: 1.5;
-}

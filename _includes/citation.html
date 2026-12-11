@@ -88,8 +88,13 @@
         {% if citation.volume %}Vol. {{ citation.volume | escape }}&nbsp;·&nbsp;{% endif %}
         {% if citation.issue %}No. {{ citation.issue | escape }}&nbsp;·&nbsp;{% endif %}
         {% if citation.pages %}pp. {{ citation.pages | escape }}&nbsp;·&nbsp;{% endif %}
+        {% if citation.article_number %}Article {{ citation.article_number | escape }}&nbsp;·&nbsp;{% endif %}
         <span class="citation-id">
-          {{- citation.id | default: "[no id info]" -}}
+          {% if include.highlight_lab_authors and citation.id and citation.link %}
+            <a href="{{ citation.link | escape }}">{{ citation.id | escape }}</a>
+          {% else %}
+            {{- citation.id | default: "[no id info]" -}}
+          {% endif %}
         </span>
       </div>
 

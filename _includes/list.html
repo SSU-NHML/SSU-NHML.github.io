@@ -1,5 +1,6 @@
 {% assign emptyarray = "" | split: "," %}
-{% assign data = site.data[include.data]
+{% assign data = include.items
+  | default: site.data[include.data]
   | default: site[include.data]
   | default: emptyarray
   | data_filter: include.filter
@@ -21,10 +22,12 @@
 
   {% for d in data %}
     {% assign style = d.style | default: include.style %}
+    {% assign pages = d.pages | default: d.page %}
 
     {%
       include {{ include.component | append: ".html" }}
       affiliation=d.affiliation
+      article_number=d.article-number
       author=d.author
       authors=d.authors
       buttons=d.buttons
@@ -44,7 +47,7 @@
       lookup=d.lookup
       name=d.name
       issue=d.issue
-      pages=d.pages
+      pages=pages
       publisher=d.publisher
       repo=d.repo
       role=d.role
