@@ -15,17 +15,16 @@
     compactCount: 4400,
     lowPowerCount: 3600,
     minimumDensity: 0.55,
-    phase: { gather: 5000, hold: 1500, disperse: 5000, drift: 1500 },
-    attraction: 46,
-    driftAttraction: 4.2,
-    damping: 12,
-    driftDamping: 3.1,
-    noiseStrength: 0.26,
+    dwell: 1,
+    settlingFraction: 0.84,
+    stallLimit: 18,
+    maxSpeed: 0.145,
+    maxAcceleration: 0.28,
+    attraction: 1.85,
+    damping: 3.5,
+    flowStrength: 0.027,
+    maxCanvasPixels: 1600000,
   };
-  const { phase } = settings;
-  const releaseStart = phase.gather + phase.hold;
-  const scatterStart = releaseStart + phase.disperse;
-  const cycle = scatterStart + phase.drift;
   const twoPi = Math.PI * 2;
   const lowPower = (navigator.hardwareConcurrency || 4) <= 4 ||
     (navigator.deviceMemory || 4) <= 2;
@@ -35,17 +34,25 @@
   let visible = false;
   let frame = null;
   let previous = null;
-  let elapsed = scatterStart;
+  let elapsed = 0;
+  let phase = "drift";
+  let phaseAge = 0;
   let width = 0;
   let height = 0;
+  let bleedX = 0;
+  let bleedY = 0;
   let density = 1;
+  let averageInterval = 16.7;
 
-  function makeClusters() {
-    return Array.from({ length: 9 }, () => ({
-      x: 0.14 + Math.random() * 0.72,
-      y: 0.18 + Math.random() * 0.64,
-      spread: 0.045 + Math.random() * 0.095,
-    }));
+  function cloudPoint() {
+    const angle = Math.random() * twoPi;
+    // A tapered radial distribution leaves space around the cloud in every direction.
+    const radius = Math.sqrt(1 - Math.cbrt(1 - Math.random()));
+    const contour = 0.91 + 0.09 * Math.sin(angle * 3 + 0.8);
+    return {
+      x: 0.5 + Math.cos(angle) * radius * contour * 0.53,
+      y: 0.5 + Math.sin(angle) * radius * contour * 0.50,
+    };
   }
 
   function sampleLogo() {
@@ -56,7 +63,6 @@
     sampler.drawImage(image, 0, 0);
     const pixels = sampler.getImageData(0, 0, bitmap.width, bitmap.height).data;
     const samples = [];
-    const clusters = makeClusters();
     for (let i = 0; i < pixels.length; i += 4) {
       if (pixels[i + 3] < 100) continue;
       const pixel = i / 4;
@@ -75,11 +81,7 @@
       [samples[i], samples[j]] = [samples[j], samples[i]];
     }
     return samples.slice(0, settings.desktopCount).map((sample, i) => {
-      const cluster = clusters[i % clusters.length];
-      const radius = Math.sqrt(-2 * Math.log(Math.max(0.001, Math.random()))) * cluster.spread;
-      const angle = Math.random() * twoPi;
-      const freeX = Math.max(0.06, Math.min(0.94, cluster.x + radius * Math.cos(angle)));
-      const freeY = Math.max(0.08, Math.min(0.92, cluster.y + radius * Math.sin(angle)));
+      const { x: freeX, y: freeY } = cloudPoint();
       return {
         ...sample,
         freeX,
@@ -91,7 +93,7 @@
         offset: Math.random() * twoPi,
         speed: 0.28 + Math.random() * 0.63,
         response: 0.74 + Math.random() * 0.52,
-        delay: Math.random(),
+        pull: 0,
         size: 0.64 + Math.random() * 0.59,
         wanderer: i % 29 === 0,
         drifter: i % 61 === 0,
@@ -103,15 +105,21 @@
     const bounds = artwork.getBoundingClientRect();
     width = bounds.width;
     height = bounds.height;
-    const ratio = Math.min(window.devicePixelRatio || 1, lowPower ? 1.5 : 2.5);
-    const bufferWidth = Math.max(1, Math.round(width * ratio));
-    const bufferHeight = Math.max(1, Math.round(height * ratio));
+    const surface = canvas.getBoundingClientRect();
+    bleedX = (surface.width - width) / 2;
+    bleedY = (surface.height - height) / 2;
+    const pixelLimit = Math.sqrt(settings.maxCanvasPixels / Math.max(1, surface.width * surface.height));
+    const ratio = Math.min(window.devicePixelRatio || 1, lowPower ? 1.5 : 2.25, pixelLimit);
+    const bufferWidth = Math.max(1, Math.round(surface.width * ratio));
+    const bufferHeight = Math.max(1, Math.round(surface.height * ratio));
     if (canvas.width !== bufferWidth || canvas.height !== bufferHeight) {
       canvas.width = bufferWidth;
       canvas.height = bufferHeight;
     }
     if (width && height) {
-      context.setTransform(bufferWidth / width, 0, 0, bufferHeight / height, 0, 0);
+      const scaleX = bufferWidth / surface.width;
+      const scaleY = bufferHeight / surface.height;
+      context.setTransform(scaleX, 0, 0, scaleY, bleedX * scaleX, bleedY * scaleY);
     }
   }
 
@@ -120,81 +128,122 @@
     return t * t * (3 - 2 * t);
   }
 
-  function cohesion(position, particle) {
-    if (position < phase.gather) {
-      const onset = particle.delay * phase.gather * 0.58;
-      return ease((position - onset) / (phase.gather * 0.36));
+  function advancePhase(dt, settled, regular, spread, cloudSpread) {
+    phaseAge += dt;
+    // Use a quorum and the cloud's second moment; drifting particles can stay in motion.
+    const quorum = regular > 0 && settled / regular >= settings.settlingFraction;
+    const stalled = phaseAge >= settings.stallLimit;
+    let next = phase;
+    if (phase === "drift" && phaseAge >= settings.dwell) next = "gather";
+    if (phase === "gather" && (quorum || stalled)) next = "hold";
+    if (phase === "hold" && phaseAge >= settings.dwell) next = "release";
+    if (phase === "release" && ((quorum && spread >= cloudSpread * 0.72) || stalled)) next = "drift";
+    if (next !== phase) {
+      phase = next;
+      phaseAge = 0;
     }
-    if (position < releaseStart) return 1;
-    if (position < scatterStart) {
-      const onset = particle.delay * phase.disperse * 0.34;
-      return 1 - ease((position - releaseStart - onset) / (phase.disperse * 0.65));
-    }
-    return 0;
   }
 
   function draw(timestamp) {
     let dt = 1 / 60;
     if (previous !== null) {
       const delta = timestamp - previous;
-      elapsed += Math.min(delta, 100);
       dt = Math.min(delta / 1000, 1 / 30);
-      if (delta > 24) density = Math.max(settings.minimumDensity, density - 0.003);
+      averageInterval += (Math.min(delta, 60) - averageInterval) * 0.04;
+      if (averageInterval > 24) density = Math.max(settings.minimumDensity, density - dt * 0.12);
     }
     previous = timestamp;
+    elapsed += dt;
 
-    const position = elapsed % cycle;
-    const seconds = elapsed / 1000;
+    const gathering = phase === "gather" || phase === "hold";
     const logoWidth = Math.min(width * 0.72, 345);
     const logoHeight = logoWidth * image.naturalHeight / image.naturalWidth;
     const logoScaleX = logoWidth / width;
     const logoScaleY = logoHeight / height;
     const pointScale = Math.min(1.12, logoWidth / 280);
+    const aspect = height / width;
+    const aspectSquared = aspect * aspect;
     const budget = lowPower ? settings.lowPowerCount :
       width < 405 ? settings.compactCount : settings.desktopCount;
     const count = Math.min(particles.length, Math.floor(budget * density));
     const isDark = document.documentElement.getAttribute("data-dark") === "true";
-    const driftTime = seconds * 0.54;
+    const driftTime = elapsed * 0.43;
+    let regular = 0;
+    let settled = 0;
+    let spread = 0;
+    let cloudSpread = 0;
 
-    context.clearRect(0, 0, width, height);
+    context.clearRect(-bleedX, -bleedY, width + 2 * bleedX, height + 2 * bleedY);
     for (let i = 0; i < count; i++) {
       const p = particles[i];
-      const angle = seconds * p.speed + p.offset;
+      const angle = elapsed * p.speed + p.offset;
       const waveX = Math.sin(angle);
       const waveY = Math.cos(angle * 1.19 + p.offset);
-      let pull = cohesion(position, p);
-      if (p.wanderer) pull *= 0.22 + 0.78 * ease((waveX + 0.22) * 1.5);
-      if (p.drifter) pull *= 0.20;
+      let attraction = gathering ? 1 : 0;
+      if (p.wanderer) attraction *= 0.22 + 0.78 * ease((waveX + 0.22) * 1.5);
+      if (p.drifter) attraction *= 0.20;
+      p.pull += (attraction - p.pull) * dt * (0.85 + p.response);
+      const pull = p.pull;
 
-      const targetX = 0.5 + p.x * logoScaleX + waveX * 0.004;
-      const targetY = 0.5 + p.y * logoScaleY + waveY * 0.005;
-      const driftX = p.freeX + waveY * 0.14;
-      const driftY = p.freeY + waveX * 0.16;
-      const curlX = Math.sin(p.positionY * 12 + p.positionX * 4 + driftTime);
-      const curlY = Math.cos(p.positionX * 10 - p.positionY * 4 - driftTime * 0.84);
-      const turbulence = settings.noiseStrength * (1 - pull * 0.96);
-      const logoForce = settings.attraction * pull * p.response;
-      const driftForce = settings.driftAttraction * (1 - pull);
-      const damping = settings.driftDamping + (settings.damping - settings.driftDamping) * pull;
+      const logoX = 0.5 + p.x * logoScaleX + waveX * 0.003;
+      const logoY = 0.5 + p.y * logoScaleY + waveY * 0.004;
+      const cloudX = p.freeX + waveY * 0.065;
+      const cloudY = p.freeY + waveX * 0.075;
+      const goalX = cloudX + (logoX - cloudX) * pull;
+      const goalY = cloudY + (logoY - cloudY) * pull;
+      const noise = settings.flowStrength * (1 - pull * 0.97);
+      const fieldX = Math.sin(p.positionY * 11 + p.positionX * 3 + driftTime);
+      const fieldY = Math.cos(p.positionX * 9 - p.positionY * 5 - driftTime * 0.81);
+      const gain = settings.attraction * p.response;
+      let desiredX = (goalX - p.positionX) * gain + fieldX * noise;
+      let desiredY = (goalY - p.positionY) * gain + fieldY * noise;
+      const speedLimit = settings.maxSpeed * p.response;
+      const speedSquared = desiredX * desiredX + desiredY * desiredY * aspectSquared;
+      if (speedSquared > speedLimit * speedLimit) {
+        const factor = speedLimit / Math.sqrt(speedSquared);
+        desiredX *= factor;
+        desiredY *= factor;
+      }
 
-      // Steer with forces while carrying velocity across every phase boundary.
-      p.velocityX += ((targetX - p.positionX) * logoForce +
-        (driftX - p.positionX) * driftForce + curlX * turbulence - p.velocityX * damping) * dt;
-      p.velocityY += ((targetY - p.positionY) * logoForce +
-        (driftY - p.positionY) * driftForce + curlY * turbulence - p.velocityY * damping) * dt;
+      let accelerationX = (desiredX - p.velocityX) * settings.damping;
+      let accelerationY = (desiredY - p.velocityY) * settings.damping;
+      const accelerationSquared = accelerationX * accelerationX + accelerationY * accelerationY * aspectSquared;
+      if (accelerationSquared > settings.maxAcceleration ** 2) {
+        const factor = settings.maxAcceleration / Math.sqrt(accelerationSquared);
+        accelerationX *= factor;
+        accelerationY *= factor;
+      }
+      p.velocityX += accelerationX * dt;
+      p.velocityY += accelerationY * dt;
       p.positionX += p.velocityX * dt;
       p.positionY += p.velocityY * dt;
+
+      if (!p.wanderer && !p.drifter && (phase === "gather" || phase === "release")) {
+        regular++;
+        if (gathering) {
+          const dx = p.positionX - logoX;
+          const dy = p.positionY - logoY;
+          if (dx * dx + dy * dy * aspectSquared < 0.008 ** 2) settled++;
+        } else {
+          const dx = p.positionX - cloudX;
+          const dy = p.positionY - cloudY;
+          if (dx * dx + dy * dy * aspectSquared < 0.058 ** 2) settled++;
+          spread += (p.positionX - 0.5) ** 2 + (p.positionY - 0.5) ** 2 * aspectSquared;
+          cloudSpread += (cloudX - 0.5) ** 2 + (cloudY - 0.5) ** 2 * aspectSquared;
+        }
+      }
 
       const x = p.positionX * width;
       const y = p.positionY * height;
       const size = p.size * pointScale;
-      const edge = Math.min(p.positionX, 1 - p.positionX, p.positionY, 1 - p.positionY);
-      const boundaryFade = Math.min(1, Math.max(0, edge * 24));
+      const radial = (p.positionX - 0.5) ** 2 + (p.positionY - 0.5) ** 2;
+      const cloudFade = 1 - 0.75 * ease((radial - 0.15) / 0.18) * (1 - pull);
       const densityFade = Math.min(1, (count - i) / 180);
       context.fillStyle = isDark ? p.color : p.lightColor;
-      context.globalAlpha = p.alpha * boundaryFade * densityFade * (0.52 + pull * 0.43);
+      context.globalAlpha = p.alpha * cloudFade * densityFade * (0.52 + pull * 0.43);
       context.fillRect(x - size / 2, y - size / 2, size, size);
     }
+    advancePhase(dt, settled, regular, spread, cloudSpread);
     frame = requestAnimationFrame(draw);
   }
 
