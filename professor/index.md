@@ -12,7 +12,7 @@ description: Profile of Young-Je Kwark, Professor of Materials Science and Engin
       <p>{{ professor.department | escape }}<br>{{ professor.university | escape }}</p>
     </div>
     {% if professor.photo %}
-      {% include responsive-image.html class="professor-photo" src=professor.photo alt=professor.name priority="high" sizes="(max-width: 464px) calc(100vw - 80px), (max-width: 975px) 384px, 448px" %}
+      {% include responsive-image.html class="professor-photo" src=professor.photo alt=professor.name priority="high" sizes="(max-width: 464px) calc(100vw - 80px), (min-width: 960px) and (orientation: landscape) 448px, 384px" %}
     {% endif %}
     <div class="professor-education">
       <h2>Education</h2>

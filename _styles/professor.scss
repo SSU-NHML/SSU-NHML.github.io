@@ -5,10 +5,6 @@
   text-align: left;
 }
 
-.professor-profile {
-  container-type: inline-size;
-}
-
 .professor-intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -97,7 +93,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-@container (min-width: 56rem) {
+@media (min-width: 960px) and (orientation: landscape) {
   .professor-intro-with-photo {
     grid-template-columns: minmax(0, 1fr) min(46%, 28rem);
     grid-template-rows: auto 1fr;
