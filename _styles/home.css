@@ -22,6 +22,21 @@
   padding-block: clamp(3rem, 7vw, 7rem);
 }
 
+.hero-grid-with-particles {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hero-grid-with-particles .hero-figure {
+  width: min(100%, 910px);
+  justify-self: center;
+}
+
+@media (min-width: 1480px) {
+  .hero-grid-with-particles {
+    width: min(1480px, 100% - 2 * var(--site-gutter));
+    grid-template-columns: minmax(0, 1fr) 910px;
+  }
+}
 .hero-affiliation {
   margin: 0 0 0.8rem;
   color: var(--primary);
@@ -115,7 +130,7 @@
 }
 
 .hero-artwork img {
-  width: min(88%, 425px);
+  width: min(94%, 850px);
   height: auto;
 }
 
