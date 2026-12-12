@@ -68,17 +68,15 @@
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
   width: 100%;
-  aspect-ratio: 4/1;
-  min-height: 7rem;
+  aspect-ratio: 16/3;
+  min-height: 5.25rem;
   background: #03172a;
 }
 
-.research-intro-banner-with-text img,
-.research-intro-quote {
-  grid-area: 1/1;
-}
-
 .research-intro-banner-with-text img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
   object-fit: contain;
 }
 
