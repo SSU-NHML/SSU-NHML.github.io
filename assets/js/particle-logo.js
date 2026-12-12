@@ -4,21 +4,6 @@
   const artwork = document.querySelector("[data-particle-logo]");
   if (!artwork) return;
 
-  const hero = artwork.closest(".hero-grid-with-particles");
-  const desktop = matchMedia("(hover: hover) and (pointer: fine)");
-
-  function updateLayout() {
-    // Desktop browser chrome stays at its original scale as the CSS viewport zooms.
-    const estimatedZoom = window.outerWidth / window.innerWidth;
-    hero.style.setProperty("--hero-zoom-shift", `${Math.max(0, estimatedZoom - 1) * 180}px`);
-    hero.classList.toggle("is-side-by-side",
-      desktop.matches && window.innerWidth >= 640 && estimatedZoom < 1.625);
-  }
-
-  updateLayout();
-  window.addEventListener("resize", updateLayout);
-  desktop.addEventListener("change", updateLayout);
-
   if (!window.IntersectionObserver || !window.ResizeObserver) return;
 
   const image = artwork.querySelector("img");
@@ -184,6 +169,7 @@
     const count = Math.min(particles.length, Math.floor(budget * density));
     const isDark = document.documentElement.getAttribute("data-dark") === "true";
     const driftTime = elapsed * 0.43;
+    const entrance = ease(elapsed / 0.28);
     let regular = 0;
     let settled = 0;
     let spread = 0;
@@ -256,10 +242,11 @@
       const cloudFade = 1 - 0.75 * ease((radial - 0.15) / 0.18) * (1 - pull);
       const densityFade = Math.min(1, (count - i) / 180);
       context.fillStyle = isDark ? p.color : p.lightColor;
-      context.globalAlpha = p.alpha * cloudFade * densityFade * (0.52 + pull * 0.43);
+      context.globalAlpha = entrance * p.alpha * cloudFade * densityFade * (0.52 + pull * 0.43);
       context.fillRect(x - size / 2, y - size / 2, size, size);
     }
     advancePhase(dt, settled, regular, spread, cloudSpread);
+    if (!artwork.classList.contains("is-animated")) artwork.classList.add("is-animated");
     frame = requestAnimationFrame(draw);
   }
 
@@ -273,13 +260,13 @@
     }
 
     preparation ??= image.decode().then(sampleLogo).then(samples => {
+      if (!samples.length) throw new Error("No logo pixels were found");
       particles = samples;
       update();
     }).catch(() => {
-      // The same image remains visible if Canvas sampling is unavailable.
+      artwork.classList.add("is-static");
     });
     if (!particles.length || frame !== null) return;
-    artwork.classList.add("is-animated");
     frame = requestAnimationFrame(draw);
   }
 
@@ -293,4 +280,5 @@
   }).observe(artwork);
   document.addEventListener("visibilitychange", update);
   reducedMotion.addEventListener("change", update);
+  artwork.setAttribute("data-particle-ready", "");
 })();
