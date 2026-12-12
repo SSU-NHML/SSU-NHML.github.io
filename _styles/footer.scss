@@ -4,7 +4,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-block: 2.5rem;
+  padding-block: 1.25rem;
   background: var(--brand-navy);
   color: #fff;
   text-align: left;
@@ -22,6 +22,19 @@
   opacity: .30;
   pointer-events: none;
   content: "";
+}
+
+@media (min-width: 769px) {
+  .site-footer {
+    padding-block: .9375rem;
+  }
+
+  .site-footer::before {
+    top: 0;
+    width: auto;
+    height: 100%;
+    transform: none;
+  }
 }
 
 .site-footer-inner {
