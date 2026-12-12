@@ -1,10 +1,27 @@
 ---
 ---
 .site-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding-block: 2.5rem;
   background: var(--brand-navy);
   color: #fff;
   text-align: left;
+}
+
+.site-footer::before {
+  position: absolute;
+  z-index: -1;
+  inset-inline-start: clamp(1rem, 3vw, 3.5rem);
+  top: 50%;
+  width: clamp(10rem, 23vw, 23rem);
+  aspect-ratio: 778 / 330;
+  transform: translateY(-50%);
+  background: url("{{ '/images/soongsil-footer-symbol.webp' | relative_url }}") center / contain no-repeat;
+  opacity: .30;
+  pointer-events: none;
+  content: "";
 }
 
 .site-footer-inner {
