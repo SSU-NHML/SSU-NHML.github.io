@@ -1,7 +1,7 @@
 ---
 ---
 <section class="home-hero" aria-labelledby="home-title">
-  <div class="site-container hero-grid">
+  <div class="site-container hero-grid{% unless site.data.lab.hero_image %} hero-grid-with-particles{% endunless %}">
     <div class="hero-copy">
       <p class="hero-affiliation">Soongsil University</p>
       <h1 id="home-title">Nano Hybrid<br> Materials Laboratory</h1>

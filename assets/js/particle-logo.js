@@ -39,6 +39,7 @@
   let phaseAge = 0;
   let width = 0;
   let height = 0;
+  let logoWidth = 0;
   let bleedX = 0;
   let bleedY = 0;
   let density = 1;
@@ -105,6 +106,7 @@
     const bounds = artwork.getBoundingClientRect();
     width = bounds.width;
     height = bounds.height;
+    logoWidth = image.getBoundingClientRect().width;
     const surface = canvas.getBoundingClientRect();
     bleedX = (surface.width - width) / 2;
     bleedY = (surface.height - height) / 2;
@@ -153,7 +155,6 @@
     elapsed += dt;
 
     const gathering = phase === "gather";
-    const logoWidth = Math.min(width * 0.88, 425);
     const logoHeight = logoWidth * image.naturalHeight / image.naturalWidth;
     const logoScaleX = logoWidth / width;
     const logoScaleY = logoHeight / height;
