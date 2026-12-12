@@ -8,7 +8,7 @@ title: "Research"
   <h1 class="research-page-title">Research</h1>
 
   <div class="research-intro-banner research-intro-banner-with-text">
-    {% include responsive-image.html src="/images/research/intro-banner-4x1.webp" priority="high" sizes="100vw" alt="" %}
+    {% include responsive-image.html src="/images/research/intro-banner-4x1.webp" priority="high" sizes="min(100vw, max(21rem, 75vw))" alt="" %}
     <p class="research-intro-quote">New bonds form,<br>
       Hard ones break,<br>
       Molecules find their way,<br>
