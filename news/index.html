@@ -85,7 +85,7 @@
   <!-- Google Fonts -->
 <!-- automatically get url from fonts used in theme file -->
 
-<link rel="preconnect" href="https://fonts.gstatic.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?display=swap&&family=Barlow:ital,wght@0,200;0,400;0,500;0,600;1,200;1,400;1,500;1,600&amp;family=Roboto+Mono:ital,wght@0,200;0,400;0,500;0,600;1,200;1,400;1,500;1,600" rel="stylesheet">
 
 <!-- Font Awesome icons (load asynchronously due to size) -->
@@ -95,9 +95,7 @@
   <link href="https://use.fontawesome.com/releases/v6.7.0/css/all.css" rel="stylesheet">
 </noscript>
 
-  <!-- third party styles -->
-<!-- https://stylishthemes.github.io/Syntax-Themes/pygments/ -->
-<link href="https://cdn.jsdelivr.net/gh/StylishThemes/Syntax-Themes/pygments/css-github/pygments-tomorrow-night-eighties.css" rel="stylesheet">
+  
 
 <!-- include all sass in styles folder -->
 
@@ -373,31 +371,29 @@
 
 
 
-  <!-- third party scripts -->
-<script src="https://unpkg.com/@popperjs/core@2" defer></script>
-<script src="https://unpkg.com/tippy.js@6" defer></script>
-<script src="https://unpkg.com/mark.js@8" defer></script>
+  
+
 
 <!-- include all js in scripts folder -->
 
 
-  <script src="/_scripts/anchors.js"></script>
+  <script src="/_scripts/anchors.js" defer></script>
 
   <script src="/_scripts/dark-mode.js"></script>
 
-  <script src="/_scripts/fetch-tags.js"></script>
+  <script src="/_scripts/fetch-tags.js" defer></script>
 
   <script src="/_scripts/navigation.js" defer></script>
 
   <script src="/_scripts/news.js" defer></script>
 
-  <script src="/_scripts/search.js"></script>
+  <script src="/_scripts/search.js" defer></script>
 
-  <script src="/_scripts/site-search.js"></script>
+  <script src="/_scripts/site-search.js" defer></script>
 
-  <script src="/_scripts/table-wrap.js"></script>
+  <script src="/_scripts/table-wrap.js" defer></script>
 
-  <script src="/_scripts/tooltip.js"></script>
+  <script src="/_scripts/tooltip.js" defer></script>
 
 
 </head>
@@ -407,7 +403,8 @@
 <header class="site-header">
   <div class="site-header-inner">
     <a class="site-brand" href="/" aria-label="SSU-NHML home">
-      <img src="/images/nhml-logo.png" width="227" height="137" alt="">
+      <img src="/images/responsive/nhml-logo.png-128.webp" srcset="/images/responsive/nhml-logo.png-128.webp 128w, /images/responsive/nhml-logo.png-227.webp 227w" sizes="(max-width: 1085px) 76px, (max-width: 1370px) 7vw, 96px" width="227" height="137" alt="" decoding="async">
+
       <span><strong>NHML</strong><small>Soongsil University</small></span>
     </a>
     <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" hidden>Menu</button>
@@ -492,7 +489,11 @@
       
       <article class="news-row" data-news-category="publications">
         <a class="news-row-link" href="/news/2026/11/24/new-research-article-published/" aria-label="New Research Article Published">
-          <img class="news-thumb" src="/images/news/examples/new-research-article-published.webp" alt="" loading="lazy" width="767" height="340">
+          
+          
+            <img class="news-thumb" src="/images/responsive/news/examples/new-research-article-published.webp-320.webp" srcset="/images/responsive/news/examples/new-research-article-published.webp-320.webp 320w, /images/responsive/news/examples/new-research-article-published.webp-480.webp 480w, /images/news/examples/new-research-article-published.webp 767w" sizes="(max-width: 550px) calc(100vw - 80px), (max-width: 1080px) 29vw, 290px" width="767" height="340" alt="" fetchpriority="high" decoding="async">
+
+          
           <div class="news-row-copy">
             <p class="news-kicker">Publications <span>Example</span></p>
             <h2>New Research Article Published</h2>
@@ -505,7 +506,11 @@
       
       <article class="news-row" data-news-category="conferences">
         <a class="news-row-link" href="/news/2026/11/13/international-conference-presentation/" aria-label="International Conference Presentation">
-          <img class="news-thumb" src="/images/news/examples/international-conference-presentation.webp" alt="" loading="lazy" width="767" height="340">
+          
+          
+            <img class="news-thumb" src="/images/responsive/news/examples/international-conference-presentation.webp-320.webp" srcset="/images/responsive/news/examples/international-conference-presentation.webp-320.webp 320w, /images/responsive/news/examples/international-conference-presentation.webp-480.webp 480w, /images/news/examples/international-conference-presentation.webp 767w" sizes="(max-width: 550px) calc(100vw - 80px), (max-width: 1080px) 29vw, 290px" width="767" height="340" alt="" loading="lazy" decoding="async">
+
+          
           <div class="news-row-copy">
             <p class="news-kicker">Conferences <span>Example</span></p>
             <h2>International Conference Presentation</h2>
@@ -518,7 +523,11 @@
       
       <article class="news-row" data-news-category="awards">
         <a class="news-row-link" href="/news/2026/10/29/outstanding-research-award/" aria-label="Outstanding Research Award">
-          <img class="news-thumb" src="/images/news/examples/outstanding-research-award.webp" alt="" loading="lazy" width="767" height="340">
+          
+          
+            <img class="news-thumb" src="/images/responsive/news/examples/outstanding-research-award.webp-320.webp" srcset="/images/responsive/news/examples/outstanding-research-award.webp-320.webp 320w, /images/responsive/news/examples/outstanding-research-award.webp-480.webp 480w, /images/news/examples/outstanding-research-award.webp 767w" sizes="(max-width: 550px) calc(100vw - 80px), (max-width: 1080px) 29vw, 290px" width="767" height="340" alt="" loading="lazy" decoding="async">
+
+          
           <div class="news-row-copy">
             <p class="news-kicker">Awards <span>Example</span></p>
             <h2>Outstanding Research Award</h2>
@@ -531,7 +540,11 @@
       
       <article class="news-row" data-news-category="career">
         <a class="news-row-link" href="/news/2026/10/15/congratulations-to-our-graduate/" aria-label="Congratulations to Our Graduate">
-          <img class="news-thumb" src="/images/news/examples/congratulations-to-our-graduate.webp" alt="" loading="lazy" width="767" height="340">
+          
+          
+            <img class="news-thumb" src="/images/responsive/news/examples/congratulations-to-our-graduate.webp-320.webp" srcset="/images/responsive/news/examples/congratulations-to-our-graduate.webp-320.webp 320w, /images/responsive/news/examples/congratulations-to-our-graduate.webp-480.webp 480w, /images/news/examples/congratulations-to-our-graduate.webp 767w" sizes="(max-width: 550px) calc(100vw - 80px), (max-width: 1080px) 29vw, 290px" width="767" height="340" alt="" loading="lazy" decoding="async">
+
+          
           <div class="news-row-copy">
             <p class="news-kicker">Career <span>Example</span></p>
             <h2>Congratulations to Our Graduate</h2>
@@ -544,7 +557,11 @@
       
       <article class="news-row" data-news-category="lab-activities">
         <a class="news-row-link" href="/news/2026/09/25/laboratory-group-dinner/" aria-label="Laboratory Group Dinner">
-          <img class="news-thumb" src="/images/news/examples/laboratory-group-dinner.webp" alt="" loading="lazy" width="767" height="340">
+          
+          
+            <img class="news-thumb" src="/images/responsive/news/examples/laboratory-group-dinner.webp-320.webp" srcset="/images/responsive/news/examples/laboratory-group-dinner.webp-320.webp 320w, /images/responsive/news/examples/laboratory-group-dinner.webp-480.webp 480w, /images/news/examples/laboratory-group-dinner.webp 767w" sizes="(max-width: 550px) calc(100vw - 80px), (max-width: 1080px) 29vw, 290px" width="767" height="340" alt="" loading="lazy" decoding="async">
+
+          
           <div class="news-row-copy">
             <p class="news-kicker">Lab Activities <span>Example</span></p>
             <h2>Laboratory Group Dinner</h2>
@@ -557,7 +574,11 @@
       
       <article class="news-row" data-news-category="announcements">
         <a class="news-row-link" href="/news/2026/09/09/welcoming-new-lab-members/" aria-label="Welcoming New Lab Members">
-          <img class="news-thumb" src="/images/news/examples/welcoming-new-lab-members.webp" alt="" loading="lazy" width="767" height="340">
+          
+          
+            <img class="news-thumb" src="/images/responsive/news/examples/welcoming-new-lab-members.webp-320.webp" srcset="/images/responsive/news/examples/welcoming-new-lab-members.webp-320.webp 320w, /images/responsive/news/examples/welcoming-new-lab-members.webp-480.webp 480w, /images/news/examples/welcoming-new-lab-members.webp 767w" sizes="(max-width: 550px) calc(100vw - 80px), (max-width: 1080px) 29vw, 290px" width="767" height="340" alt="" loading="lazy" decoding="async">
+
+          
           <div class="news-row-copy">
             <p class="news-kicker">Announcements <span>Example</span></p>
             <h2>Welcoming New Lab Members</h2>

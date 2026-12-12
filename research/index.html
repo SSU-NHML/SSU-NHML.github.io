@@ -85,7 +85,7 @@
   <!-- Google Fonts -->
 <!-- automatically get url from fonts used in theme file -->
 
-<link rel="preconnect" href="https://fonts.gstatic.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?display=swap&&family=Barlow:ital,wght@0,200;0,400;0,500;0,600;1,200;1,400;1,500;1,600&amp;family=Roboto+Mono:ital,wght@0,200;0,400;0,500;0,600;1,200;1,400;1,500;1,600" rel="stylesheet">
 
 <!-- Font Awesome icons (load asynchronously due to size) -->
@@ -95,9 +95,7 @@
   <link href="https://use.fontawesome.com/releases/v6.7.0/css/all.css" rel="stylesheet">
 </noscript>
 
-  <!-- third party styles -->
-<!-- https://stylishthemes.github.io/Syntax-Themes/pygments/ -->
-<link href="https://cdn.jsdelivr.net/gh/StylishThemes/Syntax-Themes/pygments/css-github/pygments-tomorrow-night-eighties.css" rel="stylesheet">
+  
 
 <!-- include all sass in styles folder -->
 
@@ -373,31 +371,29 @@
 
 
 
-  <!-- third party scripts -->
-<script src="https://unpkg.com/@popperjs/core@2" defer></script>
-<script src="https://unpkg.com/tippy.js@6" defer></script>
-<script src="https://unpkg.com/mark.js@8" defer></script>
+  
+
 
 <!-- include all js in scripts folder -->
 
 
-  <script src="/_scripts/anchors.js"></script>
+  <script src="/_scripts/anchors.js" defer></script>
 
   <script src="/_scripts/dark-mode.js"></script>
 
-  <script src="/_scripts/fetch-tags.js"></script>
+  <script src="/_scripts/fetch-tags.js" defer></script>
 
   <script src="/_scripts/navigation.js" defer></script>
 
   <script src="/_scripts/news.js" defer></script>
 
-  <script src="/_scripts/search.js"></script>
+  <script src="/_scripts/search.js" defer></script>
 
-  <script src="/_scripts/site-search.js"></script>
+  <script src="/_scripts/site-search.js" defer></script>
 
-  <script src="/_scripts/table-wrap.js"></script>
+  <script src="/_scripts/table-wrap.js" defer></script>
 
-  <script src="/_scripts/tooltip.js"></script>
+  <script src="/_scripts/tooltip.js" defer></script>
 
 
 </head>
@@ -407,7 +403,8 @@
 <header class="site-header">
   <div class="site-header-inner">
     <a class="site-brand" href="/" aria-label="SSU-NHML home">
-      <img src="/images/nhml-logo.png" width="227" height="137" alt="">
+      <img src="/images/responsive/nhml-logo.png-128.webp" srcset="/images/responsive/nhml-logo.png-128.webp 128w, /images/responsive/nhml-logo.png-227.webp 227w" sizes="(max-width: 1085px) 76px, (max-width: 1370px) 7vw, 96px" width="227" height="137" alt="" decoding="async">
+
       <span><strong>NHML</strong><small>Soongsil University</small></span>
     </a>
     <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" hidden>Menu</button>
@@ -472,7 +469,8 @@
 
 <div class="research-intro-banner">
   <h1 class="research-page-title">Research</h1>
-  <img src="/images/research/intro-banner.png" width="1671" height="941" fetchpriority="high" alt="New bonds form, Hard ones break, Molecules find their way, Like we do.">
+  <img src="/images/responsive/research/intro-banner.png-480.webp" srcset="/images/responsive/research/intro-banner.png-480.webp 480w, /images/responsive/research/intro-banner.png-800.webp 800w, /images/responsive/research/intro-banner.png-1200.webp 1200w, /images/responsive/research/intro-banner.png-1671.webp 1671w" sizes="100vw" width="1671" height="941" alt="New bonds form, Hard ones break, Molecules find their way, Like we do." fetchpriority="high" decoding="async">
+
 </div>
   </section>
 
@@ -489,7 +487,8 @@
 
 <div class="research-topic" aria-labelledby="chemical-recycling">
   <figure class="research-topic-figure">
-    <img src="/images/research/chemical-recycling.png" alt="Diagram of closed-loop plastics recycling and vinyl polymer depolymerization, with a graph comparing monomer recovery with and without HFIP." width="1542" height="1035">
+    <img src="/images/responsive/research/chemical-recycling.png-380.webp" srcset="/images/responsive/research/chemical-recycling.png-380.webp 380w, /images/responsive/research/chemical-recycling.png-600.webp 600w, /images/responsive/research/chemical-recycling.png-1000.webp 1000w, /images/responsive/research/chemical-recycling.png-1542.webp 1542w" sizes="(max-width: 720px) calc(100vw - 80px), (max-width: 1080px) 48vw, 520px" width="1542" height="1035" alt="Diagram of closed-loop plastics recycling and vinyl polymer depolymerization, with a graph comparing monomer recovery with and without HFIP." loading="lazy" decoding="async">
+
   </figure>
   <div class="research-topic-copy">
     <h2 id="chemical-recycling">Chemical Recycling of Polymers</h2>
