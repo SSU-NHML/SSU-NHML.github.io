@@ -106,7 +106,8 @@
     const bounds = artwork.getBoundingClientRect();
     width = bounds.width;
     height = bounds.height;
-    logoWidth = image.getBoundingClientRect().width;
+    const sizeLimit = parseFloat(getComputedStyle(artwork).getPropertyValue("--particle-logo-width"));
+    logoWidth = Math.min(width, sizeLimit);
     const surface = canvas.getBoundingClientRect();
     bleedX = (surface.width - width) / 2;
     bleedY = (surface.height - height) / 2;

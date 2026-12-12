@@ -14,7 +14,7 @@
 {% for style in styles %}
   {% unless style.url contains ".map" %}
     <link
-      href="{{ style.path | replace: ".scss", ".css" | relative_url }}"
+      href="{{ style.path | replace: ".scss", ".css" | relative_url }}{% if style.path == "_styles/home.scss" %}?v=2{% endif %}"
       rel="stylesheet"
     />
   {% endunless %}
