@@ -49,22 +49,32 @@
   }
 }
 
-.research-page-title {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+.research-page {
+  display: flow-root;
+  isolation: isolate;
 }
 
 .research-intro-banner {
-  padding-bottom: clamp(.5rem, 2vw, 1.5rem);
+  position: sticky;
+  top: 0;
+  z-index: 0;
 }
 
 .research-intro-banner img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.research-content {
+  position: relative;
+  z-index: 1;
+  padding: 40px max(40px, (100% - 920px) / 2);
+  background: var(--background-alt);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .research-intro-banner {
+    position: static;
+  }
 }

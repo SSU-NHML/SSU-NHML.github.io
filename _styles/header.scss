@@ -34,23 +34,6 @@
   height: auto;
 }
 
-.site-brand strong,
-.site-brand small {
-  display: block;
-  white-space: nowrap;
-}
-
-.site-brand strong {
-  font-size: 1.2rem;
-  font-weight: 700;
-  letter-spacing: .08em;
-}
-
-.site-brand small {
-  color: var(--dark-gray);
-  font-size: .75rem;
-}
-
 .site-navigation {
   display: flex;
   align-items: center;

@@ -3,9 +3,8 @@
 <section class="home-hero" aria-labelledby="home-title">
   <div class="site-container hero-grid{% unless site.data.lab.hero_image %} hero-grid-with-particles{% endunless %}">
     <div class="hero-copy">
-      <p class="hero-affiliation">Soongsil University</p>
       <h1 id="home-title">Nano Hybrid<br> Materials Laboratory</h1>
-      <p class="hero-department">Department of Materials Science and Engineering</p>
+      <p class="hero-department">Prof. Young-Je Kwark</p>
       <div class="hero-actions">
         <a class="hero-button" href="{{ '/research/' | relative_url }}">Explore research <span class="link-arrow" aria-hidden="true"></span></a>
         <a class="text-link" href="{{ '/lab-members/' | relative_url }}">Meet the team <span class="link-arrow" aria-hidden="true"></span></a>

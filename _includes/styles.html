@@ -14,7 +14,7 @@
 {% for style in styles %}
   {% unless style.url contains ".map" %}
     <link
-      href="{{ style.path | replace: ".scss", ".css" | relative_url }}{% if style.path == "_styles/home.scss" %}?v=5{% elsif style.path == "_styles/footer.scss" %}?v=2{% endif %}"
+      href="{{ style.path | replace: ".scss", ".css" | relative_url }}{% if style.path == "_styles/home.scss" %}?v=6{% elsif style.path == "_styles/research-topic.scss" %}?v=1{% elsif style.path == "_styles/footer.scss" %}?v=2{% endif %}"
       rel="stylesheet"
     />
   {% endunless %}
