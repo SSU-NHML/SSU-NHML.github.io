@@ -101,6 +101,8 @@
 }
 
 .hero-artwork {
+  position: relative;
+  overflow: hidden;
   display: grid;
   place-items: center;
   background: radial-gradient(ellipse at 65% 54%, rgba(18, 100, 126, 0.6666666667), transparent 68%), repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.0549019608) 0 1px, transparent 1px 32px), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.0549019608) 0 1px, transparent 1px 32px), linear-gradient(145deg, #10253e, #0b4471);
@@ -112,6 +114,30 @@
   filter: drop-shadow(0 12px 22px rgba(3, 19, 36, 0.6274509804));
 }
 
+[data-particle-logo] canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+
+[data-particle-logo].is-animated canvas {
+  visibility: visible;
+}
+
+[data-particle-logo].is-animated img {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-particle-logo].is-animated canvas {
+    visibility: hidden;
+  }
+  [data-particle-logo].is-animated img {
+    opacity: 1;
+  }
+}
 .hero-figure figcaption {
   margin-top: 0.65rem;
   color: var(--dark-gray);
