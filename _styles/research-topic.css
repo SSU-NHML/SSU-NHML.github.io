@@ -1,6 +1,6 @@
 .research-topic {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
   align-items: center;
   gap: clamp(1.5rem, 4vw, 3rem);
   margin: 2rem 0 3rem;
@@ -97,7 +97,7 @@
 .research-content {
   position: relative;
   z-index: 1;
-  padding: 40px max(40px, (100% - 920px) / 2);
+  padding: 40px max(40px, (100% - 1160px) / 2);
   background: var(--background-alt);
 }
 
