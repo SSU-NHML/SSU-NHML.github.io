@@ -15,7 +15,7 @@
     compactCount: 4400,
     lowPowerCount: 3600,
     minimumDensity: 0.55,
-    dwell: 1,
+    simulationSpeed: 0.68,
     settlingFraction: 0.84,
     stallLimit: 18,
     maxSpeed: 0.145,
@@ -35,7 +35,7 @@
   let frame = null;
   let previous = null;
   let elapsed = 0;
-  let phase = "drift";
+  let phase = "gather";
   let phaseAge = 0;
   let width = 0;
   let height = 0;
@@ -133,13 +133,9 @@
     // Use a quorum and the cloud's second moment; drifting particles can stay in motion.
     const quorum = regular > 0 && settled / regular >= settings.settlingFraction;
     const stalled = phaseAge >= settings.stallLimit;
-    let next = phase;
-    if (phase === "drift" && phaseAge >= settings.dwell) next = "gather";
-    if (phase === "gather" && (quorum || stalled)) next = "hold";
-    if (phase === "hold" && phaseAge >= settings.dwell) next = "release";
-    if (phase === "release" && ((quorum && spread >= cloudSpread * 0.72) || stalled)) next = "drift";
-    if (next !== phase) {
-      phase = next;
+    const ready = phase === "gather" ? quorum : quorum && spread >= cloudSpread * 0.72;
+    if (ready || stalled) {
+      phase = phase === "gather" ? "release" : "gather";
       phaseAge = 0;
     }
   }
@@ -153,10 +149,11 @@
       if (averageInterval > 24) density = Math.max(settings.minimumDensity, density - dt * 0.12);
     }
     previous = timestamp;
+    dt *= settings.simulationSpeed;
     elapsed += dt;
 
-    const gathering = phase === "gather" || phase === "hold";
-    const logoWidth = Math.min(width * 0.72, 345);
+    const gathering = phase === "gather";
+    const logoWidth = Math.min(width * 0.88, 425);
     const logoHeight = logoWidth * image.naturalHeight / image.naturalWidth;
     const logoScaleX = logoWidth / width;
     const logoScaleY = logoHeight / height;
@@ -218,7 +215,7 @@
       p.positionX += p.velocityX * dt;
       p.positionY += p.velocityY * dt;
 
-      if (!p.wanderer && !p.drifter && (phase === "gather" || phase === "release")) {
+      if (!p.wanderer && !p.drifter) {
         regular++;
         if (gathering) {
           const dx = p.positionX - logoX;
