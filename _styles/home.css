@@ -60,15 +60,6 @@
   justify-self: end;
 }
 
-.hero-affiliation {
-  margin: 0 0 0.8rem;
-  color: var(--primary);
-  font-size: 0.88rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
 .hero-copy {
   min-width: 0;
   container-type: inline-size;
