@@ -1,7 +1,7 @@
 ---
 ---
 html {
-  --site-header-clearance: 85px;
+  --site-header-clearance: 64px;
   scroll-padding-top: var(--site-header-clearance);
 }
 
@@ -97,7 +97,7 @@ html[data-dark="true"] .site-header {
 
 .site-header-inner {
   display: flex;
-  min-height: 84px;
+  min-height: calc(var(--site-header-clearance) - 1px);
   align-items: center;
   justify-content: space-between;
   gap: 24px;
@@ -170,7 +170,7 @@ html[data-dark="true"] .site-header {
 
 @media (max-width: 900px) {
   html {
-    --site-header-clearance: 73px;
+    --site-header-clearance: 55px;
   }
 
   .site-header {
@@ -178,7 +178,6 @@ html[data-dark="true"] .site-header {
   }
 
   .site-header-inner {
-    min-height: 72px;
     flex-wrap: wrap;
     gap: 0 16px;
   }
