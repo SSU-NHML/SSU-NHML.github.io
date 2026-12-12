@@ -98,6 +98,11 @@ html[data-dark=true] .site-header {
   gap: 24px;
 }
 
+@media (min-width: 901px) {
+  .site-header-inner {
+    block-size: calc(var(--site-header-clearance) - 1px);
+  }
+}
 .site-brand {
   display: inline-flex;
   align-items: center;
@@ -163,7 +168,7 @@ html[data-dark=true] .site-header {
 
 @media (max-width: 900px) {
   html {
-    --site-header-clearance: 55px;
+    --site-header-clearance: 73px;
   }
   .site-header {
     --header-blur: 9px;
