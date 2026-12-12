@@ -207,7 +207,7 @@
   
 
   
-    <link href="/_styles/home.css?v=8" rel="stylesheet">
+    <link href="/_styles/home.css?v=9" rel="stylesheet">
   
 
   
@@ -375,6 +375,7 @@
 
   
     <link rel="preload" as="image" href="/images/nhml-logo.png">
+    <noscript><style>[data-particle-logo] { --particle-static-image: url("/images/nhml-logo.png"); }</style></noscript>
   
   
 
@@ -480,13 +481,10 @@
     </div>
     <figure class="hero-figure">
       
-        
         <div class="hero-artwork" data-particle-logo="" data-logo-src="/images/nhml-logo.png" role="img" aria-label="NHML molecular logo">
           <canvas aria-hidden="true"></canvas>
-          <template><img src="/images/nhml-logo.png" alt="" width="227" height="137" decoding="async"></template>
-          <noscript><img src="/images/nhml-logo.png" alt="" width="227" height="137" decoding="async"></noscript>
         </div>
-        <script src="/assets/js/particle-logo.js?v=6" defer onerror="const artwork = this.previousElementSibling; artwork.append(artwork.querySelector('template').content.cloneNode(true))" onload="if (!this.previousElementSibling.hasAttribute('data-particle-ready')) this.onerror()"></script>
+        <script src="/assets/js/particle-logo.js?v=7" defer onerror="this.previousElementSibling.classList.add('is-static')" onload="if (!this.previousElementSibling.hasAttribute('data-particle-ready')) this.onerror()"></script>
       
     </figure>
   </div>

@@ -146,9 +146,12 @@
   border-radius: 0;
 }
 
-.hero-artwork img {
-  width: min(100%, var(--particle-logo-width));
-  height: auto;
+[data-particle-logo] {
+  background: var(--particle-static-image, none) center/min(100%, var(--particle-logo-width)) auto no-repeat;
+}
+
+[data-particle-logo].is-static {
+  --particle-static-image: url("/images/nhml-logo.png");
 }
 
 [data-particle-logo] canvas {
@@ -164,12 +167,10 @@
   visibility: visible;
 }
 
-.hero-artwork noscript {
-  justify-self: stretch;
-  text-align: center;
-}
-
 @media (prefers-reduced-motion: reduce) {
+  [data-particle-logo] {
+    --particle-static-image: url("/images/nhml-logo.png");
+  }
   [data-particle-logo].is-animated canvas {
     visibility: hidden;
   }

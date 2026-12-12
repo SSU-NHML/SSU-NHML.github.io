@@ -6,9 +6,8 @@
 
   if (!window.IntersectionObserver || !window.ResizeObserver) return;
 
-  // The source bitmap stays detached until a static fallback is needed.
+  // Sample the source bitmap without adding it to the page.
   const image = new Image(227, 137);
-  image.alt = "";
   image.decoding = "async";
   const canvas = artwork.querySelector("canvas");
   const context = canvas.getContext("2d");
@@ -257,9 +256,6 @@
 
   function update() {
     const showStatic = reducedMotion.matches || samplingFailed;
-    if (showStatic && !image.parentNode) artwork.append(image);
-    if (!showStatic && image.parentNode) image.remove();
-
     const canPlay = visible && !document.hidden && !showStatic && width && height;
     if (!canPlay) {
       if (frame !== null) cancelAnimationFrame(frame);
@@ -274,6 +270,7 @@
       update();
     }).catch(() => {
       samplingFailed = true;
+      artwork.classList.add("is-static");
       update();
     });
     if (!particles.length || frame !== null) return;
