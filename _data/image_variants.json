@@ -273,6 +273,32 @@
     ],
     "width": 1064
   },
+  "images/research/intro-banner-4x1.webp": {
+    "height": 627,
+    "variants": [
+      {
+        "url": "/images/responsive/research/intro-banner-4x1.webp-480.webp",
+        "width": 480
+      },
+      {
+        "url": "/images/responsive/research/intro-banner-4x1.webp-800.webp",
+        "width": 800
+      },
+      {
+        "url": "/images/responsive/research/intro-banner-4x1.webp-1200.webp",
+        "width": 1200
+      },
+      {
+        "url": "/images/responsive/research/intro-banner-4x1.webp-1536.webp",
+        "width": 1536
+      },
+      {
+        "url": "/images/responsive/research/intro-banner-4x1.webp-2048.webp",
+        "width": 2048
+      }
+    ],
+    "width": 2508
+  },
   "images/research/intro-banner-wide.webp": {
     "height": 821,
     "variants": [

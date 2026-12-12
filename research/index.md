@@ -2,17 +2,18 @@
 title: "Research"
 ---
 
-{% assign research_banner = "images/research/intro-banner-wide.webp" | file_exists %}
 {% include section.html size="full" %}
 
 <div class="research-page">
   <h1 class="research-page-title">Research</h1>
 
-  {% if research_banner %}
-  <div class="research-intro-banner">
-    {% include responsive-image.html src=research_banner width=1916 height=821 priority="high" sizes="100vw" alt="New bonds form, Hard ones break, Molecules find their way, Like we do." %}
+  <div class="research-intro-banner research-intro-banner-with-text">
+    {% include responsive-image.html src="/images/research/intro-banner-4x1.webp" priority="high" sizes="100vw" alt="" %}
+    <p class="research-intro-quote">New bonds form,<br>
+      Hard ones break,<br>
+      Molecules find their way,<br>
+      Like we do.</p>
   </div>
-  {% endif %}
 
   <div class="research-content">
     {% include research-topic.html topic=site.data.chemical_recycling %}
