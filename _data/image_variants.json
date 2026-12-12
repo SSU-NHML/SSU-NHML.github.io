@@ -251,6 +251,54 @@
     ],
     "width": 1542
   },
+  "images/research/fluoropolymer.webp": {
+    "height": 1010,
+    "variants": [
+      {
+        "url": "/images/responsive/research/fluoropolymer.webp-380.webp",
+        "width": 380
+      },
+      {
+        "url": "/images/responsive/research/fluoropolymer.webp-600.webp",
+        "width": 600
+      },
+      {
+        "url": "/images/responsive/research/fluoropolymer.webp-900.webp",
+        "width": 900
+      },
+      {
+        "url": "/images/research/fluoropolymer.webp",
+        "width": 1064
+      }
+    ],
+    "width": 1064
+  },
+  "images/research/intro-banner-wide.webp": {
+    "height": 821,
+    "variants": [
+      {
+        "url": "/images/responsive/research/intro-banner-wide.webp-480.webp",
+        "width": 480
+      },
+      {
+        "url": "/images/responsive/research/intro-banner-wide.webp-800.webp",
+        "width": 800
+      },
+      {
+        "url": "/images/responsive/research/intro-banner-wide.webp-1200.webp",
+        "width": 1200
+      },
+      {
+        "url": "/images/responsive/research/intro-banner-wide.webp-1536.webp",
+        "width": 1536
+      },
+      {
+        "url": "/images/research/intro-banner-wide.webp",
+        "width": 1916
+      }
+    ],
+    "width": 1916
+  },
   "images/research/intro-banner.png": {
     "height": 941,
     "variants": [
@@ -272,6 +320,24 @@
       }
     ],
     "width": 1671
+  },
+  "images/young-je-kwark-cropped.webp": {
+    "height": 864,
+    "variants": [
+      {
+        "url": "/images/responsive/young-je-kwark-cropped.webp-280.webp",
+        "width": 280
+      },
+      {
+        "url": "/images/responsive/young-je-kwark-cropped.webp-448.webp",
+        "width": 448
+      },
+      {
+        "url": "/images/young-je-kwark-cropped.webp",
+        "width": 609
+      }
+    ],
+    "width": 609
   },
   "images/young-je-kwark.jpg": {
     "height": 864,

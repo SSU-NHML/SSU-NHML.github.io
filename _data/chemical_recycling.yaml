@@ -1,6 +1,9 @@
+id: chemical-recycling
 title: Chemical Recycling of Polymers
 subtitle: Depolymerization of vinyl polymers for closed-loop plastic usage
 image: /images/research/chemical-recycling.png
+image_width: 1542
+image_height: 1035
 image_alt: Diagram of closed-loop plastics recycling and vinyl polymer depolymerization, with a graph comparing monomer recovery with and without HFIP.
 paragraphs:
   - >-

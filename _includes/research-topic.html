@@ -1,10 +1,10 @@
 {% assign topic = include.topic %}
-<div class="research-topic" aria-labelledby="chemical-recycling">
+<div class="research-topic" aria-labelledby="{{ topic.id | escape }}">
   <figure class="research-topic-figure">
-    {% include responsive-image.html src=topic.image alt=topic.image_alt loading="lazy" sizes="(max-width: 720px) calc(100vw - 80px), (max-width: 1080px) 48vw, 520px" width=1542 height=1035 %}
+    {% include responsive-image.html src=topic.image alt=topic.image_alt loading="lazy" sizes="(max-width: 720px) calc(100vw - 80px), (max-width: 1080px) 48vw, 520px" width=topic.image_width height=topic.image_height %}
   </figure>
   <div class="research-topic-copy">
-    <h2 id="chemical-recycling">{{ topic.title | escape }}</h2>
+    <h2 id="{{ topic.id | escape }}">{{ topic.title | escape }}</h2>
     <p class="research-topic-subtitle">{{ topic.subtitle | escape }}</p>
     {% for paragraph in topic.paragraphs %}
       <p>{{ paragraph | escape }}</p>
