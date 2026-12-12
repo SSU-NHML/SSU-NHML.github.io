@@ -33,12 +33,18 @@
   text-transform: uppercase;
 }
 
+.hero-copy {
+  min-width: 0;
+  container-type: inline-size;
+}
+
 .hero-copy h1 {
   margin: 0;
   font-size: clamp(2.55rem, 5.3vw, 5.1rem);
+  font-size: min(clamp(2.55rem, 5.3vw, 5.1rem), 10cqi);
   font-weight: 700;
   line-height: 1.02;
-  text-wrap: balance;
+  white-space: nowrap;
   letter-spacing: -.06em;
   text-align: left;
   text-transform: none;
@@ -178,10 +184,6 @@
   .hero-grid,
   .overview-grid {
     grid-template-columns: 1fr;
-  }
-
-  .hero-copy h1 br {
-    display: none;
   }
 }
 
