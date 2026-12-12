@@ -5,14 +5,14 @@ description: Profile of Young-Je Kwark, Professor of Materials Science and Engin
 {% assign professor = site.data.professor %}
 
 <div class="professor-profile">
-  <div class="professor-intro">
+  <div class="professor-intro{% if professor.photo %} professor-intro-with-photo{% endif %}">
     <div class="professor-intro-copy">
       <h1>{{ professor.name | escape }}</h1>
       <p class="professor-position">{{ professor.position | escape }}</p>
       <p>{{ professor.department | escape }}<br>{{ professor.university | escape }}</p>
     </div>
     {% if professor.photo %}
-      {% include responsive-image.html class="professor-photo" src=professor.photo alt=professor.name priority="high" sizes="(max-width: 464px) calc(100vw - 80px), (max-width: 1023px) 384px, 448px" %}
+      {% include responsive-image.html class="professor-photo" src=professor.photo alt=professor.name priority="high" sizes="(max-width: 464px) calc(100vw - 80px), (max-width: 975px) 384px, 448px" %}
     {% endif %}
     <div class="professor-education">
       <h2>Education</h2>
