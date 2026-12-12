@@ -124,13 +124,14 @@
 .hero-artwork {
   position: relative;
   --particle-bleed: min(3vw, 32px);
+  --particle-logo-width: 850px;
   display: grid;
   place-items: center;
   border-radius: 0;
 }
 
 .hero-artwork img {
-  width: min(94%, 850px);
+  width: min(100%, var(--particle-logo-width));
   height: auto;
 }
 
