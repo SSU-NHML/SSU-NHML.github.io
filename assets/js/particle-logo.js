@@ -234,7 +234,7 @@
 
       const x = p.positionX * width;
       const y = p.positionY * height;
-      const size = p.size * pointScale;
+      const size = p.size * pointScale * 2;
       const radial = (p.positionX - 0.5) ** 2 + (p.positionY - 0.5) ** 2;
       const cloudFade = 1 - 0.75 * ease((radial - 0.15) / 0.18) * (1 - pull);
       const densityFade = Math.min(1, (count - i) / 180);
