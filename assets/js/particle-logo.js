@@ -6,10 +6,14 @@
 
   if (!window.IntersectionObserver || !window.ResizeObserver) return;
 
-  const image = artwork.querySelector("img");
+  // The source bitmap stays detached until a static fallback is needed.
+  const image = new Image(227, 137);
+  image.alt = "";
+  image.decoding = "async";
   const canvas = artwork.querySelector("canvas");
   const context = canvas.getContext("2d");
   if (!context) return;
+  image.src = artwork.dataset.logoSrc;
 
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const settings = {
@@ -33,6 +37,7 @@
 
   let particles = [];
   let preparation;
+  let samplingFailed = false;
   let visible = false;
   let frame = null;
   let previous = null;
@@ -251,11 +256,15 @@
   }
 
   function update() {
-    const canPlay = visible && !document.hidden && !reducedMotion.matches && width && height;
+    const showStatic = reducedMotion.matches || samplingFailed;
+    if (showStatic && !image.parentNode) artwork.append(image);
+    if (!showStatic && image.parentNode) image.remove();
+
+    const canPlay = visible && !document.hidden && !showStatic && width && height;
     if (!canPlay) {
       if (frame !== null) cancelAnimationFrame(frame);
       frame = previous = null;
-      if (reducedMotion.matches) artwork.classList.remove("is-animated");
+      if (showStatic) artwork.classList.remove("is-animated");
       return;
     }
 
@@ -264,7 +273,8 @@
       particles = samples;
       update();
     }).catch(() => {
-      artwork.classList.add("is-static");
+      samplingFailed = true;
+      update();
     });
     if (!particles.length || frame !== null) return;
     frame = requestAnimationFrame(draw);
@@ -280,5 +290,6 @@
   }).observe(artwork);
   document.addEventListener("visibilitychange", update);
   reducedMotion.addEventListener("change", update);
+  update();
   artwork.setAttribute("data-particle-ready", "");
 })();

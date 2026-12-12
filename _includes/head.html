@@ -5,8 +5,8 @@
   {% include meta.html %}
   {% include fonts.html %}
   {% include styles.html %}
-  {% if page.url == "/" %}
-    <noscript><style>[data-particle-logo] img { opacity: 1; }</style></noscript>
+  {% if page.url == "/" and site.data.lab.hero_image == nil %}
+    <link rel="preload" as="image" href="{{ site.logo | relative_url }}">
   {% endif %}
   {% include scripts.html %}
 </head>
