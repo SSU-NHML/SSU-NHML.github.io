@@ -107,17 +107,12 @@
   overflow: hidden;
   display: grid;
   place-items: center;
-  background:
-    radial-gradient(ellipse at 65% 54%, #12647eaa, transparent 68%),
-    repeating-linear-gradient(0deg, #ffffff0e 0 1px, transparent 1px 32px),
-    repeating-linear-gradient(90deg, #ffffff0e 0 1px, transparent 1px 32px),
-    linear-gradient(145deg, #10253e, #0b4471);
+  border-radius: 0;
 }
 
 .hero-artwork img {
   width: min(58%, 290px);
   height: auto;
-  filter: drop-shadow(0 12px 22px #031324a0);
 }
 
 [data-particle-logo] canvas {
