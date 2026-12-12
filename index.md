@@ -20,7 +20,6 @@
           <canvas aria-hidden="true"></canvas>
         </div>
         <script src="{{ '/assets/js/particle-logo.js' | relative_url }}" defer></script>
-        <figcaption>Research image forthcoming</figcaption>
       {% endif %}
     </figure>
   </div>
