@@ -26,6 +26,8 @@
 
 .hero-grid-with-particles {
   grid-template-columns: minmax(0, 1fr);
+  row-gap: clamp(.75rem, 2vw, 1.5rem);
+  padding-block-end: clamp(1.25rem, 3vw, 3rem);
 }
 
 .hero-grid-with-particles .hero-figure {
@@ -34,8 +36,15 @@
 }
 
 @media (min-width: 1480px) {
+  .hero-grid-with-particles .hero-copy {
+    max-width: calc(min(1480px, 100vw - 2 * var(--site-gutter)) - 910px - clamp(2rem, 5vw, 5rem));
+  }
+}
+
+@media (min-width: 1820px) {
   .hero-grid-with-particles {
-    width: min(1480px, 100% - 2 * var(--site-gutter));
+    width: 1480px;
+    margin-inline-start: max(var(--site-gutter), (100% - var(--site-width)) / 2);
     grid-template-columns: minmax(0, 1fr) 910px;
   }
 }
@@ -126,8 +135,9 @@
 
 .hero-artwork {
   position: relative;
-  --particle-bleed: min(3vw, 32px);
+  --particle-bleed: min(1.5vw, 12px);
   --particle-logo-width: 850px;
+  aspect-ratio: 1.74;
   display: grid;
   place-items: center;
   border-radius: 0;
