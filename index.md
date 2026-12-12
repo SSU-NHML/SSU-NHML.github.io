@@ -2,6 +2,26 @@
 ---
 <section class="home-hero" aria-labelledby="home-title">
   <div class="site-container hero-grid{% unless site.data.lab.hero_image %} hero-grid-with-particles{% endunless %}">
+    {% unless site.data.lab.hero_image %}
+    <script>
+      (() => {
+        const hero = document.currentScript.parentElement;
+        const desktop = matchMedia("(hover: hover) and (pointer: fine)");
+
+        function updateLayout() {
+          // Desktop browser chrome stays at its original scale as the CSS viewport zooms.
+          const estimatedZoom = window.outerWidth / window.innerWidth;
+          hero.style.setProperty("--hero-zoom-shift", `${Math.max(0, estimatedZoom - 1) * 180}px`);
+          hero.classList.toggle("is-side-by-side",
+            desktop.matches && window.innerWidth >= 640 && estimatedZoom < 1.625);
+        }
+
+        updateLayout();
+        window.addEventListener("resize", updateLayout);
+        desktop.addEventListener("change", updateLayout);
+      })();
+    </script>
+    {% endunless %}
     <div class="hero-copy">
       <h1 id="home-title">Nano Hybrid<br> Materials Laboratory</h1>
       <p class="hero-department">Prof. Young-Je Kwark</p>
@@ -18,7 +38,9 @@
           <img src="{{ site.logo | relative_url }}" alt="NHML molecular logo" width="227" height="137" decoding="async">
           <canvas aria-hidden="true"></canvas>
         </div>
-        <script src="{{ '/assets/js/particle-logo.js?v=4' | relative_url }}" defer></script>
+        <script src="{{ '/assets/js/particle-logo.js?v=5' | relative_url }}" defer
+          onerror="this.previousElementSibling.classList.add('is-static')"
+          onload="if (!this.previousElementSibling.hasAttribute('data-particle-ready')) this.onerror()"></script>
       {% endif %}
     </figure>
   </div>

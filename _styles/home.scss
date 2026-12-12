@@ -167,8 +167,12 @@
   visibility: visible;
 }
 
-[data-particle-logo].is-animated img {
+[data-particle-logo] img {
   opacity: 0;
+}
+
+[data-particle-logo].is-static img {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -176,7 +180,7 @@
     visibility: hidden;
   }
 
-  [data-particle-logo].is-animated img {
+  [data-particle-logo] img {
     opacity: 1;
   }
 }

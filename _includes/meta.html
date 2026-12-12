@@ -44,7 +44,11 @@
 
 <title>{{ fulltitle }}</title>
 
-<link rel="icon" href="{{ icon }}">
+{% if page.url == "/" and site.logo == "/images/nhml-logo.png" %}
+  <link rel="icon" href="{{ '/images/responsive/nhml-logo.png-128.webp' | relative_url }}">
+{% else %}
+  <link rel="icon" href="{{ icon }}">
+{% endif %}
 
 <meta name="title" content="{{ title }}">
 <meta name="description" content="{{ description }}">
