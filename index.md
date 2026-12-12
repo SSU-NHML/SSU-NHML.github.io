@@ -19,7 +19,7 @@
           <img src="{{ site.logo | relative_url }}" alt="NHML molecular logo" width="227" height="137" decoding="async">
           <canvas aria-hidden="true"></canvas>
         </div>
-        <script src="{{ '/assets/js/particle-logo.js?v=3' | relative_url }}" defer></script>
+        <script src="{{ '/assets/js/particle-logo.js?v=4' | relative_url }}" defer></script>
       {% endif %}
     </figure>
   </div>

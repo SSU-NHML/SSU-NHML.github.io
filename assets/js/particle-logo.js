@@ -2,7 +2,24 @@
   "use strict";
 
   const artwork = document.querySelector("[data-particle-logo]");
-  if (!artwork || !window.IntersectionObserver || !window.ResizeObserver) return;
+  if (!artwork) return;
+
+  const hero = artwork.closest(".hero-grid-with-particles");
+  const desktop = matchMedia("(hover: hover) and (pointer: fine)");
+
+  function updateLayout() {
+    // Desktop browser chrome stays at its original scale as the CSS viewport zooms.
+    const estimatedZoom = window.outerWidth / window.innerWidth;
+    hero.style.setProperty("--hero-zoom-shift", `${Math.max(0, estimatedZoom - 1) * 180}px`);
+    hero.classList.toggle("is-side-by-side",
+      desktop.matches && window.innerWidth >= 640 && estimatedZoom < 1.625);
+  }
+
+  updateLayout();
+  window.addEventListener("resize", updateLayout);
+  desktop.addEventListener("change", updateLayout);
+
+  if (!window.IntersectionObserver || !window.ResizeObserver) return;
 
   const image = artwork.querySelector("img");
   const canvas = artwork.querySelector("canvas");
