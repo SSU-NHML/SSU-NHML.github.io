@@ -34,14 +34,11 @@
       {% if site.data.lab.hero_image %}
         {% include responsive-image.html class="hero-image" src=site.data.lab.hero_image alt=site.data.lab.hero_alt priority="high" sizes="(max-width: 700px) 92vw, (max-width: 1350px) 45vw, 570px" %}
       {% else %}
-        {% capture static_logo %}<img src="{{ site.logo | relative_url }}" alt="" width="227" height="137" decoding="async">{% endcapture %}
         <div class="hero-artwork" data-particle-logo data-logo-src="{{ site.logo | relative_url }}" role="img" aria-label="NHML molecular logo">
           <canvas aria-hidden="true"></canvas>
-          <template>{{ static_logo }}</template>
-          <noscript>{{ static_logo }}</noscript>
         </div>
-        <script src="{{ '/assets/js/particle-logo.js?v=6' | relative_url }}" defer
-          onerror="const artwork = this.previousElementSibling; artwork.append(artwork.querySelector('template').content.cloneNode(true))"
+        <script src="{{ '/assets/js/particle-logo.js?v=7' | relative_url }}" defer
+          onerror="this.previousElementSibling.classList.add('is-static')"
           onload="if (!this.previousElementSibling.hasAttribute('data-particle-ready')) this.onerror()"></script>
       {% endif %}
     </figure>
