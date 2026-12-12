@@ -15,9 +15,11 @@
       {% if site.data.lab.hero_image %}
         {% include responsive-image.html class="hero-image" src=site.data.lab.hero_image alt=site.data.lab.hero_alt priority="high" sizes="(max-width: 700px) 92vw, (max-width: 1350px) 45vw, 570px" %}
       {% else %}
-        <div class="hero-artwork">
-          {% include responsive-image.html src=site.logo alt="NHML molecular logo" priority="high" sizes="(max-width: 700px) 53vw, 290px" width=227 height=137 %}
+        <div class="hero-artwork" data-particle-logo>
+          <img src="{{ site.logo | relative_url }}" alt="NHML molecular logo" width="227" height="137" decoding="async">
+          <canvas aria-hidden="true"></canvas>
         </div>
+        <script src="{{ '/assets/js/particle-logo.js' | relative_url }}" defer></script>
         <figcaption>Research image forthcoming</figcaption>
       {% endif %}
     </figure>
