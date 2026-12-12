@@ -1,7 +1,7 @@
 {% assign topic = include.topic %}
 <div class="research-topic" aria-labelledby="{{ topic.id | escape }}">
   <figure class="research-topic-figure">
-    {% include responsive-image.html src=topic.image alt=topic.image_alt loading="lazy" sizes="(max-width: 720px) calc(100vw - 80px), (max-width: 1080px) 48vw, 520px" width=topic.image_width height=topic.image_height %}
+    {% include responsive-image.html src=topic.image alt=topic.image_alt loading="lazy" sizes="(max-width: 720px) calc(100vw - 80px), (max-width: 1240px) 43vw, 480px" width=topic.image_width height=topic.image_height %}
   </figure>
   <div class="research-topic-copy">
     <h2 id="{{ topic.id | escape }}">{{ topic.title | escape }}</h2>
