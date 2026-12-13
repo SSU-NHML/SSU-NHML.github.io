@@ -48,6 +48,7 @@
         tabindex="0"
       >
         {% if include.highlight_lab_authors and citation.authors.size > 0 %}
+          {% assign excluded_authors = site.data.nhml_author_exclusions[citation.id] %}
           {% for author in citation.authors -%}
             {% assign author_key = author | downcase | remove: " " | remove: "-" | remove: "‐" | remove: "‑" %}
             {% assign highlight = false %}
@@ -58,7 +59,9 @@
                 {% break %}
               {% endif %}
             {% endfor %}
-            {%- if highlight -%}<strong>{{ author | escape }}</strong>{%- else -%}{{ author | escape }}{%- endif -%}
+            {%- if highlight -%}
+              {%- if excluded_authors contains author -%}{{ author | escape }}{%- else -%}<strong>{{ author | escape }}</strong>{%- endif -%}
+            {%- else -%}{{ author | escape }}{%- endif -%}
             {%- unless forloop.last %}, {% endunless -%}
           {%- endfor %}
         {% else %}

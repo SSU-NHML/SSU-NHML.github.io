@@ -7,7 +7,7 @@
     <h2 id="{{ topic.id | escape }}">{{ topic.title | escape }}</h2>
     <p class="research-topic-subtitle">{{ topic.subtitle | escape }}</p>
     {% for paragraph in topic.paragraphs %}
-      <p>{{ paragraph | escape }}</p>
+      {{ paragraph | markdownify }}
     {% endfor %}
   </div>
 </div>
