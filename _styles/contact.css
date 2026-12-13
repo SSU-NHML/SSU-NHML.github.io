@@ -1,15 +1,22 @@
-.contact-page {
+.site-contact {
   --contact-ice: rgb(185 223 245 / .32);
   --contact-mint: rgb(168 225 223 / .27);
   --contact-blue: rgb(217 234 247 / .45);
-  padding: 40px max(var(--site-gutter), (100% - var(--site-width)) / 2);
   background: radial-gradient(ellipse at 0 0, var(--contact-ice), transparent 49%), radial-gradient(ellipse at 100% 15%, var(--contact-mint), transparent 47%), radial-gradient(ellipse at 95% 100%, var(--contact-blue), transparent 49%), var(--background);
 }
 
-html[data-dark=true] .contact-page {
+html[data-dark=true] .site-contact {
   --contact-ice: rgb(22 75 117 / .27);
   --contact-mint: rgb(18 99 107 / .20);
   --contact-blue: rgb(24 58 86 / .28);
+}
+
+.site-contact > section.background {
+  background: transparent;
+}
+
+.contact-page {
+  padding: 40px max(var(--site-gutter), (100% - var(--site-width)) / 2);
 }
 
 .contact-page,
