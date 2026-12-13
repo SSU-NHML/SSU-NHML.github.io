@@ -2,7 +2,7 @@ name: build-site
 run-name: Build live site
 
 on:
-  # called from on-push/on-pages
+  # called by push, Pages setup, and successful citation publication
   workflow_call:
 
   # run manually by user
@@ -17,10 +17,15 @@ permissions:
 jobs:
   build-site:
     runs-on: ubuntu-latest
+    concurrency:
+      group: live-site-build
+      cancel-in-progress: false
 
     steps:
       - name: Checkout main branch contents
         uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
 
       - name: Install Ruby packages
         uses: ruby/setup-ruby@v1

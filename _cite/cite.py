@@ -5,6 +5,8 @@ cite process to convert sources and metasources into full citations
 import traceback
 from importlib import import_module
 from pathlib import Path
+from tempfile import NamedTemporaryFile
+from diskcache import Cache
 from dotenv import load_dotenv
 from nhml import ExcludedPublication, SOURCE_FILE, fetch_citation, normalize_doi
 from util import *
@@ -18,8 +20,51 @@ load_dotenv()
 errors = []
 warnings = []
 
-# output citations file
-output_file = "_data/citations.yaml"
+output_file = Path("_data/citations.yaml")
+crossref_cache = Cache("_cite/.crossref-cache")
+cache_lifetime = 45 * 24 * 60 * 60
+exclusion_lifetime = 7 * 24 * 60 * 60
+citation_fields = {
+    "id", "title", "authors", "highlight_authors", "publisher", "date", "link",
+    "type", "nhml_publication", "volume", "issue", "page", "article-number",
+}
+
+previous_citations = load_data(output_file) if output_file.exists() else []
+previous_nhml = {
+    normalize_doi(citation["id"]): citation
+    for citation in previous_citations
+    if citation.get("nhml_publication") is True and citation.get("file") == SOURCE_FILE
+}
+
+# Bootstrap only on a cache miss across runs. Existing generated records were
+# already validated by this pipeline. Expired entries must be fetched again.
+with crossref_cache.transact():
+    if "seeded" not in crossref_cache:
+        for doi, citation in previous_nhml.items():
+            if citation.get("highlight_authors") and citation.get("publisher") and citation.get("date"):
+                verified = {key: value for key, value in citation.items() if key in citation_fields}
+                crossref_cache.set(doi, {"citation": verified}, expire=cache_lifetime)
+        crossref_cache.set("seeded", True)
+
+
+def cached_citation(doi):
+    entry = crossref_cache.get(doi)
+    if entry is not None:
+        log(f"Crossref cache hit: {doi}", indent=1)
+        if "excluded" in entry:
+            raise ExcludedPublication(entry["excluded"])
+        return entry["citation"]
+
+    try:
+        citation = fetch_citation(doi)
+    except ExcludedPublication as error:
+        # A refusal for a previously verified DOI must fail the run and be
+        # rechecked next time, rather than becoming a cached deletion.
+        if doi not in previous_nhml:
+            crossref_cache.set(doi, {"excluded": str(error)}, expire=exclusion_lifetime)
+        raise
+    crossref_cache.set(doi, {"citation": citation}, expire=cache_lifetime)
+    return citation
 
 
 log()
@@ -139,14 +184,18 @@ for index, source in enumerate(sources):
     _id = get_safe(source, "id", "").strip()
 
     if source.get("file") == SOURCE_FILE:
+        doi = None
         try:
             doi = normalize_doi(_id)
             if doi in nhml_dois:
                 log(f"Duplicate DOI omitted: {doi}", level="WARNING")
                 continue
             nhml_dois.add(doi)
-            citation = fetch_citation(doi)
+            citation = cached_citation(doi)
         except ExcludedPublication as error:
+            if doi in previous_nhml:
+                errors.append(f"Previously verified publication {_id} is no longer verified: {error}")
+                continue
             log(f"{_id}: {error}", level="WARNING")
             warnings.append(f"{_id}: {error}")
             continue
@@ -208,18 +257,28 @@ for index, source in enumerate(sources):
 
 log()
 
-log("Saving updated citations")
+# A still-requested, previously generated DOI cannot disappear as a side
+# effect of validation, changes to deduplication, or partial service output.
+generated_dois = {
+    normalize_doi(citation["id"])
+    for citation in citations
+    if citation.get("nhml_publication") is True
+}
+for doi in sorted((previous_nhml.keys() & nhml_dois) - generated_dois):
+    errors.append(f"Previously verified DOI missing from new output: {doi}")
 
-
-# save new citations
-try:
-    save_data(output_file, citations)
-except Exception as e:
-    log(e, level="ERROR")
-    errors.append(e)
-
-
-log()
+if not errors:
+    log("Saving updated citations")
+    with NamedTemporaryFile(dir=output_file.parent, prefix=".citations-", delete=False) as temporary:
+        update_file = Path(temporary.name)
+    try:
+        save_data(update_file, citations)
+        update_file.replace(output_file)
+    except Exception as error:
+        log(error, level="ERROR")
+        errors.append(error)
+    finally:
+        update_file.unlink(missing_ok=True)
 
 
 # exit at end, so user can see all errors/warnings in one run

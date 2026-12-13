@@ -2,9 +2,12 @@
 
 import json
 import re
-from datetime import date
+from datetime import date, datetime, timezone
+from email.utils import parsedate_to_datetime
 from html import unescape
-from urllib.error import HTTPError
+from random import uniform
+from time import monotonic, sleep
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
@@ -92,14 +95,52 @@ def citation_from_record(doi, record):
     return citation
 
 
+# These runs are serialized by GitHub Actions. Space every outbound attempt.
+REQUEST_INTERVAL = 1.25
+MAX_ATTEMPTS = 5
+MAX_RETRY_WAIT = 120
+next_request_at = 0.0
+
+
+def retry_wait(error, attempt):
+    value = error.headers.get("Retry-After") if isinstance(error, HTTPError) and error.headers else None
+    if value:
+        value = value.strip()
+        if value.isdecimal():
+            return int(value)
+        try:
+            until = parsedate_to_datetime(value)
+            if until.tzinfo is None:
+                until = until.replace(tzinfo=timezone.utc)
+            return max(0, (until - datetime.now(timezone.utc)).total_seconds())
+        except (ValueError, TypeError, OverflowError):
+            pass
+    return 2 ** (attempt + 1) + uniform(0, 1)
+
+
 def fetch_citation(doi):
+    global next_request_at
     url = f"https://api.crossref.org/works/{quote(doi, safe='')}"
     request = Request(url, headers={"Accept": "application/json", "User-Agent": "SSU-NHML bibliography/1.0"})
-    try:
-        with urlopen(request, timeout=12) as response:
-            record = json.load(response)["message"]
-    except HTTPError as error:
-        if error.code == 404:
-            raise ExcludedPublication("DOI absent from Crossref") from error
-        raise
-    return citation_from_record(doi, record)
+    for attempt in range(MAX_ATTEMPTS):
+        sleep(max(0, next_request_at - monotonic()))
+        next_request_at = monotonic() + REQUEST_INTERVAL
+        try:
+            with urlopen(request, timeout=12) as response:
+                record = json.load(response)["message"]
+            return citation_from_record(doi, record)
+        except (URLError, TimeoutError) as error:
+            if isinstance(error, HTTPError):
+                if error.code == 404:
+                    raise ExcludedPublication("DOI absent from Crossref") from error
+                if error.code not in {408, 429, 500, 502, 503, 504}:
+                    raise
+            if attempt + 1 == MAX_ATTEMPTS:
+                raise
+            wait = retry_wait(error, attempt)
+            if wait > MAX_RETRY_WAIT:
+                print(f"Crossref {doi}: {error}; Retry-After exceeds {MAX_RETRY_WAIT}s, stopping", flush=True)
+                raise
+            print(f"Crossref {doi}: {error}; retrying in {wait:.1f}s "
+                  f"(attempt {attempt + 2}/{MAX_ATTEMPTS})", flush=True)
+            sleep(wait)
