@@ -3,7 +3,7 @@
   {% include head.html %}
   <body>
     {% include header.html %}
-    <main id="main-content"{% if page.url == "/" %} class="site-home"{% endif %}>
+    <main id="main-content"{% if page.url == "/" %} class="site-home"{% elsif page.url == "/contact/" %} class="site-contact"{% endif %}>
       {% if page.url == "/" %}
         {{ content }}
       {% else %}

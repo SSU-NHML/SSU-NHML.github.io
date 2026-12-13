@@ -251,6 +251,28 @@
     ],
     "width": 227
   },
+  "images/research/chemical-recycling-diagram.webp": {
+    "height": 911,
+    "variants": [
+      {
+        "url": "/images/responsive/research/chemical-recycling-diagram.webp-360.webp",
+        "width": 360
+      },
+      {
+        "url": "/images/responsive/research/chemical-recycling-diagram.webp-520.webp",
+        "width": 520
+      },
+      {
+        "url": "/images/responsive/research/chemical-recycling-diagram.webp-800.webp",
+        "width": 800
+      },
+      {
+        "url": "/images/responsive/research/chemical-recycling-diagram.webp-1100.webp",
+        "width": 1100
+      }
+    ],
+    "width": 1237
+  },
   "images/research/chemical-recycling.png": {
     "height": 1035,
     "variants": [
@@ -272,6 +294,28 @@
       }
     ],
     "width": 1542
+  },
+  "images/research/fluoropolymer-diagram.webp": {
+    "height": 2052,
+    "variants": [
+      {
+        "url": "/images/responsive/research/fluoropolymer-diagram.webp-360.webp",
+        "width": 360
+      },
+      {
+        "url": "/images/responsive/research/fluoropolymer-diagram.webp-520.webp",
+        "width": 520
+      },
+      {
+        "url": "/images/responsive/research/fluoropolymer-diagram.webp-800.webp",
+        "width": 800
+      },
+      {
+        "url": "/images/responsive/research/fluoropolymer-diagram.webp-1100.webp",
+        "width": 1100
+      }
+    ],
+    "width": 2194
   },
   "images/research/fluoropolymer.webp": {
     "height": 1010,
