@@ -1,3 +1,17 @@
+.contact-page {
+  --contact-ice: rgb(185 223 245 / .32);
+  --contact-mint: rgb(168 225 223 / .27);
+  --contact-blue: rgb(217 234 247 / .45);
+  padding: 40px max(var(--site-gutter), (100% - var(--site-width)) / 2);
+  background: radial-gradient(ellipse at 0 0, var(--contact-ice), transparent 49%), radial-gradient(ellipse at 100% 15%, var(--contact-mint), transparent 47%), radial-gradient(ellipse at 95% 100%, var(--contact-blue), transparent 49%), var(--background);
+}
+
+html[data-dark=true] .contact-page {
+  --contact-ice: rgb(22 75 117 / .27);
+  --contact-mint: rgb(18 99 107 / .20);
+  --contact-blue: rgb(24 58 86 / .28);
+}
+
 .contact-page,
 .contact-page h1,
 .contact-details p {
@@ -6,13 +20,23 @@
 
 .contact-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-  align-items: start;
-  gap: clamp(1.5rem, 5vw, 4rem);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "name" "details" "photo" "map" "map-link";
+  gap: 0 clamp(1rem, 2vw, 1.75rem);
 }
 
-.contact-details h2 {
+.contact-name {
+  grid-area: name;
   margin: 0;
+}
+
+.contact-details {
+  grid-area: details;
+  overflow-wrap: anywhere;
+}
+
+.contact-details dl {
+  margin-bottom: 0;
 }
 
 .contact-details dt {
@@ -24,19 +48,56 @@
   margin: 0.2rem 0 0;
 }
 
-.contact-map iframe {
+.contact-photo {
+  grid-area: photo;
+  margin: 1.5rem 0 0;
+}
+
+.contact-photo img,
+.contact-map {
   display: block;
   width: 100%;
-  height: clamp(260px, 38vw, 360px);
-  margin-bottom: 0.75rem;
-  border: 1px solid var(--light-gray);
+  border: 0;
   border-radius: 6px;
+}
+
+.contact-photo img {
+  height: auto;
+}
+
+.contact-map {
+  grid-area: map;
+  min-height: 230px;
+  margin-top: 1rem;
   background: var(--background-alt);
 }
 
-@media (max-width: 700px) {
+.contact-map-link {
+  grid-area: map-link;
+  justify-self: start;
+  margin-top: 0.6rem;
+}
+
+@media (min-width: 951px) {
   .contact-layout {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 0.85fr);
+    grid-template-areas: "name . ." "details photo map" ". . map-link";
+  }
+  .contact-photo {
+    position: relative;
+    margin: 0;
+  }
+  .contact-photo img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+  }
+  .contact-map {
+    align-self: stretch;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
   }
 }
 

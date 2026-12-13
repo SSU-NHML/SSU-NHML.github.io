@@ -155,7 +155,7 @@
   
 
   
-    <link href="/_styles/contact.css" rel="stylesheet">
+    <link href="/_styles/contact.css?v=1" rel="stylesheet">
   
 
   
@@ -462,12 +462,18 @@
   
   
 
-  <section class="background" data-size="page">
-    <div class="contact-page">
+  <section class="background" data-size="full">
+    <!--
+  <background></background>
+  <dark></dark>
+  <size>full</size>
+-->
+
+<div class="contact-page">
   <h1>Contact</h1>
   <div class="contact-layout">
+    <h2 class="contact-name">Young-Je Kwark</h2>
     <div class="contact-details">
-      <h2>Young-Je Kwark</h2>
       <p>Department of Materials Science and Engineering<br>Soongsil University</p>
       <dl>
         <dt>Email</dt>
@@ -479,10 +485,12 @@
       </dl>
     </div>
 
-    <div class="contact-map">
-      <iframe title="Map of Hyungnam Memorial Engineering Building, Soongsil University" src="https://maps.google.com/maps?q=%EC%88%AD%EC%8B%A4%EB%8C%80%ED%95%99%EA%B5%90+%ED%98%95%EB%82%A8%EA%B3%B5%ED%95%99%EA%B4%80&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      <a href="https://maps.app.goo.gl/HVTToo2sdtsgcH5Z9">Open in Google Maps <span class="link-arrow" aria-hidden="true"></span></a>
-    </div>
+    <figure class="contact-photo">
+      <img src="/images/responsive/contact/hyungnam-engineering-building.webp-400.webp" srcset="/images/responsive/contact/hyungnam-engineering-building.webp-400.webp 400w, /images/responsive/contact/hyungnam-engineering-building.webp-640.webp 640w, /images/responsive/contact/hyungnam-engineering-building.webp-960.webp 960w, /images/contact/hyungnam-engineering-building.webp 1200w" sizes="(max-width: 950px) 92vw, (max-width: 1340px) 37vw, 480px" width="1200" height="675" alt="Hyungnam Memorial Engineering Building at Soongsil University" loading="lazy" decoding="async">
+
+    </figure>
+    <iframe class="contact-map" title="Map of Hyungnam Memorial Engineering Building, Soongsil University" src="https://maps.google.com/maps?q=%EC%88%AD%EC%8B%A4%EB%8C%80%ED%95%99%EA%B5%90+%ED%98%95%EB%82%A8%EA%B3%B5%ED%95%99%EA%B4%80&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <a class="contact-map-link" href="https://maps.app.goo.gl/HVTToo2sdtsgcH5Z9">Open in Google Maps <span class="link-arrow" aria-hidden="true"></span></a>
   </div>
 </div>
   </section>
