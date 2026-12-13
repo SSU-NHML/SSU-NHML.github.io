@@ -1,4 +1,26 @@
 {
+  "images/contact/hyungnam-engineering-building.webp": {
+    "height": 675,
+    "variants": [
+      {
+        "url": "/images/responsive/contact/hyungnam-engineering-building.webp-400.webp",
+        "width": 400
+      },
+      {
+        "url": "/images/responsive/contact/hyungnam-engineering-building.webp-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/images/responsive/contact/hyungnam-engineering-building.webp-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/images/contact/hyungnam-engineering-building.webp",
+        "width": 1200
+      }
+    ],
+    "width": 1200
+  },
   "images/members/hunhee-han.jpg": {
     "height": 531,
     "variants": [
