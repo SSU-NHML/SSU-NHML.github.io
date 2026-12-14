@@ -1,0 +1,531 @@
+backend:
+  name: github
+  repo: SSU-NHML/SSU-NHML.github.io
+  branch: main
+  auth_methods:
+    - oauth
+  base_url: ""
+  site_domain: ssu-nhml.github.io
+publish_mode: simple
+output:
+  omit_empty_optional_fields: true
+site_url: https://ssu-nhml.github.io
+media_folder: images/uploads
+public_folder: /images/uploads
+media_libraries:
+  default:
+    config:
+      max_file_size: 10485760
+      filename_template: '-'
+      transformations:
+        raster_image:
+          format: webp
+          width: 1600
+          height: 1600
+          quality: 88
+collections:
+  - name: home
+    label: Home
+    files:
+      - name: copy
+        label: Home page
+        file: _data/lab.yaml
+        fields:
+          - name: title_first_line
+            label: Title · first line
+            widget: string
+          - name: title_second_line
+            label: Title · second line
+            widget: string
+          - name: hero_subtitle
+            label: Subtitle below the title
+            widget: string
+          - name: research_button
+            label: Research button label
+            widget: string
+          - name: members_button
+            label: Lab Members link label
+            widget: string
+          - name: introduction
+            label: About the lab
+            widget: text
+          - name: research_intro
+            label: Research areas summary
+            widget: text
+          - name: photo
+            label: Lab photo
+            widget: image
+            required: false
+            hint: Upload a new file to replace an image. Use a descriptive file name.
+          - name: photo_alt
+            label: Image description
+            widget: string
+            required: false
+            hint: Briefly describe what is shown for readers who cannot see the image.
+  - name: research
+    label: Research
+    folder: _data/research_topics
+    create: true
+    delete: true
+    identifier_field: id
+    slug: ''
+    extension: yaml
+    format: yaml
+    summary: ''
+    sortable_fields:
+      - order
+      - title
+    fields:
+      - name: title
+        label: Research topic
+        widget: string
+      - name: id
+        label: Page anchor
+        widget: string
+        hint: Use a short, stable name such as chemical-recycling.
+        pattern:
+          - ^[a-z0-9]+(?:-[a-z0-9]+)*$
+          - Use lowercase letters, digits and hyphens.
+      - name: order
+        label: Display order
+        widget: number
+        hint: Lower numbers appear first. Leave gaps, such as 10, 20 and 30.
+        value_type: int
+        min: 0
+        default: 10
+      - name: subtitle
+        label: Subtitle
+        widget: string
+      - name: image
+        label: Image
+        widget: image
+        hint: Upload a new file to replace an image. Use a descriptive file name.
+      - name: image_alt
+        label: Image description
+        widget: string
+        hint: Briefly describe what is shown for readers who cannot see the image.
+      - name: paragraphs
+        label: Research text
+        widget: list
+        hint: 'Add or reorder paragraphs. Scientific notation examples: `*T*<sub>c</sub>`, `cm<sup>2</sup>`, `CO<sub>2</sub>`.'
+        field:
+          name: paragraph
+          label: Paragraph
+          widget: markdown
+          modes:
+            - raw
+      - name: image_width
+        label: Original image width
+        widget: hidden
+        required: false
+      - name: image_height
+        label: Original image height
+        widget: hidden
+        required: false
+  - name: professor
+    label: Professor
+    files:
+      - name: profile
+        label: Profile and shared contact details
+        file: _data/professor.yaml
+        fields:
+          - name: name
+            label: Full name
+            widget: string
+          - name: photo
+            label: Portrait
+            widget: image
+            hint: Upload a new file to replace an image. Use a descriptive file name.
+          - name: position
+            label: Position
+            widget: string
+          - name: department
+            label: Department
+            widget: string
+          - name: university
+            label: University
+            widget: string
+          - name: email
+            label: Email address
+            widget: string
+          - name: phone
+            label: Phone
+            widget: string
+            hint: Include the country code, e.g. +82-2-820-0621.
+          - name: office
+            label: Office and building
+            widget: string
+          - name: scholar
+            label: Google Scholar profile
+            widget: string
+            required: false
+          - name: education
+            label: Education
+            widget: list
+            fields:
+              - name: years
+                label: Years
+                widget: string
+                hint: For example, 2023–present.
+              - name: title
+                label: Degree or position
+                widget: string
+              - name: institution
+                label: Institution
+                widget: string
+              - name: department
+                label: Department
+                widget: string
+                required: false
+          - name: career
+            label: Career
+            widget: list
+            fields:
+              - name: years
+                label: Years
+                widget: string
+                hint: For example, 2023–present.
+              - name: title
+                label: Degree or position
+                widget: string
+              - name: institution
+                label: Institution
+                widget: string
+              - name: department
+                label: Department
+                widget: string
+                required: false
+          - name: research_interests
+            label: Research interests
+            widget: list
+            fields:
+              - name: title
+                label: Research area
+                widget: string
+              - name: topics
+                label: Topics
+                widget: list
+                field:
+                  name: topic
+                  label: Topic
+                  widget: string
+  - name: members
+    label: Lab Members
+    folder: _members
+    create: true
+    delete: true
+    identifier_field: name
+    slug: ''
+    sortable_fields:
+      - order
+      - name
+    fields:
+      - name: name
+        label: English name
+        widget: string
+      - name: role
+        label: Degree or role
+        widget: select
+        required: false
+        options:
+          - label: Postdoctoral Researcher
+            value: postdoc
+          - label: Ph. D Course
+            value: phd
+          - label: Master Course
+            value: ms
+          - label: Undergraduate
+            value: undergrad
+          - label: Alumni
+            value: alum
+          - label: Principal Investigator
+            value: principal-investigator
+          - label: Programmer
+            value: programmer
+      - name: group
+        label: Alumni section
+        widget: select
+        required: false
+        hint: Select this when a member graduates.
+        options:
+          - label: Show in Alumni
+            value: alum
+      - name: order
+        label: Display order
+        widget: number
+        hint: Lower numbers appear first. Leave gaps, such as 10, 20 and 30.
+        value_type: int
+        min: 0
+        default: 10
+      - name: image
+        label: Portrait
+        widget: image
+        required: false
+        hint: Upload a new file to replace an image. Use a descriptive file name.
+      - name: description
+        label: Degree or position as displayed
+        widget: string
+        required: false
+      - name: research
+        label: Research area
+        widget: text
+        required: false
+      - name: affiliation
+        label: Affiliation
+        widget: string
+        required: false
+      - name: published
+        label: Visible on the website
+        widget: boolean
+        required: false
+        default: true
+      - name: links
+        label: Contact and profile links
+        widget: object
+        required: false
+        fields:
+          - name: email
+            label: Email
+            widget: string
+            required: false
+          - name: home-page
+            label: Website
+            widget: string
+            required: false
+          - name: orcid
+            label: ORCID
+            widget: string
+            required: false
+          - name: github
+            label: GitHub
+            widget: string
+            required: false
+          - name: twitter
+            label: Twitter
+            widget: string
+            required: false
+      - name: aliases
+        label: Former page paths
+        widget: list
+        required: false
+        field:
+          name: path
+          label: Path
+          widget: string
+  - name: publications
+    label: Publications
+    files:
+      - name: doi_sources
+        label: DOI submissions
+        file: _data/sources-nhml.yaml
+        fields:
+          - name: records
+            label: Submitted DOIs
+            widget: list
+            root: true
+            fields:
+              - name: id
+                label: DOI
+                widget: string
+                hint: 'Enter doi: followed by the DOI, e.g. doi:10.1234/example.'
+                pattern:
+                  - ^doi:10\.\d{4,9}/\S+$
+                  - Enter a DOI in the format doi:10.1234/example.
+            summary: ''
+      - name: overrides
+        label: Bibliographic corrections
+        file: _data/publications.yaml
+        fields:
+          - name: records
+            label: Verified records and corrections
+            widget: list
+            root: true
+            fields:
+              - name: id
+                label: DOI
+                widget: string
+                hint: 'Enter doi: followed by the DOI, e.g. doi:10.1234/example.'
+                pattern:
+                  - ^doi:10\.\d{4,9}/\S+$
+                  - Enter a DOI in the format doi:10.1234/example.
+              - name: title
+                label: Article title
+                widget: string
+                required: false
+              - name: authors
+                label: Authors in publication order
+                widget: list
+                required: false
+                field:
+                  name: author
+                  label: Full author name
+                  widget: string
+              - name: publisher
+                label: Journal
+                widget: string
+                required: false
+              - name: date
+                label: Published date (YYYY-MM-DD)
+                widget: string
+                required: false
+                pattern:
+                  - ^\d{4}-\d{2}-\d{2}$
+                  - Use YYYY-MM-DD.
+              - name: date_format
+                label: Date display precision
+                widget: select
+                required: false
+                options:
+                  - label: Year only
+                    value: '%Y'
+                  - label: Month and year
+                    value: '%b %Y'
+                  - label: Day, month and year
+                    value: '%d %b %Y'
+              - name: volume
+                label: Volume
+                widget: string
+                required: false
+              - name: issue
+                label: Issue
+                widget: string
+                required: false
+              - name: pages
+                label: Pages or article number
+                widget: string
+                required: false
+              - name: link
+                label: Publisher link
+                widget: string
+                required: false
+              - name: type
+                label: Publication type
+                widget: select
+                required: false
+                options:
+                  - label: Journal article
+                    value: paper
+              - name: selected
+                label: Feature on Home
+                widget: boolean
+                required: false
+                default: false
+            summary: ' · '
+  - name: news
+    label: News & Photos
+    folder: _posts
+    create: true
+    delete: true
+    slug: '---'
+    sortable_fields:
+      - date
+      - title
+    fields:
+      - name: title
+        label: Post title
+        widget: string
+      - name: date
+        label: Publication date
+        widget: datetime
+        format: YYYY-MM-DD
+        time_format: false
+        picker_utc: true
+      - name: news_category
+        label: Category
+        widget: select
+        required: false
+        default: Announcements
+        options:
+          - Publications
+          - Conferences
+          - Awards
+          - Career
+          - Lab Activities
+          - Announcements
+      - name: summary
+        label: List preview
+        widget: text
+        required: false
+        hint: Write one or two short sentences.
+      - name: image
+        label: Cover photo
+        widget: image
+        required: false
+        hint: Upload a new file to replace an image. Use a descriptive file name.
+      - name: image_alt
+        label: Image description
+        widget: string
+        required: false
+        hint: Briefly describe what is shown for readers who cannot see the image.
+      - name: body
+        label: Full post
+        widget: markdown
+        modes:
+          - rich_text
+          - raw
+      - name: photos
+        label: Additional photos
+        widget: list
+        required: false
+        fields:
+          - name: image
+            label: Image
+            widget: image
+            hint: Upload a new file to replace an image. Use a descriptive file name.
+          - name: alt
+            label: Image description
+            widget: string
+            required: false
+            hint: Briefly describe what is shown for readers who cannot see the image.
+      - name: published
+        label: Visible on the website
+        widget: boolean
+        required: false
+        default: true
+      - name: example
+        label: Mark as a fictional example
+        widget: boolean
+        required: false
+        default: false
+      - name: sitemap
+        label: Include in the sitemap
+        widget: boolean
+        required: false
+        default: true
+      - name: author
+        label: Author ID
+        widget: string
+        required: false
+      - name: tags
+        label: Tags
+        widget: list
+        required: false
+        field:
+          name: tag
+          label: Tag
+          widget: string
+  - name: contact
+    label: Contact
+    files:
+      - name: location
+        label: Map and building photo
+        file: _data/contact.yaml
+        fields:
+          - name: map_query
+            label: Address shown in the map
+            widget: string
+            hint: Use the address or the building’s Korean name Google Maps recognizes.
+          - name: map_url
+            label: Open in Google Maps link
+            widget: string
+            pattern:
+              - ^https://(?:maps\.app\.goo\.gl/|maps\.google\.com/|www\.google\.com/maps/|goo\.gl/maps/).+
+              - Enter a Google Maps HTTPS link.
+          - name: photo
+            label: Building photo
+            widget: image
+            hint: Upload a new file to replace an image. Use a descriptive file name.
+          - name: photo_alt
+            label: Image description
+            widget: string
+            hint: Briefly describe what is shown for readers who cannot see the image.
