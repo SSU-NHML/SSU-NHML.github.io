@@ -53,23 +53,32 @@
     </div>
     <div>
       <h2>Research areas</h2>
-      {% assign home_topics = site.data.research_topics | hash_values | where: 'show_on_home', true | sort: 'order' %}
-      <div class="home-research-cards">
-        <div class="home-research-icons">
-          {% for topic in home_topics limit: 4 %}
-            <a href="{{ '/research/' | relative_url }}#{{ topic.id | escape }}" aria-label="{{ topic.title | escape }}">
-              {% if topic.home_icon %}
-                {% include responsive-image.html src=topic.home_icon alt="" width=320 height=320 loading="lazy" %}
+      {% assign home_topics = site.data.research_topics | hash_values | where: 'show_on_home', true | sort: 'home_order', 'last' %}
+      {% if home_topics.size > 0 %}
+        <div class="home-research-cards" data-research-picker>
+          <div class="home-research-icons">
+            {% for topic in home_topics limit: 4 %}
+              {% capture icon %}
+                {% if topic.home_icon %}
+                  {% include responsive-image.html src=topic.home_icon alt="" width=320 height=320 loading="lazy" %}
+                {% endif %}
+              {% endcapture %}
+              {% capture attributes %}data-research-option aria-label="{{ topic.title | escape }}"{% if forloop.first %} class="is-active"{% endif %}{% endcapture %}
+              {% if topic.subtitle or topic.image or topic.paragraphs.size > 0 %}
+                <a {{ attributes }} href="{{ '/research/' | relative_url }}#{{ topic.id | escape }}">{{ icon }}</a>
+              {% else %}
+                <button {{ attributes }} type="button">{{ icon }}</button>
               {% endif %}
-            </a>
-          {% endfor %}
+            {% endfor %}
+          </div>
+          <div class="home-research-title" aria-hidden="true">
+            {% for topic in home_topics limit: 4 %}
+              <span data-research-title{% if forloop.first %} class="is-active"{% endif %}>{{ topic.title | escape }}</span>
+            {% endfor %}
+          </div>
         </div>
-        <ul class="home-research-titles">
-          {% for topic in home_topics limit: 4 %}
-            <li><a href="{{ '/research/' | relative_url }}#{{ topic.id | escape }}">{{ topic.title | escape }}</a></li>
-          {% endfor %}
-        </ul>
-      </div>
+        <script src="{{ '/assets/js/home-research.js' | relative_url }}" defer></script>
+      {% endif %}
       <a class="text-link" href="{{ '/research/' | relative_url }}">Research overview <span class="link-arrow" aria-hidden="true"></span></a>
     </div>
   </div>

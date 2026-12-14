@@ -6,17 +6,21 @@
   {% assign topic_image_width = topic.image_width %}
   {% assign topic_image_height = topic.image_height %}
 {% endunless %}
-<div class="research-topic{% unless topic.image %} research-topic-text-only{% endunless %}" aria-labelledby="{{ topic.id | escape }}">
+{% capture topic_figure %}
   {% if topic.image %}
-  <figure class="research-topic-figure">
-    {% include responsive-image.html src=topic.image alt=topic.image_alt loading="lazy" sizes="(max-width: 720px) calc(100vw - 80px), (max-width: 1240px) 43vw, 480px" width=topic_image_width height=topic_image_height %}
-  </figure>
+    <figure class="research-topic-figure">
+      {% include responsive-image.html src=topic.image alt=topic.image_alt loading="lazy" sizes="(max-width: 720px) calc(100vw - 80px), (max-width: 1240px) 43vw, 480px" width=topic_image_width height=topic_image_height %}
+    </figure>
   {% endif %}
+{% endcapture %}
+<div class="research-topic{% unless topic.image %} research-topic-text-only{% else %}{% if topic.image_position == 'right' %} research-topic-image-right{% endif %}{% endunless %}" aria-labelledby="{{ topic.id | escape }}">
+  {% unless topic.image_position == 'right' %}{{ topic_figure }}{% endunless %}
   <div class="research-topic-copy">
-    <h2 id="{{ topic.id | escape }}">{{ topic.title | escape }}</h2>
+    <h2 id="{{ topic.id | escape }}">{% if topic.title_italic %}<em>{{ topic.title | escape }}</em>{% else %}{{ topic.title | escape }}{% endif %}</h2>
     {% if topic.subtitle %}<p class="research-topic-subtitle">{{ topic.subtitle | escape }}</p>{% endif %}
     {% for paragraph in topic.paragraphs %}
       {{ paragraph | markdownify }}
     {% endfor %}
   </div>
+  {% if topic.image_position == 'right' %}{{ topic_figure }}{% endif %}
 </div>

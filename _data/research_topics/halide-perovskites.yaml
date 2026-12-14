@@ -1,5 +1,6 @@
 id: halide-perovskites
 order: 40
+home_order: 40
 title: Functional Halide Perovskite Materials
 show_on_home: true
 home_icon: /images/research/icons/halide-perovskites.webp

@@ -1,5 +1,6 @@
 id: chemical-recycling
 order: 30
+home_order: 30
 title: Chemical Recycling of Polymers
 show_on_home: true
 home_icon: /images/research/icons/chemical-recycling.webp

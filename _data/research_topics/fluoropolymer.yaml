@@ -1,5 +1,6 @@
 id: fluoropolymer
 order: 10
+home_order: 10
 title: Fluoropolymers for Fuel Cells
 show_on_home: true
 home_icon: /images/research/icons/fuel-cells.webp

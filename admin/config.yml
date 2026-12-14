@@ -81,6 +81,10 @@ collections:
       - name: title
         label: Research topic
         widget: string
+      - name: title_italic
+        label: Italic detail title
+        widget: boolean
+        required: false
       - name: id
         label: Page anchor
         widget: string
@@ -90,12 +94,20 @@ collections:
           - ^[a-z0-9]+(?:-[a-z0-9]+)*$
           - Use lowercase letters, digits and hyphens.
       - name: order
-        label: Display order
+        label: Research page order
         widget: number
         hint: Lower numbers appear first. Leave gaps, such as 10, 20 and 30.
         value_type: int
         min: 0
         default: 10
+      - name: home_order
+        label: Home icon order
+        widget: number
+        value_type: int
+        min: 0
+        default: 10
+        required: false
+        hint: Lower numbers appear first on Home.
       - name: show_on_home
         label: Show on Home
         widget: boolean
@@ -132,6 +144,13 @@ collections:
           widget: markdown
           modes:
             - raw
+      - name: image_position
+        label: Detail image placement
+        widget: select
+        required: false
+        options:
+          - { label: Left, value: left }
+          - { label: Right, value: right }
       - name: image_width
         label: Original image width
         widget: hidden

@@ -18,7 +18,9 @@ title: "Research"
   <div class="research-content">
     {% assign topics = site.data.research_topics | hash_values | sort: 'order' %}
     {% for topic in topics %}
-      {% include research-topic.html topic=topic %}
+      {% if topic.subtitle or topic.image or topic.paragraphs.size > 0 %}
+        {% include research-topic.html topic=topic %}
+      {% endif %}
     {% endfor %}
   </div>
 </div>
