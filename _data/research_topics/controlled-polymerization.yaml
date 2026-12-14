@@ -1,17 +1,16 @@
+title: Polymer Architecture via Controlled Polymerization
+title_italic: false
 id: controlled-polymerization
 order: 20
 home_order: 20
-title: Polymer Architecture via Controlled Polymerization
 show_on_home: true
 home_icon: /images/research/icons/controlled-polymerization-v2.webp
-subtitle: Design of Polymeric adsorbents for uranium extraction from seawater
+subtitle: Design of Polymeric Adsorbents for Uranium Extraction from Seawater
 image: /images/research/controlled-polymerization-diagram-v2.webp
 image_alt: Diagrams of radical polymerization and polymeric adsorbents for uranium extraction from seawater.
+paragraphs:
+  - Atom transfer radical polymerization (ATRP) enable precise control over molecular weight, dispersity, and chain-end functionality. This versatility facilitates the molecular design of polymer composition, topology, and functionality. Our laboratory employs ATRP to construct well-defined polymer architectures with targeted properties. Polymerization conditions are optimized for each monomer system through rational catalyst and ligand design, as well as catalyst regeneration strategies(ARGET).
+  - We design hyperbranched polymer adsorbents with tunable molecular architectures for efficient uranium recovery from seawater. The degree of branching is controlled by varying the BIEM/HEMA feed ratio during self-condensing vinyl copolymerization (SCVCP), while acrylonitrile-based random or block copolymer arms bearing hydrophilic functional groups are introduced via ARGET ATRP. Through architectural control and subsequent amidoximation, we aim to enhance the accessibility of amidoxime groups to uranyl species and establish structure–property relationships governing uranium adsorption performance.
+image_position: right
 image_width: 1300
 image_height: 1408
-image_position: right
-paragraphs:
-  - >-
-    Atom transfer radical polymerization (ATRP) enable precise control over molecular weight, dispersity, and chain-end functionality. This versatility facilitates the molecular design of polymer composition, topology, and functionality. Our laboratory employs ATRP to construct well-defined polymer architectures with targeted properties. Polymerization conditions are optimized for each monomer system through rational catalyst and ligand design, as well as catalyst regeneration strategies(ARGET).
-  - >-
-    We design hyperbranched polymer adsorbents with tunable molecular architectures for efficient uranium recovery from seawater. The degree of branching is controlled by varying the BIEM/HEMA feed ratio during self-condensing vinyl copolymerization (SCVCP), while acrylonitrile-based random or block copolymer arms bearing hydrophilic functional groups are introduced via ARGET ATRP. Through architectural control and subsequent amidoximation, we aim to enhance the accessibility of amidoxime groups to uranyl species and establish structure–property relationships governing uranium adsorption performance.
