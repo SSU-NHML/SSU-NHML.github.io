@@ -109,3 +109,11 @@
     position: static;
   }
 }
+
+.research-topic-text-only {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.research-topic h2 {
+  scroll-margin-top: 6rem;
+}

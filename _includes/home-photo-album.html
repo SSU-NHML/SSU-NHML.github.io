@@ -1,0 +1,39 @@
+<section class="home-lab-photo" aria-labelledby="lab-photo-title" data-home-album>
+  <div class="site-container home-lab-photo-inner">
+    <h2 id="lab-photo-title">Life in the lab</h2>
+    {% assign photos = site.data.lab_photos | hash_values | where_exp: 'photo', 'photo.image' | sort: 'date' | reverse %}
+    {% if photos.size > 0 %}
+      <ul class="home-album-track" id="home-album-photos">
+        {% for photo in photos %}
+          {% assign alt = photo.alt | default: photo.caption %}
+          <li>
+            <a href="{{ photo.image | relative_url | cms_image_revision: photo.image | escape }}" data-album-photo>
+              {% include responsive-image.html src=photo.image alt=alt loading="lazy" sizes="(max-width: 440px) 92vw, (max-width: 740px) 46vw, 24vw" %}
+              <span>{{ photo.caption | escape }}</span>
+              <time datetime="{{ photo.date | date: '%Y-%m-%d' }}">{{ photo.date | date: '%d %b %Y' }}</time>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+      <div class="home-album-controls" hidden>
+        <button type="button" data-album-step="-1" aria-label="Previous photos">←</button>
+        <button type="button" data-album-step="1" aria-label="Next photos">→</button>
+        <button type="button" data-album-expand aria-controls="home-album-photos" aria-expanded="false">View all photos</button>
+      </div>
+      <dialog class="home-album-dialog" aria-label="Lab photo">
+        <form method="dialog"><button aria-label="Close photo">Close</button></form>
+        <img alt="">
+        <div class="home-album-controls">
+          <button type="button" data-photo-step="-1" aria-label="Previous photo">←</button>
+          <span aria-live="polite"></span>
+          <button type="button" data-photo-step="1" aria-label="Next photo">→</button>
+        </div>
+      </dialog>
+      <script src="{{ '/assets/js/home-album.js' | relative_url }}" defer></script>
+    {% elsif site.data.lab.photo %}
+      {% include responsive-image.html src=site.data.lab.photo alt=site.data.lab.photo_alt loading="lazy" sizes="(max-width: 1350px) 92vw, 1240px" %}
+    {% else %}
+      <p>Lab photos are forthcoming.</p>
+    {% endif %}
+  </div>
+</section>

@@ -1,6 +1,8 @@
 id: chemical-recycling
-order: 10
+order: 30
 title: Chemical Recycling of Polymers
+show_on_home: true
+home_icon: /images/research/icons/chemical-recycling.webp
 subtitle: Depolymerization of vinyl polymers for closed-loop plastic usage
 image: /images/research/chemical-recycling-diagram.webp
 image_width: 1237

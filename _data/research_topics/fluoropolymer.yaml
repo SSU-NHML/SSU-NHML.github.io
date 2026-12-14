@@ -1,6 +1,8 @@
 id: fluoropolymer
-order: 20
-title: Fluoropolymer for Fuel Cells
+order: 10
+title: Fluoropolymers for Fuel Cells
+show_on_home: true
+home_icon: /images/research/icons/fuel-cells.webp
 subtitle: Design of High Oxygen-Permeable Ionomers (HOPIs)
 image: /images/research/fluoropolymer-diagram.webp
 image_width: 2194

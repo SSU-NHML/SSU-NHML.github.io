@@ -53,7 +53,19 @@
     </div>
     <div>
       <h2>Research areas</h2>
-      <p>{{ site.data.lab.research_intro | escape }}</p>
+      {% assign home_topics = site.data.research_topics | hash_values | where: 'show_on_home', true | sort: 'order' %}
+      <ul class="home-research-cards">
+        {% for topic in home_topics limit: 4 %}
+          <li>
+            <a href="{{ '/research/' | relative_url }}#{{ topic.id | escape }}">
+              {% if topic.home_icon %}
+                {% include responsive-image.html src=topic.home_icon alt="" width=320 height=320 loading="lazy" %}
+              {% endif %}
+              <span>{{ topic.title | escape }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
       <a class="text-link" href="{{ '/research/' | relative_url }}">Research overview <span class="link-arrow" aria-hidden="true"></span></a>
     </div>
   </div>
@@ -86,11 +98,20 @@
     </div>
     <div>
       <h2>Recent news</h2>
-      {% assign recent_news = site.posts | where_exp: 'post', 'post.example != true' %}
+      {% assign recent_news = site.posts | where_exp: 'post', 'post.example != true' | where_exp: 'post', 'post.published != false' %}
       {% if recent_news.size > 0 %}
-        <ul class="home-list">
-          {% for post in recent_news limit: 3 %}
-            <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+        <ul class="home-news-list">
+          {% for post in recent_news limit: 4 %}
+            {% assign category = post.news_category | default: post.categories.first | default: 'Announcements' %}
+            <li>
+              <a href="{{ post.url | relative_url }}">
+                <span class="home-news-title">{{ post.title | escape }}</span>
+                <span class="home-news-meta">
+                  <span>{{ category | escape }}</span>
+                  <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d %b %Y' }}</time>
+                </span>
+              </a>
+            </li>
           {% endfor %}
         </ul>
       {% else %}
@@ -101,13 +122,4 @@
   </div>
 </section>
 
-<section class="home-lab-photo" aria-labelledby="lab-photo-title">
-  <div class="site-container home-lab-photo-inner">
-    <h2 id="lab-photo-title">Life in the lab</h2>
-    {% if site.data.lab.photo %}
-      {% include responsive-image.html src=site.data.lab.photo alt=site.data.lab.photo_alt loading="lazy" sizes="(max-width: 1350px) 92vw, 1240px" %}
-    {% else %}
-      <p>A laboratory photo is forthcoming.</p>
-    {% endif %}
-  </div>
-</section>
+{% include home-photo-album.html %}

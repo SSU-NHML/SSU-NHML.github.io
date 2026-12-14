@@ -2,13 +2,14 @@
 layout: null
 sitemap: false
 ---
+{% raw %}
 backend:
   name: github
   repo: SSU-NHML/SSU-NHML.github.io
   branch: main
   auth_methods:
     - oauth
-  base_url: {{ site.data.admin.authenticator_url | jsonify }}
+  base_url: {% endraw %}{{ site.data.admin.authenticator_url | jsonify }}{% raw %}
   site_domain: ssu-nhml.github.io
 publish_mode: simple
 output:
@@ -53,9 +54,6 @@ collections:
           - name: introduction
             label: About the lab
             widget: text
-          - name: research_intro
-            label: Research areas summary
-            widget: text
           - name: photo
             label: Lab photo
             widget: image
@@ -86,6 +84,7 @@ collections:
       - name: id
         label: Page anchor
         widget: string
+        unique: true
         hint: Use a short, stable name such as chemical-recycling.
         pattern:
           - ^[a-z0-9]+(?:-[a-z0-9]+)*$
@@ -97,20 +96,35 @@ collections:
         value_type: int
         min: 0
         default: 10
+      - name: show_on_home
+        label: Show on Home
+        widget: boolean
+        default: false
+        required: false
+        hint: Home shows the first four selected topics in display order.
+      - name: home_icon
+        label: Home icon
+        widget: image
+        required: false
+        hint: Upload a square, transparent image. The detail image below is managed separately.
       - name: subtitle
         label: Subtitle
         widget: string
+        required: false
       - name: image
         label: Image
         widget: image
+        required: false
         hint: Upload a new file to replace an image. Use a descriptive file name.
       - name: image_alt
         label: Image description
         widget: string
+        required: false
         hint: Briefly describe what is shown for readers who cannot see the image.
       - name: paragraphs
         label: Research text
         widget: list
+        required: false
         hint: 'Add or reorder paragraphs. Scientific notation examples: `*T*<sub>c</sub>`, `cm<sup>2</sup>`, `CO<sub>2</sub>`.'
         field:
           name: paragraph
@@ -420,7 +434,7 @@ collections:
     folder: _posts
     create: true
     delete: true
-    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    slug: '{{fields.date}}-{{slug}}'
     sortable_fields:
       - date
       - title
@@ -533,3 +547,32 @@ collections:
             label: Image description
             widget: string
             hint: Briefly describe what is shown for readers who cannot see the image.
+  - name: lab_photos
+    label: Life in the Lab
+    folder: _data/lab_photos
+    create: true
+    delete: true
+    extension: yaml
+    format: yaml
+    identifier_field: caption
+    slug: '{{slug}}-{{uuid_short}}'
+    sortable_fields: [date, caption]
+    fields:
+      - name: caption
+        label: Photo caption
+        widget: string
+        hint: Briefly describe the event or lab activity.
+      - name: date
+        label: Photo date
+        widget: datetime
+        format: YYYY-MM-DD
+        time_format: false
+        picker_utc: true
+      - name: image
+        label: Photo
+        widget: image
+      - name: alt
+        label: Photo description for screen readers
+        widget: string
+        required: false
+{% endraw %}
