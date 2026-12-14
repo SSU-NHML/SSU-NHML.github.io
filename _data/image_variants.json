@@ -251,6 +251,32 @@
     ],
     "width": 227
   },
+  "images/research/chemical-recycling-diagram-white.webp": {
+    "height": 923,
+    "variants": [
+      {
+        "url": "/images/responsive/research/chemical-recycling-diagram-white-360.webp",
+        "width": 360
+      },
+      {
+        "url": "/images/responsive/research/chemical-recycling-diagram-white-520.webp",
+        "width": 520
+      },
+      {
+        "url": "/images/responsive/research/chemical-recycling-diagram-white-800.webp",
+        "width": 800
+      },
+      {
+        "url": "/images/responsive/research/chemical-recycling-diagram-white-1100.webp",
+        "width": 1100
+      },
+      {
+        "url": "/images/research/chemical-recycling-diagram-white.webp",
+        "width": 1262
+      }
+    ],
+    "width": 1262
+  },
   "images/research/chemical-recycling-diagram.webp": {
     "height": 911,
     "variants": [
