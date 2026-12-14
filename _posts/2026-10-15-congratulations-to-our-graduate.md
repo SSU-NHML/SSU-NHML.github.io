@@ -7,7 +7,7 @@ image: /images/news/examples/congratulations-to-our-graduate.webp
 image_alt: A graduation cap on a navy surface
 published: true
 example: true
-sitemap: true
+sitemap: false
 ---
 
 A graduation post can celebrate a student’s time in the lab by sharing their thesis topic and one highlight from their research. The graduate may also choose to share where they are headed next.
