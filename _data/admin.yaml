@@ -1,0 +1,2 @@
+# Set the public HTTPS URL of the Authenticator Worker after it is configured.
+authenticator_url: ""

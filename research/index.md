@@ -16,7 +16,9 @@ title: "Research"
   </div>
 
   <div class="research-content">
-    {% include research-topic.html topic=site.data.chemical_recycling %}
-    {% include research-topic.html topic=site.data.fluoropolymer %}
+    {% assign topics = site.data.research_topics | hash_values | sort: 'order' %}
+    {% for topic in topics %}
+      {% include research-topic.html topic=topic %}
+    {% endfor %}
   </div>
 </div>

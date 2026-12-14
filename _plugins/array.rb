@@ -21,7 +21,9 @@ module Jekyll
         doi = work.fetch("id").downcase
         by_doi[doi] = by_doi.fetch(doi, {}).merge(work)
       end
-      by_doi.values.sort_by { |work| work.fetch("date").to_s }.reverse
+      by_doi.values
+        .select { |work| !work["title"].to_s.empty? && work["date"].to_s >= "2005" }
+        .sort_by { |work| work["date"].to_s }.reverse
     end
 
     # omit middle items of array with ellipsis, leave N items on either side

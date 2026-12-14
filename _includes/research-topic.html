@@ -1,7 +1,14 @@
 {% assign topic = include.topic %}
+{% assign topic_image_width = nil %}
+{% assign topic_image_height = nil %}
+{% assign image_root = topic.image | slice: 0, 16 %}
+{% unless image_root == '/images/uploads/' %}
+  {% assign topic_image_width = topic.image_width %}
+  {% assign topic_image_height = topic.image_height %}
+{% endunless %}
 <div class="research-topic" aria-labelledby="{{ topic.id | escape }}">
   <figure class="research-topic-figure">
-    {% include responsive-image.html src=topic.image alt=topic.image_alt loading="lazy" sizes="(max-width: 720px) calc(100vw - 80px), (max-width: 1240px) 43vw, 480px" width=topic.image_width height=topic.image_height %}
+    {% include responsive-image.html src=topic.image alt=topic.image_alt loading="lazy" sizes="(max-width: 720px) calc(100vw - 80px), (max-width: 1240px) 43vw, 480px" width=topic_image_width height=topic_image_height %}
   </figure>
   <div class="research-topic-copy">
     <h2 id="{{ topic.id | escape }}">{{ topic.title | escape }}</h2>

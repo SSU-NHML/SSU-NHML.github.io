@@ -2,6 +2,10 @@ require 'liquid'
 
 module Jekyll
   module HashFilters
+    def hash_values(hash)
+      hash ? hash.values : []
+    end
+
     # merge main hash with another hash of defaults
     def hash_default(hash, defaults)
       if not defaults.is_a?(Hash)

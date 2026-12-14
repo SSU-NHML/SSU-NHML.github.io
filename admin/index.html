@@ -1,0 +1,26 @@
+---
+layout: null
+sitemap: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>NHML Content Manager</title>
+</head>
+<body>
+  {% if site.data.admin.authenticator_url and site.data.admin.authenticator_url != '' %}
+    <script>window.CMS_MANUAL_INIT = true;</script>
+    <script src="https://cdn.jsdelivr.net/npm/@sveltia/cms@5.7.5/dist/sveltia-cms.js"
+      integrity="sha384-MGjGSamA+FBKp+j3i0THLxrF/yTkpL5pZ7TWAAkrc5wa34K0eVqVM2i+n3YAId6U"
+      crossorigin="anonymous"></script>
+    <script src="{{ '/admin/init.js' | relative_url }}"></script>
+    <noscript>Enable JavaScript to use the NHML content manager.</noscript>
+  {% else %}
+    <h1>NHML Content Manager</h1>
+    <p>GitHub sign-in will be available after the laboratory administrator connects the authentication service.</p>
+  {% endif %}
+</body>
+</html>

@@ -14,7 +14,7 @@ layout: default
   {% endif %}
 
   {% if page.image %}
-    <a class="news-cover" href="{{ page.image | relative_url }}" data-news-photo>
+    <a class="news-cover" href="{{ page.image | relative_url | cms_image_revision: page.image }}" data-news-photo>
       {% assign cover_alt = page.image_alt | default: page.title %}
       {% include responsive-image.html src=page.image alt=cover_alt priority="high" sizes="(max-width: 1080px) calc(100vw - 80px), 1000px" %}
     </a>
@@ -27,7 +27,7 @@ layout: default
   {% if page.photos.size > 0 %}
     <div class="news-gallery" aria-label="Photo gallery">
       {% for photo in page.photos %}
-        <a href="{{ photo.image | relative_url }}" data-news-photo>
+        <a href="{{ photo.image | relative_url | cms_image_revision: photo.image }}" data-news-photo>
           {% assign gallery_alt = photo.alt | default: page.title %}
           {% include responsive-image.html src=photo.image alt=gallery_alt loading="lazy" sizes="(max-width: 600px) calc(100vw - 80px), 480px" %}
         </a>

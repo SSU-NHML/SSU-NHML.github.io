@@ -2,7 +2,8 @@
 title: Contact
 ---
 {% assign professor = site.data.professor %}
-{% assign location = '숭실대학교 형남공학관' | url_encode %}
+{% assign contact = site.data.contact %}
+{% assign location = contact.map_query | url_encode %}
 {% include section.html size="full" %}
 
 <div class="contact-page">
@@ -22,7 +23,7 @@ title: Contact
     </div>
 
     <figure class="contact-photo">
-      {% include responsive-image.html src="/images/contact/hyungnam-engineering-building.webp" alt="Hyungnam Memorial Engineering Building at Soongsil University" loading="lazy" sizes="(max-width: 950px) 92vw, (max-width: 1340px) 37vw, 480px" %}
+      {% include responsive-image.html src=contact.photo alt=contact.photo_alt loading="lazy" sizes="(max-width: 950px) 92vw, (max-width: 1340px) 37vw, 480px" %}
     </figure>
     <iframe
       class="contact-map"
@@ -31,6 +32,6 @@ title: Contact
       loading="lazy"
       referrerpolicy="strict-origin-when-cross-origin"
     ></iframe>
-    <a class="contact-map-link" href="https://maps.app.goo.gl/HVTToo2sdtsgcH5Z9">Open in Google Maps <span class="link-arrow" aria-hidden="true"></span></a>
+    <a class="contact-map-link" href="{{ contact.map_url | escape }}">Open in Google Maps <span class="link-arrow" aria-hidden="true"></span></a>
   </div>
 </div>

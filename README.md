@@ -9,11 +9,14 @@
 
   _Built with [Lab Website Template](https://greene-lab.gitbook.io/lab-website-template-docs)_
 
+## NHML Content Manager
+
+See the [CMS setup and operations guide](_docs/cms.md) for GitHub sign-in, editing, and recovery.
+
 ## NHML publications
 
 Add one entry to `_data/sources-nhml.yaml` for each DOI, for example
-`- id: doi:<DOI>`. Use this list as the DOI-only input for a future CMS
-editor. Do not edit the generated `_data/citations.yaml` directly.
+`- id: doi:<DOI>`. The Content Manager exposes this file as **Publications → DOI submissions**. Do not edit the generated `_data/citations.yaml` directly.
 
 Run `python _cite/cite.py` after installing `_cite/requirements.txt`, or use
 the existing citation-update workflow. The runner needs HTTPS access to
@@ -25,7 +28,7 @@ last generated file. Missing volume, issue or page details are left blank.
 ## News & Photos posts
 
 Add a Markdown file to `_posts/` named `YYYY-MM-DD-slug.md`. Use the
-following front matter fields when configuring the Sveltia CMS collection:
+following front matter fields when editing a post directly:
 
 | Field | Value |
 | --- | --- |

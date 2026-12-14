@@ -23,11 +23,11 @@
     </script>
     {% endunless %}
     <div class="hero-copy">
-      <h1 id="home-title">Nano Hybrid<br> Materials Laboratory</h1>
-      <p class="hero-department">Prof. Young-Je Kwark</p>
+      <h1 id="home-title">{{ site.data.lab.title_first_line | escape }}<br> {{ site.data.lab.title_second_line | escape }}</h1>
+      <p class="hero-department">{{ site.data.lab.hero_subtitle | escape }}</p>
       <div class="hero-actions">
-        <a class="hero-button" href="{{ '/research/' | relative_url }}">Explore research <span class="link-arrow" aria-hidden="true"></span></a>
-        <a class="text-link" href="{{ '/lab-members/' | relative_url }}">Meet the team <span class="link-arrow" aria-hidden="true"></span></a>
+        <a class="hero-button" href="{{ '/research/' | relative_url }}">{{ site.data.lab.research_button | escape }} <span class="link-arrow" aria-hidden="true"></span></a>
+        <a class="text-link" href="{{ '/lab-members/' | relative_url }}">{{ site.data.lab.members_button | escape }} <span class="link-arrow" aria-hidden="true"></span></a>
       </div>
     </div>
     <figure class="hero-figure">
@@ -53,7 +53,7 @@
     </div>
     <div>
       <h2>Research areas</h2>
-      <p>Research areas and graphical abstracts are forthcoming.</p>
+      <p>{{ site.data.lab.research_intro | escape }}</p>
       <a class="text-link" href="{{ '/research/' | relative_url }}">Research overview <span class="link-arrow" aria-hidden="true"></span></a>
     </div>
   </div>
