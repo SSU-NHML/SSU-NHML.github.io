@@ -41,6 +41,10 @@
   font-weight: 700;
 }
 
+.research-topic-image-right {
+  grid-template-columns: minmax(0, 57fr) minmax(0, 43fr);
+}
+
 @media (max-width: 720px) {
   .research-topic {
     grid-template-columns: minmax(0, 1fr);

@@ -252,20 +252,36 @@
   text-decoration: none;
 }
 
-.home-research-titles {
+.home-research-title {
   display: grid;
-  gap: 0.2rem;
-  margin: 0.45rem 0 0;
-  padding: 0;
-  list-style: none;
+  margin-top: 0.45rem;
   text-align: center;
-  font-size: clamp(0.65rem, 3vw, 0.95rem);
+  font-size: clamp(0.75rem, 3.35vw, 0.95rem);
   font-weight: 600;
   line-height: 1.4;
 }
 
-.home-research-titles a {
-  display: inline-block;
+.home-research-title span {
+  grid-area: 1/1;
+  opacity: 0;
+}
+
+.home-research-title .is-active {
+  opacity: 1;
+}
+
+.home-research-icons [data-research-option] {
+  display: block;
+  width: 100%;
+  padding: 0 0 0.25rem;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  cursor: pointer;
+}
+
+.home-research-icons .is-active {
+  border-bottom-color: var(--home-topic-hover);
 }
 
 .home-research-icons img {
@@ -276,25 +292,8 @@
   margin-inline: auto;
 }
 
-.home-research-titles a:hover,
-.home-research-titles a:focus-visible {
-  color: var(--home-topic-hover);
-}
-
-.home-research-cards:has(.home-research-icons a:nth-child(1):is(:hover, :focus-visible)) .home-research-titles li:nth-child(1) a {
-  color: var(--home-topic-hover);
-}
-
-.home-research-cards:has(.home-research-icons a:nth-child(2):is(:hover, :focus-visible)) .home-research-titles li:nth-child(2) a {
-  color: var(--home-topic-hover);
-}
-
-.home-research-cards:has(.home-research-icons a:nth-child(3):is(:hover, :focus-visible)) .home-research-titles li:nth-child(3) a {
-  color: var(--home-topic-hover);
-}
-
-.home-research-cards:has(.home-research-icons a:nth-child(4):is(:hover, :focus-visible)) .home-research-titles li:nth-child(4) a {
-  color: var(--home-topic-hover);
+.home-research-icons .is-active img {
+  transform: scale(1.04);
 }
 
 .home-news-list a:hover .home-news-title {
@@ -305,13 +304,8 @@
   .home-research-icons img {
     transition: transform 0.2s ease;
   }
-  .home-research-icons a:hover img {
-    transform: scale(1.04);
-  }
-}
-@media (max-width: 960px) {
-  .home-research-icons {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .home-research-title span {
+    transition: opacity 0.2s ease;
   }
 }
 .home-news-list li + li {
