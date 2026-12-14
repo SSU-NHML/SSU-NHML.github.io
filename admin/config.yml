@@ -4,7 +4,7 @@ backend:
   branch: main
   auth_methods:
     - oauth
-  base_url: ""
+  base_url: "https://sveltia-cms-auth.ssunhml1.workers.dev"
   site_domain: ssu-nhml.github.io
 publish_mode: simple
 output:
