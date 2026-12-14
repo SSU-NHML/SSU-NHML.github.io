@@ -1,13 +1,12 @@
 name: Young-Je Kwark
 photo: /images/young-je-kwark-cropped.webp
 position: professor
-scholar: "https://scholar.google.com/citations?hl=en&user=UjoxY1MAAAAJ&view_op=list_works&sortby=pubdate"
 department: Department of Materials Science and Engineering
 university: Soongsil University
 email: ykwark@ssu.ac.kr
-phone: "+82-2-820-0621"
-office: "Room 804, Hyungnam Memorial Engineering Building"
-
+phone: +82-2-820-0621
+office: Room 804, Hyungnam Memorial Engineering Building
+scholar: https://scholar.google.com/citations?hl=en&user=UjoxY1MAAAAJ&view_op=list_works&sortby=pubdate
 education:
   - years: 1995–2001
     title: Ph.D.
@@ -21,7 +20,6 @@ education:
     title: B.S.
     institution: Seoul National University
     department: Department of Textile Engineering
-
 career:
   - years: 2023–present
     title: Professor
@@ -46,14 +44,12 @@ career:
   - years: 1994–1995
     title: Researcher
     institution: Korea Institute of Science and Technology
-
 research_interests:
   - title: Polymer Synthesis
     topics:
       - Photo-initiated RAFT polymerization of non-conjugated monomers
       - Fluoropolymers for fuel cell membranes
       - Chemical recycling of polymers
-      - Photoresists for EUV lithography
   - title: Nanohybrid Materials
     topics:
       - Perovskite nanocrystals for catalysis
