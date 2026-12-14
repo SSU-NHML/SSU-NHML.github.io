@@ -227,7 +227,6 @@
   padding-block: clamp(2.5rem, 5vw, 4.5rem);
 }
 
-.home-research-cards,
 .home-news-list,
 .home-album-track {
   margin: 1rem 0;
@@ -236,6 +235,10 @@
 }
 
 .home-research-cards {
+  margin-block: 0.75rem;
+}
+
+.home-research-icons {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(0.5rem, 1.3vw, 1rem);
@@ -249,24 +252,48 @@
   text-decoration: none;
 }
 
-.home-research-cards a {
+.home-research-titles {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0.45rem 0 0;
+  padding: 0;
+  list-style: none;
   text-align: center;
-  font-size: 0.9rem;
+  font-size: clamp(0.65rem, 3vw, 0.95rem);
   font-weight: 600;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
+  line-height: 1.4;
 }
 
-.home-research-cards img {
+.home-research-titles a {
+  display: inline-block;
+}
+
+.home-research-icons img {
   display: block;
   width: 100%;
-  aspect-ratio: 1;
-  margin: 0 auto 0.5rem;
-  object-fit: contain;
+  height: auto;
+  max-width: 7rem;
+  margin-inline: auto;
 }
 
-.home-research-cards a:hover,
-.home-research-cards a:focus-visible {
+.home-research-titles a:hover,
+.home-research-titles a:focus-visible {
+  color: var(--home-topic-hover);
+}
+
+.home-research-cards:has(.home-research-icons a:nth-child(1):is(:hover, :focus-visible)) .home-research-titles li:nth-child(1) a {
+  color: var(--home-topic-hover);
+}
+
+.home-research-cards:has(.home-research-icons a:nth-child(2):is(:hover, :focus-visible)) .home-research-titles li:nth-child(2) a {
+  color: var(--home-topic-hover);
+}
+
+.home-research-cards:has(.home-research-icons a:nth-child(3):is(:hover, :focus-visible)) .home-research-titles li:nth-child(3) a {
+  color: var(--home-topic-hover);
+}
+
+.home-research-cards:has(.home-research-icons a:nth-child(4):is(:hover, :focus-visible)) .home-research-titles li:nth-child(4) a {
   color: var(--home-topic-hover);
 }
 
@@ -275,19 +302,16 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .home-research-cards img {
+  .home-research-icons img {
     transition: transform 0.2s ease;
   }
-  .home-research-cards a:hover img {
+  .home-research-icons a:hover img {
     transform: scale(1.04);
   }
 }
 @media (max-width: 960px) {
-  .home-research-cards {
+  .home-research-icons {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .home-research-cards img {
-    max-width: 7rem;
   }
 }
 .home-news-list li + li {
