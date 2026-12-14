@@ -2,7 +2,6 @@ id: controlled-polymerization
 order: 20
 home_order: 20
 title: Polymer Architecture via Controlled Polymerization
-title_italic: true
 show_on_home: true
 home_icon: /images/research/icons/controlled-polymerization.webp
 subtitle: Design of Polymeric adsorbents for uranium extraction from seawater
