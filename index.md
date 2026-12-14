@@ -54,18 +54,22 @@
     <div>
       <h2>Research areas</h2>
       {% assign home_topics = site.data.research_topics | hash_values | where: 'show_on_home', true | sort: 'order' %}
-      <ul class="home-research-cards">
-        {% for topic in home_topics limit: 4 %}
-          <li>
-            <a href="{{ '/research/' | relative_url }}#{{ topic.id | escape }}">
+      <div class="home-research-cards">
+        <div class="home-research-icons">
+          {% for topic in home_topics limit: 4 %}
+            <a href="{{ '/research/' | relative_url }}#{{ topic.id | escape }}" aria-label="{{ topic.title | escape }}">
               {% if topic.home_icon %}
                 {% include responsive-image.html src=topic.home_icon alt="" width=320 height=320 loading="lazy" %}
               {% endif %}
-              <span>{{ topic.title | escape }}</span>
             </a>
-          </li>
-        {% endfor %}
-      </ul>
+          {% endfor %}
+        </div>
+        <ul class="home-research-titles">
+          {% for topic in home_topics limit: 4 %}
+            <li><a href="{{ '/research/' | relative_url }}#{{ topic.id | escape }}">{{ topic.title | escape }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
       <a class="text-link" href="{{ '/research/' | relative_url }}">Research overview <span class="link-arrow" aria-hidden="true"></span></a>
     </div>
   </div>
