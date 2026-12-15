@@ -6,19 +6,36 @@
     <script>
       (() => {
         const hero = document.currentScript.parentElement;
-        const desktop = matchMedia("(hover: hover) and (pointer: fine)");
+        // Only the desktop window geometry is used for the legacy zoom adjustment.
+        const desktopWindow = matchMedia("(hover: hover) and (pointer: fine)");
 
         function updateLayout() {
-          // Desktop browser chrome stays at its original scale as the CSS viewport zooms.
-          const estimatedZoom = window.outerWidth / window.innerWidth;
-          hero.style.setProperty("--hero-zoom-shift", `${Math.max(0, estimatedZoom - 1) * 180}px`);
-          hero.classList.toggle("is-side-by-side",
-            desktop.matches && window.innerWidth >= 640 && estimatedZoom < 1.625);
+          if (desktopWindow.matches) {
+            const estimatedZoom = window.outerWidth / window.innerWidth;
+            hero.style.setProperty("--hero-zoom-shift", `${Math.max(0, estimatedZoom - 1) * 180}px`);
+            hero.classList.toggle("is-side-by-side",
+              window.innerWidth >= 640 && estimatedZoom < 1.625);
+            return;
+          }
+
+          const style = getComputedStyle(hero);
+          const availableWidth = hero.clientWidth;
+          const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+          const columnMinimums = parseFloat(style.getPropertyValue("--hero-copy-min")) +
+            parseFloat(style.getPropertyValue("--hero-figure-min"));
+          const minimumWidth = parseFloat(style.columnGap) + columnMinimums * rootFontSize;
+          hero.style.removeProperty("--hero-zoom-shift");
+          hero.classList.toggle("is-side-by-side", availableWidth >= minimumWidth);
         }
 
-        updateLayout();
+        function updateWindowMode() {
+          hero.classList.toggle("uses-window-zoom", desktopWindow.matches);
+          updateLayout();
+        }
+
+        updateWindowMode();
         window.addEventListener("resize", updateLayout);
-        desktop.addEventListener("change", updateLayout);
+        desktopWindow.addEventListener("change", updateWindowMode);
       })();
     </script>
     {% endunless %}
