@@ -37,6 +37,11 @@
 .news-filters button,
 .news-pagination button,
 .news-lightbox button,
+.news-gallery img {
+  aspect-ratio: 16/10;
+  object-fit: cover;
+}
+
 .news-back {
   padding: 0.48rem 0.8rem;
   border: 1px solid var(--light-gray);
