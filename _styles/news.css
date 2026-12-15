@@ -242,5 +242,25 @@
     aspect-ratio: 16/8;
   }
 }
+.news-post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-post-tags li {
+  margin: 0;
+  padding: 0.24rem 0.65rem;
+  max-width: 100%;
+  border-radius: 999px;
+  background: var(--background-alt);
+  color: var(--dark-gray);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
 
 /*# sourceMappingURL=news.css.map */
