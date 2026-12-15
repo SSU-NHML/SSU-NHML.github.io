@@ -244,9 +244,10 @@
 }
 .news-post-tags {
   display: flex;
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: 0.4rem 0.5rem;
-  margin: 0.75rem 0 0;
+  margin: 1.25rem 0 0;
   padding: 0;
   list-style: none;
 }
