@@ -245,3 +245,24 @@
     aspect-ratio: 16 / 8;
   }
 }
+
+.news-post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .5rem;
+  margin: .75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-post-tags li {
+  margin: 0;
+  padding: .24rem .65rem;
+  max-width: 100%;
+  border-radius: 999px;
+  background: var(--background-alt);
+  color: var(--dark-gray);
+  font-size: .8rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}

@@ -7,6 +7,17 @@ layout: default
     <p class="news-kicker">{{ category | escape }}{% if page.example %} <span>Example</span>{% endif %}</p>
     <h1>{{ page.title | escape }}</h1>
     <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d %b %Y' }}</time>
+    {% if page.tags.size > 0 %}
+      <ul class="news-post-tags" aria-label="Tags">
+        {% for tag in page.tags %}
+          {% assign tag_text = tag | strip %}
+          {% if tag_text != empty %}
+            {% assign first_char = tag_text | slice: 0 %}
+            <li>{% unless first_char == '#' %}#{% endunless %}{{ tag_text | escape }}</li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    {% endif %}
   </header>
 
   {% if page.example %}
