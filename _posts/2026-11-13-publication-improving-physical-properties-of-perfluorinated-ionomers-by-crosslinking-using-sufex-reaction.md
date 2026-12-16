@@ -1,7 +1,7 @@
 ---
 title: '[Publication] Improving Physical Properties of Perfluorinated Ionomers by Crosslinking Using SuFEx Reaction'
 date: 2026-11-13
-news_category: Announcements
+news_category: Publications
 image: /images/uploads/pasted-image-1797414390205-d6b6096f507b.webp
 published: true
 example: false
