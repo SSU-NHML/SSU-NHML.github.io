@@ -13,7 +13,7 @@ tags:
   - Crosslinking
 ---
 
-Ji-yun Wang's paper entitled “Improving Physical Properties of Perfluorinated Ionomers by Crosslinking Using SuFEx Reaction,” has been published in Fibers and Polymers.
+Ji-yun Wang's paper entitled “Improving Physical Properties of Perfluorinated Ionomers by Crosslinking Using SuFEx Reaction” has been published in Fibers and Polymers.
 
 Our lab members, Jina Heo, Hunhee Han and Hyeongyeol Seo also contributed to this work as co-authors.
 
