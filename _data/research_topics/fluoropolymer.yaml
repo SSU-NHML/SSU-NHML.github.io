@@ -1,20 +1,15 @@
+title: Fluoropolymers for Fuel Cell Membranes
+title_italic: false
 id: fluoropolymer
 order: 10
 home_order: 10
-title: Fluoropolymers for Fuel Cells
 show_on_home: true
 home_icon: /images/research/icons/fuel-cells-v2.webp
 subtitle: Design of High Oxygen-Permeable Ionomers (HOPIs)
 image: /images/research/fluoropolymer-diagram.webp
-image_width: 2194
-image_height: 2052
 image_alt: Fuel cell and cathode diagrams comparing conventional Nafion ionomers and high oxygen-permeable ionomers, with plots for radical copolymerization, composition and sequence control, and computational simulation.
 paragraphs:
-  - >-
-    Proton exchange membrane fuel cells (PEMFCs) generate electricity from hydrogen and oxygen without direct CO₂ emissions.
-    Perfluorosulfonic acid (PFSA) ionomers combine chemically and thermally stable fluorinated backbones with proton-conducting ionic domains.
-    Our laboratory develops PDD-based high oxygen-permeable ionomers (HOPIs), incorporating bulky cyclic monomers to increase free volume and improve oxygen transport in cathode catalyst layers.
-  - >-
-    We optimize PDD/PSEPVE radical copolymerization to control composition and molecular weight, while exploring monomer structure and sequence design.
-    Density functional theory (DFT) calculations support reactivity ratio prediction and new cyclic monomer screening.
-    These efforts aim to balance oxygen permeability with proton conductivity for improved PEMFC performance.
+  - Proton exchange membrane fuel cells (PEMFCs) generate electricity from hydrogen and oxygen without direct CO₂ emissions. Perfluorosulfonic acid (PFSA) ionomers combine chemically and thermally stable fluorinated backbones with proton-conducting ionic domains. Our laboratory develops PDD-based high oxygen-permeable ionomers (HOPIs), incorporating bulky cyclic monomers to increase free volume and improve oxygen transport in cathode catalyst layers.
+  - We optimize PDD/PSEPVE radical copolymerization to control composition and molecular weight, while exploring monomer structure and sequence design. Density functional theory (DFT) calculations support reactivity ratio prediction and new cyclic monomer screening. These efforts aim to balance oxygen permeability with proton conductivity for improved PEMFC performance.
+image_width: 2194
+image_height: 2052
