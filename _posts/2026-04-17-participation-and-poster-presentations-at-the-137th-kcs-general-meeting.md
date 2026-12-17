@@ -1,7 +1,7 @@
 ---
 title: Participation and Poster Presentations at the 137th KCS General Meeting
 date: 2026-04-17
-news_category: Announcements
+news_category: Conferences
 image: /images/uploads/pasted-image-1797505158287-e96c515077df.svg
 photos:
   - image: /images/uploads/pasted-image-1797505166194-6a44ec491e43.svg
