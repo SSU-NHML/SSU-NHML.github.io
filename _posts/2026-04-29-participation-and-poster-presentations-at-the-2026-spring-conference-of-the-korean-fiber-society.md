@@ -1,7 +1,7 @@
 ---
 title: Participation and Poster Presentations at the 2026 Spring Conference of the Korean Fiber Society
 date: 2026-04-29
-news_category: Announcements
+news_category: Conferences
 image: /images/uploads/pasted-image-1797505253327-4a9391b005af.svg
 photos:
   - image: /images/uploads/pasted-image-1797505279092-d9324a2d0a31.svg
