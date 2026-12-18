@@ -15,3 +15,4 @@ sitemap: true
 Second-year master’s student Jaewon Lee, first-year master’s students Seung-O Choi and Hyungyeol Seo, and undergraduate student Soyeon Lee attended IUPAC-PSK 50, held at BEXCO in Busan from September 28 to October 1, 2026, where they presented their research posters.
 
 _\*Hyeong-Yeol Seo : Jang WonYoung Poster Award_
+~~Professor Krzysztof Matyjaszewski of Carnegie Mellon University expressed his amazement at Hyungyeol Seo’s research.~~
