@@ -5,6 +5,8 @@ news_category: Announcements
 image: /images/uploads/pasted-image-1797581979808-a2aac3cee107.webp
 photos:
   - image: /images/uploads/pasted-image-1797581987812-04102158811c.webp
+  - image: /images/uploads/pasted-image-1797582505246-667456375e1c.webp
+  - image: /images/uploads/pasted-image-1797582512373-c4c625c188f6.webp
 published: true
 example: false
 sitemap: true
