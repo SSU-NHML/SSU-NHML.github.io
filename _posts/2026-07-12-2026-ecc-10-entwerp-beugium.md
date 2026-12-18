@@ -4,10 +4,10 @@ date: 2026-07-12
 news_category: Conferences
 image: /images/uploads/pasted-image-1797502226807-a33bf747fb7c.webp
 photos:
-  - image: /images/uploads/pasted-image-1797501647739-1c59a0dd22b0.svg
-  - image: /images/uploads/pasted-image-1797501814173-86bb7e3f4e41.svg
-  - image: /images/uploads/pasted-image-1797501826302-b4cda49b1f35.svg
-  - image: /images/uploads/pasted-image-1797501834967-4a3a552e97df.svg
+  - image: /images/uploads/pasted-image-1797580924806-f4da6a87c89e.webp
+  - image: /images/uploads/pasted-image-1797580930401-25d88bda75ae.webp
+  - image: /images/uploads/pasted-image-1797580941414-1860ae8073e6.webp
+  - image: /images/uploads/pasted-image-1797580947358-a3eba9bf6c72.webp
 published: true
 example: false
 sitemap: true
