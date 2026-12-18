@@ -1,5 +1,5 @@
 ---
-title: 2026 ECC 10 (Entwerp, Beugium)
+title: 2026 ECC 10 (Antwerp, Beugium)
 date: 2026-07-12
 news_category: Conferences
 image: /images/uploads/pasted-image-1797502226807-a33bf747fb7c.webp
