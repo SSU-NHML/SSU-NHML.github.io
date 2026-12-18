@@ -4,10 +4,11 @@ date: 2026-04-29
 news_category: Conferences
 image: /images/uploads/pasted-image-1797505253327-4a9391b005af.svg
 photos:
-  - image: /images/uploads/pasted-image-1797505279092-d9324a2d0a31.svg
-  - image: /images/uploads/pasted-image-1797505283280-8cb55dfe9501.svg
-  - image: /images/uploads/pasted-image-1797505287229-d96c536e17df.svg
-  - image: /images/uploads/pasted-image-1797505292007-59faf32427aa.svg
+  - image: /images/uploads/pasted-image-1797581343329-d48c1fec1c7f.webp
+  - image: /images/uploads/pasted-image-1797581358774-0615ef8a32da.webp
+  - image: /images/uploads/pasted-image-1797581375023-20e638523ad8.webp
+  - image: /images/uploads/pasted-image-1797581386517-56d8d5a5c65b.webp
+  - image: /images/uploads/pasted-image-1797581396233-476a7fce4763.webp
 published: true
 example: false
 sitemap: true
