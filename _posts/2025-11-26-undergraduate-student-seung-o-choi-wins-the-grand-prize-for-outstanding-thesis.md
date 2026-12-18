@@ -2,9 +2,9 @@
 title: Undergraduate Student Seung-O Choi Wins the Grand Prize for Outstanding Thesis
 date: 2025-11-26
 news_category: Awards
-image: /images/uploads/pasted-image-1797504463783-e18e08f8e1a8.svg
+image: /images/uploads/pasted-image-1797581299347-93df09379f57.webp
 photos:
-  - image: /images/uploads/pasted-image-1797504732336-83758cf71406.svg
+  - image: /images/uploads/pasted-image-1797581312431-eb84dd993f5d.webp
   - image: /images/uploads/pasted-image-1797504795498-51d8197f5613.webp
 published: true
 example: false
