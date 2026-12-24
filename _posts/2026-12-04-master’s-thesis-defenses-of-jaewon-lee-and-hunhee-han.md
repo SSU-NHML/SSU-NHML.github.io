@@ -2,6 +2,7 @@
 title: Master’s Thesis Defenses of Jaewon Lee and Hunhee Han
 date: 2026-12-04
 news_category: Announcements
+image: /images/uploads/pasted-image-1797583913108-6b1ce703b9de.webp
 photos:
   - image: /images/uploads/pasted-image-1797583182336-a7f381da03cd.webp
   - image: /images/uploads/pasted-image-1797583013369-958fe070f6cc.webp
