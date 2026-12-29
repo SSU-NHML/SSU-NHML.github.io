@@ -1,17 +1,16 @@
+title: Functional Halide Perovskite Materials
+title_italic: false
 id: halide-perovskites
 order: 40
 home_order: 40
-title: Functional Halide Perovskite Materials
 show_on_home: true
 home_icon: /images/research/icons/halide-perovskites-v2.webp
 subtitle: Multiscale Crystal and Interface Engineering for Control of Exciton and Charge Dynamics
-image: /images/research/halide-perovskites-diagram.webp
+image: /images/uploads/research_perovskite_white-0d33031e752a.webp
 image_alt: Diagrams of composition, size, defect chemistry, interface engineering, and energy transfer dynamics in halide perovskites.
+paragraphs:
+  - Halide perovskites offer a unique opportunity to control the fate of excitons and charge carriers. Soft ionic lattices facilitate chemical and structural modifications. Metal–halide orbital hybridization and quantum confinement further enable tuning of excited-state energetics and wavefunctions. These features allow multiscale control over excited-state dynamics to direct photoexcited energy and charges toward energy transfer, charge separation, or radiative recombination.
+  - To enhance the performance and broaden the applications of halide perovskites, rational materials design requires control over both intrinsic crystal characteristics and extrinsic factors associated with interfacial interactions and the surrounding chemical environment. Our research focuses on establishing structure–property relationships and developing synthetic strategies that translate these relationships into functional perovskite-based materials for photochemical and optoelectronic applications.
+image_position: right
 image_width: 1807
 image_height: 1376
-image_position: right
-paragraphs:
-  - >-
-    Halide perovskites offer a unique opportunity to control the fate of excitons and charge carriers. Soft ionic lattices facilitate chemical and structural modifications. Metal–halide orbital hybridization and quantum confinement further enable tuning of excited-state energetics and wavefunctions. These features allow multiscale control over excited-state dynamics to direct photoexcited energy and charges toward energy transfer, charge separation, or radiative recombination.
-  - >-
-    To enhance the performance and broaden the applications of halide perovskites, rational materials design requires control over both intrinsic crystal characteristics and extrinsic factors associated with interfacial interactions and the surrounding chemical environment. Our research focuses on establishing structure–property relationships and developing synthetic strategies that translate these relationships into functional perovskite-based materials for photochemical and optoelectronic applications.
