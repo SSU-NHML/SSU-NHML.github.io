@@ -5,6 +5,10 @@ title: Functional Halide Perovskite Materials
 show_on_home: true
 home_icon: /images/research/icons/halide-perovskites-v2.webp
 subtitle: Multiscale Crystal and Interface Engineering for Control of Exciton and Charge Dynamics
+image: /images/research/halide-perovskites-diagram.webp
+image_alt: Diagrams of composition, size, defect chemistry, interface engineering, and energy transfer dynamics in halide perovskites.
+image_width: 1807
+image_height: 1376
 image_position: right
 paragraphs:
   - >-
